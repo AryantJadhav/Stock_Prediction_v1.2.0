@@ -1,0 +1,12 @@
+com\stockapp\backend\BackendApplication.class
+com\stockapp\backend\sharekhan\SharekhanService.class
+com\stockapp\backend\config\WebSocketConfig.class
+com\stockapp\backend\api\HistoricalDataController$HistoryResponse.class
+com\stockapp\backend\sharekhan\SharekhanController$ConfigurationResponse.class
+com\stockapp\backend\sharekhan\SharekhanController$ConfigurationRequest.class
+com\stockapp\backend\api\HistoricalDataController.class
+com\stockapp\backend\sharekhan\SharekhanController.class
+com\stockapp\backend\sharekhan\SharekhanController$LoginUrlResponse.class
+com\stockapp\backend\api\HistoricalDataController$Candle.class
+com\stockapp\backend\websocket\PriceWebSocketHandler.class
+com\stockapp\backend\sharekhan\SharekhanController$ConnectionResponse.class
