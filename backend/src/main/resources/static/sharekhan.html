@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Sharekhan Connection</title>
+<!--
+  Served by the backend itself (classpath:/static/) rather than opened as a
+  file:// page. That makes every fetch() below same-origin, so no CORS config is
+  needed on the controller and no browser security flags have to be relaxed.
+  Open at: http://localhost:8080/sharekhan.html
+-->
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0f1117; color: #e5e5e5;
+         font-family: system-ui, sans-serif; padding: 32px; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #8b90a0; font-size: 13px; margin-bottom: 28px; }
+  .card { background: #1c1f2b; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  .step { display: flex; align-items: center; gap: 8px; font-size: 12px;
+          text-transform: uppercase; letter-spacing: .08em; color: #8b90a0; margin-bottom: 14px; }
+  .num { background: #2d5bff; color: #fff; width: 20px; height: 20px; border-radius: 50%;
+         display: grid; place-items: center; font-size: 11px; letter-spacing: 0; }
+  label { display: block; font-size: 13px; margin: 12px 0 5px; color: #c3c7d1; }
+  input { width: 100%; box-sizing: border-box; background: #0f1117; color: #e5e5e5;
+          border: 1px solid #2c3040; border-radius: 6px; padding: 10px 12px;
+          font-family: ui-monospace, monospace; font-size: 13px; }
+  input:focus { outline: none; border-color: #2d5bff; }
+  button { background: #2d5bff; color: #fff; border: 0; border-radius: 6px;
+           padding: 10px 18px; font-size: 14px; cursor: pointer; margin-top: 16px; }
+  button:hover:not(:disabled) { background: #4a72ff; }
+  button:disabled { background: #2c3040; color: #6b7080; cursor: not-allowed; }
+  button.ghost { background: #2c3040; }
+  button.ghost:hover:not(:disabled) { background: #3a3f52; }
+  .msg { margin-top: 14px; padding: 10px 12px; border-radius: 6px; font-size: 13px;
+         white-space: pre-wrap; word-break: break-word; display: none; }
+  .msg.show { display: block; }
+  .ok   { background: #10291f; color: #4ade80; border: 1px solid #1c4433; }
+  .err  { background: #2a1416; color: #f87171; border: 1px solid #4a1f22; }
+  .info { background: #14203a; color: #93b4ff; border: 1px solid #23375e; }
+  .hint { font-size: 12px; color: #8b90a0; margin-top: 8px; line-height: 1.5; }
+  pre { background: #0f1117; border: 1px solid #2c3040; border-radius: 6px; padding: 12px;
+        font-size: 12px; max-height: 260px; overflow: auto; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sharekhan Connection</h1>
+  <div class="sub">Tokens expire at midnight IST — this has to be redone each trading day.</div>
+
+  <div class="card">
+    <div class="step"><span class="num">1</span> Credentials</div>
+    <label for="apiKey">API key</label>
+    <input id="apiKey" placeholder="loaded from server if already configured" autocomplete="off" />
+    <label for="secretKey">Secret key</label>
+    <input id="secretKey" type="password" placeholder="required to exchange the token" autocomplete="off" />
+    <button id="generate">Generate Token</button>
+    <div class="hint">Saves the credentials, then opens Sharekhan's login page in a new tab.</div>
+    <div id="genMsg" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <div class="step"><span class="num">2</span> Token</div>
+    <label for="token">RequestToken — paste the whole redirect URL or just the token</label>
+    <input id="token" placeholder="http://127.0.0.1/?RequestToken=...&amp;state=12345" autocomplete="off" />
+    <button id="connect">Connect</button>
+    <div class="hint">After logging in, the browser lands on a page that may fail to load. That is
+      expected — copy the full address from the address bar and paste it above.</div>
+    <div id="connMsg" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <div class="step"><span class="num">3</span> Verify</div>
+    <button id="check" class="ghost">Check session</button>
+    <button id="test" class="ghost">Resolve RELIANCE, TCS, INFY</button>
+    <div id="testMsg" class="msg"></div>
+    <pre id="out" style="display:none"></pre>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function show(el, text, kind) {
+  el.textContent = text;
+  el.className = "msg show " + kind;
+}
+
+/** Surface the server's own error text instead of a generic "request failed". */
+async function call(url, options) {
+  const response = await fetch(url, options);
+  const raw = await response.text();
+  let parsed = null;
+  try { parsed = raw ? JSON.parse(raw) : null; } catch { /* non-JSON error page */ }
+  if (!response.ok) {
+    const detail = parsed && (parsed.message || parsed.error) ? (parsed.message || parsed.error) : raw;
+    throw new Error("HTTP " + response.status + (detail ? " — " + detail : ""));
+  }
+  return parsed;
+}
+
+// Prefill the API key from whatever the server already has, so an operator can
+// see at a glance whether a key is configured without retyping it.
+(async () => {
+  try {
+    const { url } = await call("/api/sharekhan/login-url");
+    const existing = new URL(url).searchParams.get("api_key");
+    if (existing) { $("apiKey").value = existing; $("apiKey").placeholder = ""; }
+  } catch { /* no key configured yet: leave the field empty */ }
+  refreshSession();
+})();
+
+$("generate").onclick = async () => {
+  const apiKey = $("apiKey").value.trim();
+  const secretKey = $("secretKey").value.trim();
+  const msg = $("genMsg");
+  if (!apiKey) return show(msg, "Enter an API key first.", "err");
+  if (!secretKey) return show(msg, "Enter the secret key too — Connect cannot work without it.", "err");
+  $("generate").disabled = true;
+  try {
+    await call("/api/sharekhan/configure", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ apiKey, secretKey })
+    });
+    const { url } = await call("/api/sharekhan/login-url");
+    window.open(url, "_blank", "noopener");
+    show(msg, "Login page opened in a new tab. Log in, then copy the redirect URL into step 2.", "info");
+  } catch (error) {
+    show(msg, String(error.message || error), "err");
+  } finally {
+    $("generate").disabled = false;
+  }
+};
+
+$("connect").onclick = async () => {
+  const requestToken = $("token").value.trim();
+  const msg = $("connMsg");
+  if (!requestToken) return show(msg, "Paste the redirect URL or token first.", "err");
+  $("connect").disabled = true;
+  try {
+    // JSON body, not a query string: the token is base64 and often contains '+',
+    // which a query parameter would silently turn into a space.
+    const result = await call("/api/sharekhan/connect", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ requestToken })
+    });
+    if (result && result.connected) {
+      show(msg, "Connected. Access token acquired.", "ok");
+      refreshSession();
+    } else {
+      show(msg, "Not connected. The token is usually either already used or expired — "
+              + "generate a fresh one in step 1. Also confirm the secret key is correct.", "err");
+    }
+  } catch (error) {
+    show(msg, String(error.message || error), "err");
+  } finally {
+    $("connect").disabled = false;
+  }
+};
+
+async function refreshSession() {
+  try {
+    const status = await call("/api/sharekhan/session");
+    const kind = !status.present ? "info" : status.expiredLikely ? "err" : "ok";
+    show($("testMsg"), status.detail, kind);
+  } catch (error) {
+    show($("testMsg"), String(error.message || error), "err");
+  }
+}
+
+$("check").onclick = refreshSession;
+
+$("test").onclick = async () => {
+  const msg = $("testMsg"), out = $("out");
+  $("test").disabled = true;
+  try {
+    const result = await call("/api/sharekhan/scrip-codes?symbols=RELIANCE,TCS,INFY");
+    out.style.display = "block";
+    out.textContent = JSON.stringify(result, null, 2);
+    const found = Object.keys(result.resolved || {}).length;
+    show(msg, `Resolved ${found} of 3 from an instrument master of ${result.total} symbols.`,
+         found ? "ok" : "err");
+  } catch (error) {
+    out.style.display = "none";
+    show(msg, String(error.message || error), "err");
+  } finally {
+    $("test").disabled = false;
+  }
+};
+</script>
+</body>
+</html>

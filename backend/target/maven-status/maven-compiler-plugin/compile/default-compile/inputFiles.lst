@@ -1,6 +1,6 @@
-D:\Coding\Stock Predictor\Stock-Predictor-v1.1.0\stock-app\backend\src\main\java\com\stockapp\backend\api\HistoricalDataController.java
-D:\Coding\Stock Predictor\Stock-Predictor-v1.1.0\stock-app\backend\src\main\java\com\stockapp\backend\BackendApplication.java
-D:\Coding\Stock Predictor\Stock-Predictor-v1.1.0\stock-app\backend\src\main\java\com\stockapp\backend\config\WebSocketConfig.java
-D:\Coding\Stock Predictor\Stock-Predictor-v1.1.0\stock-app\backend\src\main\java\com\stockapp\backend\sharekhan\SharekhanController.java
-D:\Coding\Stock Predictor\Stock-Predictor-v1.1.0\stock-app\backend\src\main\java\com\stockapp\backend\sharekhan\SharekhanService.java
-D:\Coding\Stock Predictor\Stock-Predictor-v1.1.0\stock-app\backend\src\main\java\com\stockapp\backend\websocket\PriceWebSocketHandler.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\api\HistoricalDataController.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\BackendApplication.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\config\WebSocketConfig.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\sharekhan\SharekhanController.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\sharekhan\SharekhanService.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\websocket\PriceWebSocketHandler.java

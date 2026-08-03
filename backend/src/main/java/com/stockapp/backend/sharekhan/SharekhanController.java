@@ -1,11 +1,16 @@
 package com.stockapp.backend.sharekhan;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Arrays;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/sharekhan")
@@ -14,8 +19,79 @@ public class SharekhanController {
     public SharekhanController(SharekhanService service) { this.service = service; }
     @PostMapping("/configure") public ConfigurationResponse configure(@RequestBody ConfigurationRequest request) { service.configure(request.apiKey(), request.secretKey()); return new ConfigurationResponse(true); }
     @GetMapping("/login-url") public LoginUrlResponse loginUrl() { return new LoginUrlResponse(service.loginUrl()); }
-    @PostMapping("/connect") public ConnectionResponse connect(@RequestParam String requestToken) { return new ConnectionResponse(service.connect(requestToken)); }
+    /**
+     * Exchange a RequestToken for an access token.
+     *
+     * Takes the token in a JSON BODY, not a query parameter, and this is not
+     * cosmetic: the RequestToken is base64 and frequently contains '+'. In a
+     * query string '+' is decoded as a space, which silently corrupts the token
+     * and surfaces later as an unhelpful "session generation failed". A JSON
+     * body is not subject to that decoding.
+     *
+     * Accepts either the bare token or the whole redirect URL pasted straight
+     * from the browser address bar -- see SharekhanService.extractRequestToken.
+     *
+     * Example:
+     *   POST /api/sharekhan/connect
+     *   {"requestToken": "http://127.0.0.1/?RequestToken=abc+def%3D&state=12345"}
+     */
+    @PostMapping("/connect")
+    public ConnectionResponse connect(@RequestBody ConnectRequest request) {
+        if (request == null || request.requestToken() == null || request.requestToken().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "requestToken must not be empty");
+        }
+        return new ConnectionResponse(service.connect(request.requestToken()));
+    }
+
+    /** Whether a usable access token is currently held, and when it was issued. */
+    @GetMapping("/session")
+    public SharekhanService.SessionStatus session() { return service.sessionStatus(); }
     @GetMapping("/history") public Object history(@RequestParam String exchange, @RequestParam String scripCode, @RequestParam(defaultValue = "daily") String interval) { return service.historical(exchange, scripCode, interval).toMap(); }
+
+    /** Full instrument master for an exchange, as symbol -> scripCode. Cached after first call. */
+    @GetMapping("/instruments")
+    public Object instruments(@RequestParam(defaultValue = SharekhanService.NSE_CASH) String exchange,
+                              @RequestParam(defaultValue = "false") boolean refresh) {
+        return refresh ? service.refreshInstruments(exchange) : service.instruments(exchange);
+    }
+
+    /**
+     * Resolve a specific ticker list, e.g.
+     * GET /api/sharekhan/scrip-codes?symbols=RELIANCE,TCS,INFY
+     * Returns both the resolved codes and the symbols that were not found, so a
+     * partial match is visible instead of silently shrinking the result.
+     */
+    @GetMapping("/scrip-codes")
+    public SharekhanService.Resolution scripCodes(@RequestParam String symbols,
+                                                  @RequestParam(defaultValue = SharekhanService.NSE_CASH) String exchange) {
+        List<String> requested = Arrays.stream(symbols.split(","))
+                .map(String::trim).filter(value -> !value.isEmpty()).toList();
+        if (requested.isEmpty()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "symbols must not be empty");
+        return service.resolve(exchange, requested);
+    }
+
+    /**
+     * Same as the GET form, but takes the ticker list in a JSON body.
+     *
+     * The GET variant puts every symbol in the query string, which for the full
+     * ~529-symbol universe runs to several kilobytes and risks tripping Tomcat's
+     * max header size (8 KB by default) -- a failure that shows up as an opaque
+     * 400 rather than anything about length. A body has no such limit.
+     *
+     * POST /api/sharekhan/scrip-codes  {"symbols":["RELIANCE","TCS"],"exchange":"NC"}
+     */
+    @PostMapping("/scrip-codes")
+    public SharekhanService.Resolution scripCodesBulk(@RequestBody ScripCodeRequest request) {
+        if (request == null || request.symbols() == null || request.symbols().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "symbols must not be empty");
+        }
+        String exchange = request.exchange() == null || request.exchange().isBlank()
+                ? SharekhanService.NSE_CASH : request.exchange();
+        return service.resolve(exchange, request.symbols());
+    }
+
+    public record ScripCodeRequest(List<String> symbols, String exchange) { }
+    public record ConnectRequest(String requestToken) { }
     public record ConfigurationRequest(String apiKey, String secretKey) { }
     public record ConfigurationResponse(boolean configured) { }
     public record LoginUrlResponse(String url) { }
