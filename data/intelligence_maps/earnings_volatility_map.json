@@ -1,0 +1,131 @@
+{
+  "earnings_volatility_rules": {
+    "earnings_beat": {
+      "eps_surprise_threshold": 5.0,
+      "revenue_surprise_threshold": 3.0,
+      "volatility_multiplier": 1.5,
+      "duration_days": 3,
+      "price_impact": "positive",
+      "expected_magnitude": 0.03,
+      "reasoning": "Strong earnings beat typically drives 3-5% price increase"
+    },
+    
+    "earnings_miss": {
+      "eps_surprise_threshold": -3.0,
+      "revenue_surprise_threshold": -2.0,
+      "volatility_multiplier": 2.0,
+      "duration_days": 5,
+      "price_impact": "negative",
+      "expected_magnitude": -0.05,
+      "reasoning": "Earnings miss creates uncertainty, 5-8% downside risk"
+    },
+    
+    "revenue_beat_eps_miss": {
+      "revenue_surprise_threshold": 2.0,
+      "eps_surprise_threshold": -2.0,
+      "volatility_multiplier": 1.8,
+      "duration_days": 3,
+      "price_impact": "mixed",
+      "expected_magnitude": -0.01,
+      "reasoning": "Mixed signals create high volatility, slight negative bias"
+    },
+    
+    "revenue_miss_eps_beat": {
+      "revenue_surprise_threshold": -2.0,
+      "eps_surprise_threshold": 2.0,
+      "volatility_multiplier": 1.6,
+      "duration_days": 2,
+      "price_impact": "mixed",
+      "expected_magnitude": 0.005,
+      "reasoning": "Cost cutting improves EPS but revenue concern remains"
+    },
+    
+    "major_earnings_beat": {
+      "eps_surprise_threshold": 10.0,
+      "revenue_surprise_threshold": 5.0,
+      "volatility_multiplier": 2.5,
+      "duration_days": 5,
+      "price_impact": "positive",
+      "expected_magnitude": 0.08,
+      "reasoning": "Exceptional results drive sustained upward momentum"
+    },
+    
+    "guidance_raise": {
+      "guidance_change_threshold": 5.0,
+      "volatility_multiplier": 1.4,
+      "duration_days": 10,
+      "price_impact": "positive",
+      "expected_magnitude": 0.04,
+      "reasoning": "Raised guidance signals strong future performance"
+    },
+    
+    "guidance_cut": {
+      "guidance_change_threshold": -5.0,
+      "volatility_multiplier": 2.2,
+      "duration_days": 15,
+      "price_impact": "negative",
+      "expected_magnitude": -0.07,
+      "reasoning": "Cut guidance creates long-term uncertainty"
+    }
+  },
+  
+  "earnings_surprise_history_weights": {
+    "consecutive_beats": {
+      "2_quarters": 1.2,
+      "3_quarters": 1.4,
+      "4_quarters": 1.6,
+      "5_plus_quarters": 1.8,
+      "reasoning": "Consistent beat record increases credibility"
+    },
+    
+    "consecutive_misses": {
+      "2_quarters": 0.8,
+      "3_quarters": 0.6,
+      "4_quarters": 0.5,
+      "reasoning": "Pattern of misses reduces market confidence"
+    }
+  },
+  
+  "sector_earnings_sensitivity": {
+    "IT": {
+      "volatility_multiplier": 1.3,
+      "reasoning": "High growth expectations make IT sensitive to earnings"
+    },
+    "Banking": {
+      "volatility_multiplier": 1.5,
+      "reasoning": "Asset quality concerns amplify earnings impact"
+    },
+    "Energy": {
+      "volatility_multiplier": 0.9,
+      "reasoning": "Commodity-driven, earnings less important than oil prices"
+    },
+    "FMCG": {
+      "volatility_multiplier": 0.7,
+      "reasoning": "Stable demand, earnings surprises have muted impact"
+    },
+    "Pharma": {
+      "volatility_multiplier": 1.2,
+      "reasoning": "Regulatory uncertainty amplifies earnings volatility"
+    }
+  },
+  
+  "analyst_rating_impact": {
+    "upgrade": {
+      "price_impact": 0.02,
+      "duration_days": 7,
+      "reasoning": "Analyst upgrade signals positive outlook"
+    },
+    "downgrade": {
+      "price_impact": -0.03,
+      "duration_days": 10,
+      "reasoning": "Downgrade creates selling pressure"
+    },
+    "rating_change_consecutive": {
+      "2_upgrades": 0.04,
+      "3_upgrades": 0.06,
+      "2_downgrades": -0.05,
+      "3_downgrades": -0.08,
+      "reasoning": "Multiple rating changes signal trend shift"
+    }
+  }
+}

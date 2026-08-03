@@ -1,0 +1,101 @@
+{
+  "policy_mappings": {
+    "oil_import_duty_increase": {
+      "affected_sectors": ["Energy", "Chemicals", "Transport"],
+      "impact_type": "negative",
+      "magnitude": 0.15,
+      "magnitude_label": "high",
+      "affected_companies": ["RELIANCE", "IOCL", "BPCL"],
+      "reasoning": "Higher raw material costs compress refining margins and increase input costs"
+    },
+    
+    "corporate_tax_cut": {
+      "affected_sectors": ["all"],
+      "impact_type": "positive",
+      "magnitude": 0.10,
+      "magnitude_label": "medium",
+      "affected_companies": [],
+      "reasoning": "Higher after-tax profits boost valuations across all companies"
+    },
+    
+    "telecom_spectrum_auction": {
+      "affected_sectors": ["Telecom"],
+      "impact_type": "negative",
+      "magnitude": 0.08,
+      "magnitude_label": "medium",
+      "affected_companies": ["BHARTIARTL", "RELIANCE"],
+      "reasoning": "High spectrum costs increase debt burden and reduce free cash flow"
+    },
+    
+    "infrastructure_spending_boost": {
+      "affected_sectors": ["Construction", "Cement", "Steel", "Capital Goods"],
+      "impact_type": "positive",
+      "magnitude": 0.20,
+      "magnitude_label": "high",
+      "affected_companies": ["LT", "ULTRACEMCO", "TATASTEEL"],
+      "reasoning": "Increased government orders and demand for construction materials"
+    },
+    
+    "gst_rate_change": {
+      "affected_sectors": ["FMCG", "Auto", "Retail"],
+      "impact_type": "mixed",
+      "magnitude": 0.05,
+      "magnitude_label": "low",
+      "affected_companies": ["HINDUNILVR", "MARUTI", "ITC"],
+      "reasoning": "Rate changes affect consumer prices and demand"
+    },
+    
+    "rupee_depreciation": {
+      "affected_sectors": ["IT", "Pharma"],
+      "impact_type": "positive",
+      "magnitude": 0.12,
+      "magnitude_label": "medium",
+      "affected_companies": ["TCS", "INFY", "WIPRO", "SUNPHARMA"],
+      "reasoning": "Most revenue in USD, rupee depreciation boosts earnings"
+    },
+    
+    "import_restrictions": {
+      "affected_sectors": ["Electronics", "Auto"],
+      "impact_type": "mixed",
+      "magnitude": 0.10,
+      "magnitude_label": "medium",
+      "affected_companies": ["MARUTI", "TATAMOTORS"],
+      "reasoning": "Protects domestic manufacturers but increases component costs"
+    },
+    
+    "banking_regulation_tightening": {
+      "affected_sectors": ["Banking", "NBFC"],
+      "impact_type": "negative",
+      "magnitude": 0.08,
+      "magnitude_label": "medium",
+      "affected_companies": ["HDFCBANK", "ICICIBANK", "SBIN", "BAJFINANCE"],
+      "reasoning": "Stricter norms increase compliance costs and reduce lending flexibility"
+    },
+    
+    "green_energy_subsidy": {
+      "affected_sectors": ["Energy", "Utilities"],
+      "impact_type": "positive",
+      "magnitude": 0.15,
+      "magnitude_label": "high",
+      "affected_companies": ["NTPC", "POWERGRID", "ADANIGREEN"],
+      "reasoning": "Government support accelerates renewable energy adoption"
+    },
+    
+    "agriculture_loan_waiver": {
+      "affected_sectors": ["Banking", "FMCG"],
+      "impact_type": "mixed",
+      "magnitude": 0.07,
+      "magnitude_label": "medium",
+      "affected_companies": ["SBIN", "HDFCBANK", "HINDUNILVR"],
+      "reasoning": "Improves rural liquidity but may stress bank balance sheets"
+    }
+  },
+  
+  "policy_keywords": {
+    "budget_announcement": ["budget", "fiscal", "tax", "duty", "subsidy"],
+    "monetary_policy": ["repo rate", "interest rate", "rbi", "liquidity"],
+    "regulatory_change": ["sebi", "regulation", "compliance", "norm"],
+    "trade_policy": ["import", "export", "tariff", "free trade"],
+    "sector_specific": ["telecom", "banking", "insurance", "pharma"]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "sector_commodity_correlations": {
+    "Energy": {
+      "crude_oil": {
+        "correlation": 0.75,
+        "lag_days": 1,
+        "reasoning": "Oil prices directly affect refining margins and revenue",
+        "impact_direction": "positive"
+      },
+      "natural_gas": {
+        "correlation": 0.60,
+        "lag_days": 2,
+        "reasoning": "Natural gas is key input for petrochemicals",
+        "impact_direction": "mixed"
+      },
+      "usd_inr": {
+        "correlation": -0.40,
+        "lag_days": 0,
+        "reasoning": "Oil imports in USD, rupee appreciation reduces costs",
+        "impact_direction": "negative"
+      }
+    },
+    
+    "IT": {
+      "usd_inr": {
+        "correlation": 0.65,
+        "lag_days": 0,
+        "reasoning": "Most revenue in USD, rupee depreciation boosts earnings",
+        "impact_direction": "positive"
+      },
+      "nasdaq": {
+        "correlation": 0.55,
+        "lag_days": 1,
+        "reasoning": "US tech spending drives Indian IT demand",
+        "impact_direction": "positive"
+      },
+      "vix": {
+        "correlation": -0.35,
+        "lag_days": 0,
+        "reasoning": "Market fear reduces IT project spending",
+        "impact_direction": "negative"
+      }
+    },
+    
+    "Auto": {
+      "crude_oil": {
+        "correlation": -0.40,
+        "lag_days": 7,
+        "reasoning": "Higher fuel prices reduce vehicle demand",
+        "impact_direction": "negative"
+      },
+      "steel": {
+        "correlation": -0.35,
+        "lag_days": 3,
+        "reasoning": "Higher steel prices increase production costs",
+        "impact_direction": "negative"
+      },
+      "consumer_confidence": {
+        "correlation": 0.70,
+        "lag_days": 14,
+        "reasoning": "Consumer sentiment drives auto purchases",
+        "impact_direction": "positive"
+      }
+    },
+    
+    "Banking": {
+      "gold": {
+        "correlation": -0.30,
+        "lag_days": 0,
+        "reasoning": "Gold investment competes with bank deposits",
+        "impact_direction": "negative"
+      },
+      "vix": {
+        "correlation": -0.45,
+        "lag_days": 0,
+        "reasoning": "Market volatility increases loan defaults",
+        "impact_direction": "negative"
+      },
+      "real_estate_index": {
+        "correlation": 0.50,
+        "lag_days": 5,
+        "reasoning": "Real estate growth drives mortgage lending",
+        "impact_direction": "positive"
+      }
+    },
+    
+    "Pharma": {
+      "usd_inr": {
+        "correlation": 0.60,
+        "lag_days": 0,
+        "reasoning": "Export-oriented, rupee depreciation helps",
+        "impact_direction": "positive"
+      },
+      "crude_oil": {
+        "correlation": -0.25,
+        "lag_days": 3,
+        "reasoning": "Oil-based raw materials for drugs",
+        "impact_direction": "negative"
+      }
+    },
+    
+    "Metals": {
+      "steel": {
+        "correlation": 0.85,
+        "lag_days": 0,
+        "reasoning": "Direct exposure to steel prices",
+        "impact_direction": "positive"
+      },
+      "iron_ore": {
+        "correlation": 0.75,
+        "lag_days": 2,
+        "reasoning": "Primary raw material",
+        "impact_direction": "mixed"
+      },
+      "china_pmi": {
+        "correlation": 0.60,
+        "lag_days": 7,
+        "reasoning": "China demand drives global metal prices",
+        "impact_direction": "positive"
+      }
+    },
+    
+    "FMCG": {
+      "crude_oil": {
+        "correlation": -0.30,
+        "lag_days": 14,
+        "reasoning": "Oil affects packaging and transport costs",
+        "impact_direction": "negative"
+      },
+      "agricultural_commodities": {
+        "correlation": -0.40,
+        "lag_days": 30,
+        "reasoning": "Raw material costs for food products",
+        "impact_direction": "negative"
+      },
+      "rural_income": {
+        "correlation": 0.65,
+        "lag_days": 21,
+        "reasoning": "Rural demand drives FMCG sales",
+        "impact_direction": "positive"
+      }
+    },
+    
+    "Cement": {
+      "coal": {
+        "correlation": -0.50,
+        "lag_days": 7,
+        "reasoning": "Coal is main energy source for cement kilns",
+        "impact_direction": "negative"
+      },
+      "infrastructure_spending": {
+        "correlation": 0.75,
+        "lag_days": 30,
+        "reasoning": "Government spending drives cement demand",
+        "impact_direction": "positive"
+      }
+    }
+  },
+  
+  "commodity_symbols": {
+    "crude_oil": "CL=F",
+    "natural_gas": "NG=F",
+    "gold": "GC=F",
+    "silver": "SI=F",
+    "steel": "^SPGSST",
+    "copper": "HG=F",
+    "aluminum": "ALI=F"
+  }
+}

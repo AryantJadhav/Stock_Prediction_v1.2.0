@@ -1,0 +1,247 @@
+# =============================================================
+# Stock_Prediction_v1.2.0 -- commit CODE ONLY.
+#
+# Models, checkpoints, shards, TFRecords, parquet datasets and
+# virtualenvs stay local. Everything needed to REBUILD them
+# (source, configs, requirements, small reference CSVs) is
+# committed, so a fresh clone can regenerate the rest.
+#
+# Small hand-maintained inputs are explicitly un-ignored near the
+# bottom -- see "Keep these". They are inputs to the pipeline, not
+# outputs of it, and losing them means re-doing manual work.
+# =============================================================
+
+# ─────────────────────────────────────────────
+# OS
+# ─────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ─────────────────────────────────────────────
+# IDE / Editor
+# ─────────────────────────────────────────────
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.history/
+
+# ─────────────────────────────────────────────
+# Python (all branches)
+# ─────────────────────────────────────────────
+.venv/
+.venv-*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+MANIFEST
+wheels/
+sdist/
+var/
+*.spec
+
+# ─────────────────────────────────────────────
+# Trained models & checkpoints -- ALL branches
+# The point of this file: never commit these.
+# ─────────────────────────────────────────────
+*.pt
+*.pth
+*.ckpt
+*.keras
+*.h5
+*.hdf5
+*.pb
+*.onnx
+*.safetensors
+*.tflite
+*.joblib
+*.pkl
+*.pickle
+*.npy
+*.npz
+
+# ─────────────────────────────────────────────
+# Artifact directories (models, shards, logs, metrics)
+# ─────────────────────────────────────────────
+artifacts/
+*/artifacts/
+branch-a/artifacts/
+branch-b/artifacts/
+branch-e/artifacts/
+
+# Resume/progress state -- machine-local, meaningless in a repo
+*.progress.json
+build-state.json
+pipeline-state.json
+progress.json
+
+# ─────────────────────────────────────────────
+# Datasets -- raw, intermediate and generated
+# ─────────────────────────────────────────────
+data/
+*/data/
+branch-a/data/
+branch-b/data/
+branch-e/data/
+
+*.parquet
+*.tfrecord
+*.tfrecord.gz
+*.arrow
+*.feather
+*.jsonl
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated shard/record trees
+**/tfrecords/
+**/tfrecords-contextual/
+**/parquet_stocks/
+**/shards/
+**/split=*/
+**/timeframe=*/
+**/symbol=*/
+**/lakehouse/
+**/previews/
+
+# GDELT fetch cache
+.gdelt_cache/
+**/.gdelt_cache/
+
+# HuggingFace / FinBERT model cache (branch-e)
+.hf_cache/
+**/.hf_cache/
+
+# ─────────────────────────────────────────────
+# Experiment tracking / logs
+# ─────────────────────────────────────────────
+mlruns/
+mlflow.db
+lightning_logs/
+**/lightning_logs/
+runs/
+logs/
+tensorboard_logs/
+*.log
+*.log.*
+data_quality_audit.stdout.log
+data_quality_audit.stderr.log
+
+# ─────────────────────────────────────────────
+# Backend -- Java / Maven / Spring Boot
+# ─────────────────────────────────────────────
+backend/target/
+backend/.mvn/timing.properties
+backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+backend/src/main/resources/application-local.properties
+backend/src/main/resources/application-local.yml
+backend/src/main/resources/application-secrets.properties
+
+# ─────────────────────────────────────────────
+# Frontend -- Node / Electron
+# ─────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/.electron-data/
+frontend/dist/
+frontend/out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# ─────────────────────────────────────────────
+# Secrets -- NEVER commit
+# (branch-e/.env holds a live marketaux API key)
+# ─────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+secrets.yaml
+secrets.yml
+credentials.json
+service-account*.json
+
+# ─────────────────────────────────────────────
+# Archives / deploy bundles
+# These are packaged builds of things already in the repo (or of
+# models, which are excluded above), so committing them both
+# duplicates content and blows past GitHub's 100MB file limit.
+# ─────────────────────────────────────────────
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tar.xz
+*.zip
+*.7z
+*.rar
+*.gz
+*.bz2
+*.xz
+stock_prediction_deploy*
+
+# ─────────────────────────────────────────────
+# Temporary files
+# ─────────────────────────────────────────────
+*.tmp
+*.temp
+*.partial
+*.bak
+*.swp
+*.swo
+*~
+=2.21,
+
+# =============================================================
+# Keep these -- small, hand-maintained pipeline INPUTS.
+# The broad data/ and *.csv rules above would otherwise drop
+# them, and they represent manual work that is painful to redo.
+# "!" un-ignores a file, but only if its parent directory is not
+# itself ignored -- hence the explicit !data/ re-inclusion first.
+# =============================================================
+!.gitignore
+!data/
+data/*
+!data/nse_company_names.csv
+!data/rbi_mpc_dates.csv
+!data/EQUITY_L.csv
+!data/intelligence_maps/
+!**/requirements.txt
+!**/pipeline.example.json
+!**/*.md
