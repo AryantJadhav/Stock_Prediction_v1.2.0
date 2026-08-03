@@ -54,6 +54,32 @@ public class SharekhanService {
         this.apiKey = blank(apiKey); this.vendorKey = blank(vendorKey); this.secretKey = blank(secretKey); this.state = state; this.versionId = number(versionId); this.accessToken = blank(accessToken);
     }
     public void configure(String apiKey, String secretKey) { this.apiKey = blank(apiKey); this.secretKey = blank(secretKey); }
+
+    /**
+     * Reinstate a previously issued access token (e.g. loaded from Supabase
+     * after a restart) instead of forcing a fresh Sharekhan login.
+     *
+     * issuedAt is carried across so sessionStatus() can still tell whether the
+     * token has crossed midnight IST -- a restored token that was already stale
+     * must not look fresh just because it was loaded a moment ago.
+     */
+    public void restoreSession(String apiKey, String secretKey, String accessToken, Instant issuedAt) {
+        if (apiKey != null && !apiKey.isBlank()) this.apiKey = apiKey.trim();
+        if (secretKey != null && !secretKey.isBlank()) this.secretKey = secretKey.trim();
+        if (accessToken != null && !accessToken.isBlank()) {
+            this.accessToken = accessToken.trim();
+            this.issuedAt = issuedAt == null ? Instant.now() : issuedAt;
+            // A restored token belongs to a different login than whatever the
+            // instrument cache was filled from; drop it so lookups re-fetch
+            // under the credentials now in effect.
+            instrumentCache.clear();
+        }
+    }
+
+    /** The live access token, so it can be persisted. Null when not connected. */
+    public String currentAccessToken() { return accessToken; }
+
+    public Instant issuedAt() { return issuedAt; }
     /**
      * getLoginURL declares "throws NullPointerException", and the known-good
      * Python flow (auth_helper.py) calls it with EMPTY STRINGS for vendor_key
@@ -124,18 +150,33 @@ public class SharekhanService {
      */
     public SessionStatus sessionStatus() {
         if (accessToken == null || issuedAt == null) {
-            return new SessionStatus(false, null, false, "No access token; POST /api/sharekhan/connect with a fresh RequestToken");
+            return new SessionStatus(false, null, false, 0,
+                    "Not connected. Generate a token and paste the redirect URL to connect.");
         }
         LocalDate issuedDay = issuedAt.atZone(IST).toLocalDate();
         LocalDate today = Instant.now().atZone(IST).toLocalDate();
         boolean stale = issuedDay.isBefore(today);
-        return new SessionStatus(true, issuedAt.toString(), stale,
-                stale ? "Token was issued on " + issuedDay + " IST and expired at midnight; re-run the login flow"
-                      : "Token issued today (" + issuedDay + " IST)");
+        if (stale) {
+            return new SessionStatus(true, issuedAt.toString(), true, 0,
+                    "Token was issued on " + issuedDay + " IST and expired at 11:59 PM that day. "
+                  + "Generate a new one.");
+        }
+        // Sharekhan tokens die at the IST day boundary, so "time left" is simply
+        // the distance to the next midnight rather than a fixed lifetime.
+        long minutesLeft = java.time.Duration.between(
+                Instant.now().atZone(IST),
+                today.plusDays(1).atStartOfDay(IST)).toMinutes();
+        long hours = minutesLeft / 60, minutes = minutesLeft % 60;
+        return new SessionStatus(true, issuedAt.toString(), false, minutesLeft,
+                "Active until 11:59 PM IST today — about " + hours + "h " + minutes + "m left.");
     }
 
-    /** @param expiredLikely true when the token predates today's IST midnight rollover. */
-    public record SessionStatus(boolean present, String issuedAt, boolean expiredLikely, String detail) { }
+    /**
+     * @param expiredLikely  true when the token predates today's IST midnight rollover
+     * @param minutesRemaining minutes until 11:59 PM IST; 0 when already expired
+     */
+    public record SessionStatus(boolean present, String issuedAt, boolean expiredLikely,
+                                long minutesRemaining, String detail) { }
     public JSONObject historical(String exchange, String scripCode, String interval) { require(apiKey, "SHAREKHAN_API_KEY"); require(accessToken, "SHAREKHAN_ACCESS_TOKEN"); return new SharekhanConnect(vendorKey, apiKey, accessToken).getHistorical(exchange, scripCode, interval); }
 
     /** Raw instrument-master response for an exchange, straight from the SDK. */

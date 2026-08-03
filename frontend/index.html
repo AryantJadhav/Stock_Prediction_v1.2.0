@@ -22,6 +22,33 @@
 <body>
   <div id="root"></div>
 
-  <script src="dashboard.js"></script>
+  <!--
+    Session guard. Runs BEFORE dashboard.js so the workspace never renders for a
+    signed-out user, and validates the token against the backend rather than
+    trusting its mere presence in sessionStorage (which the user controls).
+    dashboard.js is only injected once /api/auth/me confirms the session.
+  -->
+  <script>
+    (async () => {
+      const token = sessionStorage.getItem("authToken");
+      if (!token) { location.replace("login.html"); return; }
+      try {
+        const response = await fetch("/api/auth/me", {
+          headers: { Authorization: "Bearer " + token }
+        });
+        if (!response.ok) throw new Error("session rejected");
+      } catch {
+        // Expired, unknown, or backend unreachable -- either way the dashboard
+        // would be useless, so send the user back to sign in.
+        sessionStorage.removeItem("authToken");
+        sessionStorage.removeItem("authUser");
+        location.replace("login.html");
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "dashboard.js";
+      document.body.appendChild(script);
+    })();
+  </script>
 </body>
 </html>

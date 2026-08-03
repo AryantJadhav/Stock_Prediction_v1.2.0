@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,7 +17,50 @@ import java.util.List;
 @RequestMapping("/api/sharekhan")
 public class SharekhanController {
     private final SharekhanService service;
-    public SharekhanController(SharekhanService service) { this.service = service; }
+    private final com.stockapp.backend.storage.BrokerCredentialController credentials;
+    private final com.stockapp.backend.auth.AuthService auth;
+
+    public SharekhanController(SharekhanService service,
+                               com.stockapp.backend.storage.BrokerCredentialController credentials,
+                               com.stockapp.backend.auth.AuthService auth) {
+        this.service = service;
+        this.credentials = credentials;
+        this.auth = auth;
+    }
+
+    /**
+     * Reload this user's saved credentials and access token from Supabase into
+     * the running service.
+     *
+     * Called by the dashboard on load so a backend restart no longer costs a
+     * fresh Sharekhan login -- the token is only invalid once it crosses
+     * midnight IST, not because this process bounced.
+     */
+    @PostMapping("/restore")
+    public SharekhanService.SessionStatus restore(
+            @RequestHeader(value = org.springframework.http.HttpHeaders.AUTHORIZATION, required = false) String authorization) {
+        String user = auth.requireUsername(bearerToken(authorization));
+        var saved = credentials.load(user);
+        if (saved == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND,
+                    "No saved Sharekhan credentials for this account");
+        }
+        java.time.Instant issuedAt = null;
+        try {
+            if (saved.tokenIssuedAt() != null) issuedAt = java.time.Instant.parse(saved.tokenIssuedAt());
+        } catch (Exception ignored) {
+            // A malformed timestamp should not block restoring the token; the
+            // session check will simply treat it as issued now.
+        }
+        service.restoreSession(saved.apiKey(), saved.secretKey(), saved.accessToken(), issuedAt);
+        return service.sessionStatus();
+    }
+
+    private String bearerToken(String authorization) {
+        if (authorization == null) return null;
+        return authorization.regionMatches(true, 0, "Bearer ", 0, 7)
+                ? authorization.substring(7).trim() : authorization.trim();
+    }
     @PostMapping("/configure") public ConfigurationResponse configure(@RequestBody ConfigurationRequest request) { service.configure(request.apiKey(), request.secretKey()); return new ConfigurationResponse(true); }
     @GetMapping("/login-url") public LoginUrlResponse loginUrl() { return new LoginUrlResponse(service.loginUrl()); }
     /**
@@ -36,11 +80,30 @@ public class SharekhanController {
      *   {"requestToken": "http://127.0.0.1/?RequestToken=abc+def%3D&state=12345"}
      */
     @PostMapping("/connect")
-    public ConnectionResponse connect(@RequestBody ConnectRequest request) {
+    public ConnectionResponse connect(
+            @RequestBody ConnectRequest request,
+            @RequestHeader(value = org.springframework.http.HttpHeaders.AUTHORIZATION, required = false) String authorization) {
         if (request == null || request.requestToken() == null || request.requestToken().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "requestToken must not be empty");
         }
-        return new ConnectionResponse(service.connect(request.requestToken()));
+        boolean connected = service.connect(request.requestToken());
+        // Persist the freshly issued token so it outlives this process. Best
+        // effort on purpose: a Supabase outage should not turn a successful
+        // Sharekhan login into a reported failure -- the session is live either
+        // way, it just would not survive a restart.
+        boolean saved = false;
+        if (connected) {
+            try {
+                String user = auth.usernameFor(bearerToken(authorization)).orElse(null);
+                if (user != null) {
+                    credentials.storeAccessToken(user, service.currentAccessToken());
+                    saved = true;
+                }
+            } catch (Exception ignored) {
+                // reported via the saved=false flag below
+            }
+        }
+        return new ConnectionResponse(connected, saved);
     }
 
     /** Whether a usable access token is currently held, and when it was issued. */
@@ -95,5 +158,6 @@ public class SharekhanController {
     public record ConfigurationRequest(String apiKey, String secretKey) { }
     public record ConfigurationResponse(boolean configured) { }
     public record LoginUrlResponse(String url) { }
-    public record ConnectionResponse(boolean connected) { }
+    /** @param tokenSaved false when the session is live but could not be persisted to Supabase. */
+    public record ConnectionResponse(boolean connected, boolean tokenSaved) { }
 }

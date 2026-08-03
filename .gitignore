@@ -194,6 +194,8 @@ package-lock.json
 secrets.json
 secrets.yaml
 secrets.yml
+secrets.local.ps1
+!secrets.example.ps1
 credentials.json
 service-account*.json
 
