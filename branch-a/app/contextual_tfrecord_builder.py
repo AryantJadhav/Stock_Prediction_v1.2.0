@@ -69,7 +69,8 @@ def load_company_context(symbol: str) -> CompanyContext:
     )
     try:
         cursor = connection.cursor(dictionary=True)
-        cursor.execute("SELECT company_id, symbol, exchange, sector, industry, sub_industry, market_cap FROM company WHERE UPPER(symbol) = UPPER(%s)", (symbol,))
+        clean_sym = symbol.replace("_MINUTE", "").replace("_minute", "")
+        cursor.execute("SELECT company_id, symbol, exchange, sector, industry, sub_industry, market_cap FROM company WHERE UPPER(symbol) = UPPER(%s)", (clean_sym,))
         company = cursor.fetchone()
         if not company:
             raise ValueError(f"no company metadata found for symbol {symbol}")

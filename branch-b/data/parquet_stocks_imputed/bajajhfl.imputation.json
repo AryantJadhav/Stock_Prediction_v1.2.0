@@ -1,0 +1,13 @@
+{
+  "table": "bajajhfl",
+  "source_rows": 144445,
+  "output_rows": 144466,
+  "imputed_rows": 21,
+  "imputed_session_count": 4,
+  "imputed_sessions": [
+    "2024-09-16",
+    "2024-11-13",
+    "2025-11-19",
+    "2025-12-15"
+  ]
+}

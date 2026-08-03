@@ -1,0 +1,6 @@
+{
+  "table": "irctc",
+  "source_rows": 557399,
+  "kept_rows": 552899,
+  "future_rows_removed": 4500
+}

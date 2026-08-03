@@ -1,0 +1,6 @@
+{
+  "table": "hdbfs",
+  "source_rows": 70753,
+  "kept_rows": 66407,
+  "future_rows_removed": 4346
+}

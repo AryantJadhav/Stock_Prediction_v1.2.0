@@ -1,0 +1,12 @@
+{
+  "table": "lgeindia",
+  "source_rows": 44259,
+  "output_rows": 44265,
+  "imputed_rows": 6,
+  "imputed_session_count": 3,
+  "imputed_sessions": [
+    "2025-11-19",
+    "2025-12-15",
+    "2026-02-26"
+  ]
+}

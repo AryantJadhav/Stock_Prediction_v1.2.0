@@ -1,0 +1,10 @@
+{
+  "table": "tmcv",
+  "source_rows": 37452,
+  "output_rows": 37455,
+  "imputed_rows": 3,
+  "imputed_session_count": 1,
+  "imputed_sessions": [
+    "2025-12-15"
+  ]
+}

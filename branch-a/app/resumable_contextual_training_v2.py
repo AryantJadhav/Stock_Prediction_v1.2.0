@@ -32,8 +32,13 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--symbol", default=None,
+                        help="Optional: scope training to a single company symbol. "
+                             "If omitted, trains on all symbols under the timeframe.")
     args = parser.parse_args()
     root = args.data_dir / f"timeframe={args.timeframe}"
+    if args.symbol:
+        root = root / f"symbol={args.symbol.upper()}"
     checkpoint = args.output.with_name(args.output.stem + ".checkpoint.keras")
     progress_path = args.output.with_name(args.output.stem + ".progress.json")
     state = json.loads(progress_path.read_text(encoding="utf-8")) if progress_path.exists() else {}

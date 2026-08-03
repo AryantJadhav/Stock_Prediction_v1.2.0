@@ -1,0 +1,3185 @@
+{
+  "input_dir": "data/parquet_stocks_imputed",
+  "output_dir": "data/parquet_stocks_ready",
+  "as_of": "2026-07-31",
+  "stock_count": 529,
+  "source_rows": 254312921,
+  "kept_rows": 252215537,
+  "future_rows_removed": 2097384,
+  "reports": [
+    {
+      "table": "360one_minute",
+      "source_rows": 556852,
+      "kept_rows": 556852,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "3mindia",
+      "source_rows": 557173,
+      "kept_rows": 557173,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "aadharhfc",
+      "source_rows": 176044,
+      "kept_rows": 176044,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "aartiind",
+      "source_rows": 557242,
+      "kept_rows": 557242,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "aavas",
+      "source_rows": 557275,
+      "kept_rows": 557275,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "abb",
+      "source_rows": 557254,
+      "kept_rows": 557254,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "abbotindia",
+      "source_rows": 557291,
+      "kept_rows": 552895,
+      "future_rows_removed": 4396
+    },
+    {
+      "table": "abcapital",
+      "source_rows": 557332,
+      "kept_rows": 552898,
+      "future_rows_removed": 4434
+    },
+    {
+      "table": "abdl",
+      "source_rows": 163952,
+      "kept_rows": 159466,
+      "future_rows_removed": 4486
+    },
+    {
+      "table": "abfrl",
+      "source_rows": 557293,
+      "kept_rows": 552855,
+      "future_rows_removed": 4438
+    },
+    {
+      "table": "ablbl",
+      "source_rows": 73456,
+      "kept_rows": 69015,
+      "future_rows_removed": 4441
+    },
+    {
+      "table": "abrel",
+      "source_rows": 557344,
+      "kept_rows": 552899,
+      "future_rows_removed": 4445
+    },
+    {
+      "table": "abslamc",
+      "source_rows": 415719,
+      "kept_rows": 411269,
+      "future_rows_removed": 4450
+    },
+    {
+      "table": "acc",
+      "source_rows": 557257,
+      "kept_rows": 552898,
+      "future_rows_removed": 4359
+    },
+    {
+      "table": "ace",
+      "source_rows": 557288,
+      "kept_rows": 552888,
+      "future_rows_removed": 4400
+    },
+    {
+      "table": "acmesolar",
+      "source_rows": 129253,
+      "kept_rows": 124890,
+      "future_rows_removed": 4363
+    },
+    {
+      "table": "acutaas",
+      "source_rows": 422798,
+      "kept_rows": 418394,
+      "future_rows_removed": 4404
+    },
+    {
+      "table": "adaniensol",
+      "source_rows": 557303,
+      "kept_rows": 552895,
+      "future_rows_removed": 4408
+    },
+    {
+      "table": "adanient",
+      "source_rows": 557312,
+      "kept_rows": 552900,
+      "future_rows_removed": 4412
+    },
+    {
+      "table": "adanigreen",
+      "source_rows": 557315,
+      "kept_rows": 552898,
+      "future_rows_removed": 4417
+    },
+    {
+      "table": "adaniports",
+      "source_rows": 557320,
+      "kept_rows": 552899,
+      "future_rows_removed": 4421
+    },
+    {
+      "table": "adanipower",
+      "source_rows": 557324,
+      "kept_rows": 552899,
+      "future_rows_removed": 4425
+    },
+    {
+      "table": "aegislog",
+      "source_rows": 557343,
+      "kept_rows": 552885,
+      "future_rows_removed": 4458
+    },
+    {
+      "table": "aegisvopak",
+      "source_rows": 79101,
+      "kept_rows": 74640,
+      "future_rows_removed": 4461
+    },
+    {
+      "table": "afcons",
+      "source_rows": 131999,
+      "kept_rows": 127534,
+      "future_rows_removed": 4465
+    },
+    {
+      "table": "affle",
+      "source_rows": 557352,
+      "kept_rows": 552883,
+      "future_rows_removed": 4469
+    },
+    {
+      "table": "agarwaleye",
+      "source_rows": 89641,
+      "kept_rows": 88516,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "aiaeng",
+      "source_rows": 557226,
+      "kept_rows": 552859,
+      "future_rows_removed": 4367
+    },
+    {
+      "table": "aiil",
+      "source_rows": 181808,
+      "kept_rows": 177308,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ajantpharm",
+      "source_rows": 557372,
+      "kept_rows": 552898,
+      "future_rows_removed": 4474
+    },
+    {
+      "table": "akums",
+      "source_rows": 136560,
+      "kept_rows": 135435,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "akzoindia",
+      "source_rows": 557187,
+      "kept_rows": 552709,
+      "future_rows_removed": 4478
+    },
+    {
+      "table": "alkem",
+      "source_rows": 557382,
+      "kept_rows": 552899,
+      "future_rows_removed": 4483
+    },
+    {
+      "table": "alkylamine",
+      "source_rows": 4498,
+      "kept_rows": 4498,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "alokinds",
+      "source_rows": 534491,
+      "kept_rows": 533366,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "amber",
+      "source_rows": 557392,
+      "kept_rows": 552898,
+      "future_rows_removed": 4494
+    },
+    {
+      "table": "ambujacem",
+      "source_rows": 557399,
+      "kept_rows": 552900,
+      "future_rows_removed": 4499
+    },
+    {
+      "table": "anandrathi",
+      "source_rows": 399949,
+      "kept_rows": 395449,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "anantraj",
+      "source_rows": 557098,
+      "kept_rows": 552598,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "angelone",
+      "source_rows": 508228,
+      "kept_rows": 503728,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "anthem",
+      "source_rows": 66036,
+      "kept_rows": 61536,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "anuras",
+      "source_rows": 466388,
+      "kept_rows": 461888,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "aparinds",
+      "source_rows": 557244,
+      "kept_rows": 552744,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "aplapollo",
+      "source_rows": 557268,
+      "kept_rows": 552896,
+      "future_rows_removed": 4372
+    },
+    {
+      "table": "apollohosp",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "apollotyre",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "aptus",
+      "source_rows": 428160,
+      "kept_rows": 423660,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "arem",
+      "source_rows": 539024,
+      "kept_rows": 537899,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "arem_new",
+      "source_rows": 557389,
+      "kept_rows": 552898,
+      "future_rows_removed": 4491
+    },
+    {
+      "table": "asahiindia",
+      "source_rows": 557043,
+      "kept_rows": 552543,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ashokley",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "asianpaint",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "asterdm",
+      "source_rows": 557395,
+      "kept_rows": 552895,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "astral",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "atgl",
+      "source_rows": 557328,
+      "kept_rows": 552899,
+      "future_rows_removed": 4429
+    },
+    {
+      "table": "atherenerg",
+      "source_rows": 86265,
+      "kept_rows": 81765,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "atul",
+      "source_rows": 557397,
+      "kept_rows": 552897,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "aubank",
+      "source_rows": 557273,
+      "kept_rows": 552898,
+      "future_rows_removed": 4375
+    },
+    {
+      "table": "auropharma",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "awl",
+      "source_rows": 385215,
+      "kept_rows": 380835,
+      "future_rows_removed": 4380
+    },
+    {
+      "table": "axisbank",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bajaj-auto",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bajajfinsv",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bajajhfl",
+      "source_rows": 144466,
+      "kept_rows": 139966,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bajajhldng",
+      "source_rows": 557395,
+      "kept_rows": 552895,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bajfinance",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "balkrisind",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "balramchin",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bandhanbnk",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bankbaroda",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bankindia",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bataindia",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bayercrop",
+      "source_rows": 557349,
+      "kept_rows": 552850,
+      "future_rows_removed": 4499
+    },
+    {
+      "table": "bbtc",
+      "source_rows": 557393,
+      "kept_rows": 552893,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bdl",
+      "source_rows": 557394,
+      "kept_rows": 552894,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bel",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "belrise",
+      "source_rows": 80281,
+      "kept_rows": 75781,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "beml",
+      "source_rows": 557348,
+      "kept_rows": 552848,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bergepaint",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bharatforg",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bhartiartl",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bhartihexa",
+      "source_rows": 184036,
+      "kept_rows": 179536,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bhel",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bikaji",
+      "source_rows": 314400,
+      "kept_rows": 309900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "biocon",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bls",
+      "source_rows": 557106,
+      "kept_rows": 552606,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bluedart",
+      "source_rows": 557367,
+      "kept_rows": 552867,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bluejet",
+      "source_rows": 225149,
+      "kept_rows": 220649,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bluestarco",
+      "source_rows": 557394,
+      "kept_rows": 552894,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "boschltd",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bpcl",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "brigade",
+      "source_rows": 557390,
+      "kept_rows": 552890,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "britannia",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bse",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "bsoft",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "campus",
+      "source_rows": 344850,
+      "kept_rows": 343725,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "cams",
+      "source_rows": 508229,
+      "kept_rows": 503773,
+      "future_rows_removed": 4456
+    },
+    {
+      "table": "canbk",
+      "source_rows": 557250,
+      "kept_rows": 552899,
+      "future_rows_removed": 4351
+    },
+    {
+      "table": "canfinhome",
+      "source_rows": 557244,
+      "kept_rows": 552898,
+      "future_rows_removed": 4346
+    },
+    {
+      "table": "canhlife",
+      "source_rows": 42995,
+      "kept_rows": 38640,
+      "future_rows_removed": 4355
+    },
+    {
+      "table": "caplipoint",
+      "source_rows": 557257,
+      "kept_rows": 552898,
+      "future_rows_removed": 4359
+    },
+    {
+      "table": "carboruniv",
+      "source_rows": 557205,
+      "kept_rows": 552839,
+      "future_rows_removed": 4366
+    },
+    {
+      "table": "cartrade",
+      "source_rows": 428783,
+      "kept_rows": 424411,
+      "future_rows_removed": 4372
+    },
+    {
+      "table": "castrolind",
+      "source_rows": 557275,
+      "kept_rows": 552899,
+      "future_rows_removed": 4376
+    },
+    {
+      "table": "ccl",
+      "source_rows": 557384,
+      "kept_rows": 552884,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "cdsl",
+      "source_rows": 557291,
+      "kept_rows": 552898,
+      "future_rows_removed": 4393
+    },
+    {
+      "table": "ceatltd",
+      "source_rows": 557278,
+      "kept_rows": 552898,
+      "future_rows_removed": 4380
+    },
+    {
+      "table": "cempro",
+      "source_rows": 557260,
+      "kept_rows": 552876,
+      "future_rows_removed": 4384
+    },
+    {
+      "table": "centralbk",
+      "source_rows": 557287,
+      "kept_rows": 552898,
+      "future_rows_removed": 4389
+    },
+    {
+      "table": "centuryply",
+      "source_rows": 538893,
+      "kept_rows": 537768,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "cesc",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "cgcl",
+      "source_rows": 557130,
+      "kept_rows": 552767,
+      "future_rows_removed": 4363
+    },
+    {
+      "table": "cgpower",
+      "source_rows": 557348,
+      "kept_rows": 552848,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "chalet",
+      "source_rows": 557265,
+      "kept_rows": 552868,
+      "future_rows_removed": 4397
+    },
+    {
+      "table": "chamblfert",
+      "source_rows": 557301,
+      "kept_rows": 552900,
+      "future_rows_removed": 4401
+    },
+    {
+      "table": "chennpetro",
+      "source_rows": 557303,
+      "kept_rows": 552897,
+      "future_rows_removed": 4406
+    },
+    {
+      "table": "choicein",
+      "source_rows": 369649,
+      "kept_rows": 365240,
+      "future_rows_removed": 4409
+    },
+    {
+      "table": "cholafin",
+      "source_rows": 557318,
+      "kept_rows": 552900,
+      "future_rows_removed": 4418
+    },
+    {
+      "table": "cholahldng",
+      "source_rows": 557111,
+      "kept_rows": 552697,
+      "future_rows_removed": 4414
+    },
+    {
+      "table": "cipla",
+      "source_rows": 557321,
+      "kept_rows": 552899,
+      "future_rows_removed": 4422
+    },
+    {
+      "table": "clean",
+      "source_rows": 437091,
+      "kept_rows": 432661,
+      "future_rows_removed": 4430
+    },
+    {
+      "table": "coalindia",
+      "source_rows": 557333,
+      "kept_rows": 552899,
+      "future_rows_removed": 4434
+    },
+    {
+      "table": "cochinship",
+      "source_rows": 557336,
+      "kept_rows": 552897,
+      "future_rows_removed": 4439
+    },
+    {
+      "table": "coforge",
+      "source_rows": 557341,
+      "kept_rows": 552898,
+      "future_rows_removed": 4443
+    },
+    {
+      "table": "cohance",
+      "source_rows": 551653,
+      "kept_rows": 547206,
+      "future_rows_removed": 4447
+    },
+    {
+      "table": "colpal",
+      "source_rows": 557352,
+      "kept_rows": 552900,
+      "future_rows_removed": 4452
+    },
+    {
+      "table": "concor",
+      "source_rows": 557363,
+      "kept_rows": 552899,
+      "future_rows_removed": 4464
+    },
+    {
+      "table": "concordbio",
+      "source_rows": 243873,
+      "kept_rows": 239414,
+      "future_rows_removed": 4459
+    },
+    {
+      "table": "coromandel",
+      "source_rows": 557365,
+      "kept_rows": 552897,
+      "future_rows_removed": 4468
+    },
+    {
+      "table": "cpplus",
+      "source_rows": 61864,
+      "kept_rows": 57411,
+      "future_rows_removed": 4453
+    },
+    {
+      "table": "craftsman",
+      "source_rows": 465988,
+      "kept_rows": 461515,
+      "future_rows_removed": 4473
+    },
+    {
+      "table": "creditacc",
+      "source_rows": 557356,
+      "kept_rows": 552879,
+      "future_rows_removed": 4477
+    },
+    {
+      "table": "crisil",
+      "source_rows": 557381,
+      "kept_rows": 552881,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "crompton",
+      "source_rows": 557379,
+      "kept_rows": 552898,
+      "future_rows_removed": 4481
+    },
+    {
+      "table": "cub",
+      "source_rows": 557325,
+      "kept_rows": 552898,
+      "future_rows_removed": 4427
+    },
+    {
+      "table": "cumminsind",
+      "source_rows": 557385,
+      "kept_rows": 552899,
+      "future_rows_removed": 4486
+    },
+    {
+      "table": "cyient",
+      "source_rows": 557389,
+      "kept_rows": 552899,
+      "future_rows_removed": 4490
+    },
+    {
+      "table": "dabur",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "dalbharat",
+      "source_rows": 557394,
+      "kept_rows": 552894,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "datapattns",
+      "source_rows": 396960,
+      "kept_rows": 392460,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "dbrealty",
+      "source_rows": 538670,
+      "kept_rows": 537545,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "dcmshriram",
+      "source_rows": 557378,
+      "kept_rows": 552884,
+      "future_rows_removed": 4494
+    },
+    {
+      "table": "deepakfert",
+      "source_rows": 557396,
+      "kept_rows": 552896,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "deepakntr",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "delhivery",
+      "source_rows": 359085,
+      "kept_rows": 354585,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "devyani",
+      "source_rows": 430036,
+      "kept_rows": 425536,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "divislab",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "dixon",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "dlf",
+      "source_rows": 557398,
+      "kept_rows": 552899,
+      "future_rows_removed": 4499
+    },
+    {
+      "table": "dmart",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "doms",
+      "source_rows": 212731,
+      "kept_rows": 208231,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "drreddy",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "eclerx",
+      "source_rows": 557383,
+      "kept_rows": 552883,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "eichermot",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "eidparry",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "eihotel",
+      "source_rows": 557369,
+      "kept_rows": 552869,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "elecon",
+      "source_rows": 557269,
+      "kept_rows": 552769,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "elgiequip",
+      "source_rows": 557210,
+      "kept_rows": 552710,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "emamiltd",
+      "source_rows": 557343,
+      "kept_rows": 552843,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "emcure",
+      "source_rows": 161716,
+      "kept_rows": 157216,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "emmvee",
+      "source_rows": 35955,
+      "kept_rows": 31455,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "endurance",
+      "source_rows": 557394,
+      "kept_rows": 552894,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "enginersin",
+      "source_rows": 557397,
+      "kept_rows": 552897,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "enrin",
+      "source_rows": 74265,
+      "kept_rows": 69765,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "eris",
+      "source_rows": 557371,
+      "kept_rows": 552871,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "escorts",
+      "source_rows": 557396,
+      "kept_rows": 552896,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "eternal",
+      "source_rows": 436036,
+      "kept_rows": 431536,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "exideind",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "fact",
+      "source_rows": 557387,
+      "kept_rows": 552887,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "federalbnk",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "fincables",
+      "source_rows": 557396,
+      "kept_rows": 552896,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "finpipe",
+      "source_rows": 539041,
+      "kept_rows": 537916,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "firstcry",
+      "source_rows": 153075,
+      "kept_rows": 148575,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "fivestar",
+      "source_rows": 313278,
+      "kept_rows": 308778,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "fluorochem",
+      "source_rows": 557113,
+      "kept_rows": 552613,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "forcemot",
+      "source_rows": 529191,
+      "kept_rows": 524691,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "fortis",
+      "source_rows": 557397,
+      "kept_rows": 552897,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "fsl",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "gabriel",
+      "source_rows": 557377,
+      "kept_rows": 552877,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "gail",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "gallantt",
+      "source_rows": 553541,
+      "kept_rows": 549041,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "geship",
+      "source_rows": 557382,
+      "kept_rows": 552882,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "gicre",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "gillette",
+      "source_rows": 557152,
+      "kept_rows": 552652,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "gland",
+      "source_rows": 496543,
+      "kept_rows": 492043,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "glaxo",
+      "source_rows": 557394,
+      "kept_rows": 552894,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "glenmark",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "gmdcltd",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "gmrairport",
+      "source_rows": 557353,
+      "kept_rows": 552853,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "godfryphlp",
+      "source_rows": 557390,
+      "kept_rows": 552890,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "godigit",
+      "source_rows": 174091,
+      "kept_rows": 169591,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "godrejagro",
+      "source_rows": 539038,
+      "kept_rows": 537913,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "godrejcp",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "godrejind",
+      "source_rows": 557394,
+      "kept_rows": 552894,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "godrejprop",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "gpil",
+      "source_rows": 557260,
+      "kept_rows": 552760,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "granules",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "graphite",
+      "source_rows": 557397,
+      "kept_rows": 552897,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "grasim",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "gravita",
+      "source_rows": 557100,
+      "kept_rows": 552600,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "groww",
+      "source_rows": 37455,
+      "kept_rows": 32955,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "grse",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "gspl",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "gujgasltd",
+      "source_rows": 539023,
+      "kept_rows": 537898,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "gvtd",
+      "source_rows": 538599,
+      "kept_rows": 537474,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "gvtd_new",
+      "source_rows": 556945,
+      "kept_rows": 552445,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "hal",
+      "source_rows": 557284,
+      "kept_rows": 552896,
+      "future_rows_removed": 4388
+    },
+    {
+      "table": "happstmnds",
+      "source_rows": 493454,
+      "kept_rows": 492329,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "havells",
+      "source_rows": 557265,
+      "kept_rows": 552898,
+      "future_rows_removed": 4367
+    },
+    {
+      "table": "hblengine",
+      "source_rows": 557354,
+      "kept_rows": 552854,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "hcltech",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "hdbfs",
+      "source_rows": 70753,
+      "kept_rows": 66407,
+      "future_rows_removed": 4346
+    },
+    {
+      "table": "hdfcamc",
+      "source_rows": 557248,
+      "kept_rows": 552898,
+      "future_rows_removed": 4350
+    },
+    {
+      "table": "hdfcbank",
+      "source_rows": 557255,
+      "kept_rows": 552900,
+      "future_rows_removed": 4355
+    },
+    {
+      "table": "hdfclife",
+      "source_rows": 557258,
+      "kept_rows": 552899,
+      "future_rows_removed": 4359
+    },
+    {
+      "table": "heg",
+      "source_rows": 557395,
+      "kept_rows": 552895,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "heromotoco",
+      "source_rows": 557270,
+      "kept_rows": 552898,
+      "future_rows_removed": 4372
+    },
+    {
+      "table": "hext",
+      "source_rows": 103765,
+      "kept_rows": 99390,
+      "future_rows_removed": 4375
+    },
+    {
+      "table": "hfcl",
+      "source_rows": 557254,
+      "kept_rows": 552891,
+      "future_rows_removed": 4363
+    },
+    {
+      "table": "hindalco",
+      "source_rows": 557284,
+      "kept_rows": 552900,
+      "future_rows_removed": 4384
+    },
+    {
+      "table": "hindcopper",
+      "source_rows": 557289,
+      "kept_rows": 552897,
+      "future_rows_removed": 4392
+    },
+    {
+      "table": "hindpetro",
+      "source_rows": 557294,
+      "kept_rows": 552898,
+      "future_rows_removed": 4396
+    },
+    {
+      "table": "hindunilvr",
+      "source_rows": 557255,
+      "kept_rows": 552854,
+      "future_rows_removed": 4401
+    },
+    {
+      "table": "hindzinc",
+      "source_rows": 557303,
+      "kept_rows": 552898,
+      "future_rows_removed": 4405
+    },
+    {
+      "table": "homefirst",
+      "source_rows": 478828,
+      "kept_rows": 474415,
+      "future_rows_removed": 4413
+    },
+    {
+      "table": "honasa",
+      "source_rows": 223582,
+      "kept_rows": 219165,
+      "future_rows_removed": 4417
+    },
+    {
+      "table": "honaut",
+      "source_rows": 557261,
+      "kept_rows": 552840,
+      "future_rows_removed": 4421
+    },
+    {
+      "table": "hscl",
+      "source_rows": 557277,
+      "kept_rows": 552897,
+      "future_rows_removed": 4380
+    },
+    {
+      "table": "hudco",
+      "source_rows": 557323,
+      "kept_rows": 552898,
+      "future_rows_removed": 4425
+    },
+    {
+      "table": "hyundai",
+      "source_rows": 135020,
+      "kept_rows": 130591,
+      "future_rows_removed": 4429
+    },
+    {
+      "table": "iciciamc",
+      "source_rows": 27271,
+      "kept_rows": 22830,
+      "future_rows_removed": 4441
+    },
+    {
+      "table": "icicibank",
+      "source_rows": 557331,
+      "kept_rows": 552898,
+      "future_rows_removed": 4433
+    },
+    {
+      "table": "icicigi",
+      "source_rows": 557336,
+      "kept_rows": 552898,
+      "future_rows_removed": 4438
+    },
+    {
+      "table": "icicipruli",
+      "source_rows": 557343,
+      "kept_rows": 552898,
+      "future_rows_removed": 4445
+    },
+    {
+      "table": "idbi",
+      "source_rows": 557348,
+      "kept_rows": 552898,
+      "future_rows_removed": 4450
+    },
+    {
+      "table": "idea",
+      "source_rows": 556972,
+      "kept_rows": 552472,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "idfcfirstb",
+      "source_rows": 557354,
+      "kept_rows": 552900,
+      "future_rows_removed": 4454
+    },
+    {
+      "table": "iex",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ifci",
+      "source_rows": 557356,
+      "kept_rows": 552897,
+      "future_rows_removed": 4459
+    },
+    {
+      "table": "igil",
+      "source_rows": 120034,
+      "kept_rows": 115534,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "igl",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "iifl",
+      "source_rows": 557342,
+      "kept_rows": 552879,
+      "future_rows_removed": 4463
+    },
+    {
+      "table": "iks",
+      "source_rows": 120407,
+      "kept_rows": 115907,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "indgn",
+      "source_rows": 176899,
+      "kept_rows": 172411,
+      "future_rows_removed": 4488
+    },
+    {
+      "table": "indhotel",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "indiacem",
+      "source_rows": 557390,
+      "kept_rows": 552898,
+      "future_rows_removed": 4492
+    },
+    {
+      "table": "indiamart",
+      "source_rows": 557395,
+      "kept_rows": 552898,
+      "future_rows_removed": 4497
+    },
+    {
+      "table": "indianb",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "indigo",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "indusindbk",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "industower",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "infy",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "inoxindia",
+      "source_rows": 193951,
+      "kept_rows": 192826,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "inoxwind",
+      "source_rows": 557309,
+      "kept_rows": 552809,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "intellect",
+      "source_rows": 557331,
+      "kept_rows": 552831,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "iob",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ioc",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ipcalab",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "irb",
+      "source_rows": 557366,
+      "kept_rows": 552898,
+      "future_rows_removed": 4468
+    },
+    {
+      "table": "ircon",
+      "source_rows": 557369,
+      "kept_rows": 552897,
+      "future_rows_removed": 4472
+    },
+    {
+      "table": "irctc",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ireda",
+      "source_rows": 218356,
+      "kept_rows": 213856,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "irfc",
+      "source_rows": 480045,
+      "kept_rows": 475545,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "itc",
+      "source_rows": 557333,
+      "kept_rows": 552854,
+      "future_rows_removed": 4479
+    },
+    {
+      "table": "itchotels",
+      "source_rows": 109865,
+      "kept_rows": 105390,
+      "future_rows_removed": 4475
+    },
+    {
+      "table": "iti",
+      "source_rows": 557381,
+      "kept_rows": 552897,
+      "future_rows_removed": 4484
+    },
+    {
+      "table": "jainrec",
+      "source_rows": 47265,
+      "kept_rows": 42765,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jbchepharm",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jbma",
+      "source_rows": 557231,
+      "kept_rows": 552731,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jindalsaw",
+      "source_rows": 557396,
+      "kept_rows": 552896,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jindalstel",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jiofin",
+      "source_rows": 243541,
+      "kept_rows": 239041,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jkbank",
+      "source_rows": 539044,
+      "kept_rows": 537919,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "jkbank_new",
+      "source_rows": 557397,
+      "kept_rows": 552897,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jkcement",
+      "source_rows": 557396,
+      "kept_rows": 552896,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jktyre",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jmfinancil",
+      "source_rows": 557397,
+      "kept_rows": 552897,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jppower",
+      "source_rows": 557291,
+      "kept_rows": 552791,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jsl",
+      "source_rows": 557389,
+      "kept_rows": 552889,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jswcement",
+      "source_rows": 59288,
+      "kept_rows": 54788,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jswenergy",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jswinfra",
+      "source_rows": 232650,
+      "kept_rows": 228150,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jswsteel",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jublfood",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jublingrea",
+      "source_rows": 467515,
+      "kept_rows": 463015,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jublpharma",
+      "source_rows": 557350,
+      "kept_rows": 552850,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jwl",
+      "source_rows": 554748,
+      "kept_rows": 550248,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "jyothylab",
+      "source_rows": 539048,
+      "kept_rows": 537923,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "jyoticnc",
+      "source_rows": 205981,
+      "kept_rows": 201481,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "kajariacer",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "kalyankjil",
+      "source_rows": 465645,
+      "kept_rows": 461145,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "karurvysya",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "kaynes",
+      "source_rows": 312916,
+      "kept_rows": 308416,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "kec",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "kei",
+      "source_rows": 557387,
+      "kept_rows": 552887,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "kfintech",
+      "source_rows": 302791,
+      "kept_rows": 298291,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "kims",
+      "source_rows": 442783,
+      "kept_rows": 438283,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "kirlosbros",
+      "source_rows": 538611,
+      "kept_rows": 537486,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "kirloseng",
+      "source_rows": 557195,
+      "kept_rows": 552695,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "kotakbank",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "kpil",
+      "source_rows": 557396,
+      "kept_rows": 552896,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "kpittech",
+      "source_rows": 557390,
+      "kept_rows": 552890,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "kprmill",
+      "source_rows": 557108,
+      "kept_rows": 552608,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ksb",
+      "source_rows": 538775,
+      "kept_rows": 537650,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "lalpathlab",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "latentview",
+      "source_rows": 405585,
+      "kept_rows": 401085,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "lauruslabs",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "lemontree",
+      "source_rows": 557245,
+      "kept_rows": 552898,
+      "future_rows_removed": 4347
+    },
+    {
+      "table": "lenskart",
+      "source_rows": 38055,
+      "kept_rows": 33705,
+      "future_rows_removed": 4350
+    },
+    {
+      "table": "lgeindia",
+      "source_rows": 44265,
+      "kept_rows": 39765,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "lichsgfin",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "lici",
+      "source_rows": 360830,
+      "kept_rows": 356476,
+      "future_rows_removed": 4354
+    },
+    {
+      "table": "lindeindia",
+      "source_rows": 557214,
+      "kept_rows": 552855,
+      "future_rows_removed": 4359
+    },
+    {
+      "table": "lloydsme",
+      "source_rows": 252431,
+      "kept_rows": 248069,
+      "future_rows_removed": 4362
+    },
+    {
+      "table": "lodha",
+      "source_rows": 460636,
+      "kept_rows": 456270,
+      "future_rows_removed": 4366
+    },
+    {
+      "table": "lt",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ltf",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ltfoods",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ltim",
+      "source_rows": 539040,
+      "kept_rows": 537915,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "ltm",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ltts",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "lupin",
+      "source_rows": 557269,
+      "kept_rows": 552898,
+      "future_rows_removed": 4371
+    },
+    {
+      "table": "mahabank",
+      "source_rows": 557395,
+      "kept_rows": 552895,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "manappuram",
+      "source_rows": 557294,
+      "kept_rows": 552898,
+      "future_rows_removed": 4396
+    },
+    {
+      "table": "mankind",
+      "source_rows": 270445,
+      "kept_rows": 266041,
+      "future_rows_removed": 4404
+    },
+    {
+      "table": "manyavar",
+      "source_rows": 364733,
+      "kept_rows": 363608,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "mapmyindia",
+      "source_rows": 398101,
+      "kept_rows": 393601,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "marico",
+      "source_rows": 557309,
+      "kept_rows": 552900,
+      "future_rows_removed": 4409
+    },
+    {
+      "table": "maruti",
+      "source_rows": 557313,
+      "kept_rows": 552900,
+      "future_rows_removed": 4413
+    },
+    {
+      "table": "maxhealth",
+      "source_rows": 517892,
+      "kept_rows": 513471,
+      "future_rows_removed": 4421
+    },
+    {
+      "table": "mazdock",
+      "source_rows": 506278,
+      "kept_rows": 501853,
+      "future_rows_removed": 4425
+    },
+    {
+      "table": "mcx",
+      "source_rows": 557348,
+      "kept_rows": 552898,
+      "future_rows_removed": 4450
+    },
+    {
+      "table": "medanta",
+      "source_rows": 314416,
+      "kept_rows": 309916,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "meesho",
+      "source_rows": 29884,
+      "kept_rows": 25455,
+      "future_rows_removed": 4429
+    },
+    {
+      "table": "metropolis",
+      "source_rows": 538960,
+      "kept_rows": 537835,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "mfsl",
+      "source_rows": 557317,
+      "kept_rows": 552899,
+      "future_rows_removed": 4418
+    },
+    {
+      "table": "mgl",
+      "source_rows": 557280,
+      "kept_rows": 552897,
+      "future_rows_removed": 4383
+    },
+    {
+      "table": "mindacorp",
+      "source_rows": 557328,
+      "kept_rows": 552895,
+      "future_rows_removed": 4433
+    },
+    {
+      "table": "mm",
+      "source_rows": 538921,
+      "kept_rows": 537796,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "mm_new",
+      "source_rows": 557292,
+      "kept_rows": 552900,
+      "future_rows_removed": 4392
+    },
+    {
+      "table": "mmfin",
+      "source_rows": 538914,
+      "kept_rows": 537789,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "mmfin_new",
+      "source_rows": 557286,
+      "kept_rows": 552898,
+      "future_rows_removed": 4388
+    },
+    {
+      "table": "mmtc",
+      "source_rows": 557273,
+      "kept_rows": 552899,
+      "future_rows_removed": 4374
+    },
+    {
+      "table": "motherson",
+      "source_rows": 557355,
+      "kept_rows": 552855,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "motilalofs",
+      "source_rows": 557333,
+      "kept_rows": 552892,
+      "future_rows_removed": 4441
+    },
+    {
+      "table": "mphasis",
+      "source_rows": 557344,
+      "kept_rows": 552899,
+      "future_rows_removed": 4445
+    },
+    {
+      "table": "mrf",
+      "source_rows": 557277,
+      "kept_rows": 552898,
+      "future_rows_removed": 4379
+    },
+    {
+      "table": "mrpl",
+      "source_rows": 557297,
+      "kept_rows": 552896,
+      "future_rows_removed": 4401
+    },
+    {
+      "table": "msumi",
+      "source_rows": 373272,
+      "kept_rows": 368835,
+      "future_rows_removed": 4437
+    },
+    {
+      "table": "muthootfin",
+      "source_rows": 557353,
+      "kept_rows": 552898,
+      "future_rows_removed": 4455
+    },
+    {
+      "table": "nam-india",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "natcopharm",
+      "source_rows": 557358,
+      "kept_rows": 552899,
+      "future_rows_removed": 4459
+    },
+    {
+      "table": "nationalum",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "naukri",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "nava",
+      "source_rows": 557342,
+      "kept_rows": 552842,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "navinfluor",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "nbcc",
+      "source_rows": 557362,
+      "kept_rows": 552899,
+      "future_rows_removed": 4463
+    },
+    {
+      "table": "ncc",
+      "source_rows": 557367,
+      "kept_rows": 552899,
+      "future_rows_removed": 4468
+    },
+    {
+      "table": "nestleind",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "netweb",
+      "source_rows": 249539,
+      "kept_rows": 245039,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "neulandlab",
+      "source_rows": 557291,
+      "kept_rows": 552791,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "newgen",
+      "source_rows": 557316,
+      "kept_rows": 552816,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "nh",
+      "source_rows": 557394,
+      "kept_rows": 552896,
+      "future_rows_removed": 4498
+    },
+    {
+      "table": "nhpc",
+      "source_rows": 557370,
+      "kept_rows": 552898,
+      "future_rows_removed": 4472
+    },
+    {
+      "table": "niacl",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "nivabupa",
+      "source_rows": 129015,
+      "kept_rows": 124515,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "nlcindia",
+      "source_rows": 557374,
+      "kept_rows": 552897,
+      "future_rows_removed": 4477
+    },
+    {
+      "table": "nmdc",
+      "source_rows": 557334,
+      "kept_rows": 552853,
+      "future_rows_removed": 4481
+    },
+    {
+      "table": "nslnisp",
+      "source_rows": 289260,
+      "kept_rows": 284775,
+      "future_rows_removed": 4485
+    },
+    {
+      "table": "ntpc",
+      "source_rows": 557392,
+      "kept_rows": 552899,
+      "future_rows_removed": 4493
+    },
+    {
+      "table": "ntpcgreen",
+      "source_rows": 126403,
+      "kept_rows": 121914,
+      "future_rows_removed": 4489
+    },
+    {
+      "table": "nuvama",
+      "source_rows": 234143,
+      "kept_rows": 229643,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "nuvoco",
+      "source_rows": 428529,
+      "kept_rows": 424029,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "nykaa",
+      "source_rows": 408601,
+      "kept_rows": 404101,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "oberoirlty",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ofss",
+      "source_rows": 557397,
+      "kept_rows": 552897,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "oil",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "olaelec",
+      "source_rows": 153825,
+      "kept_rows": 149325,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "olectra",
+      "source_rows": 557151,
+      "kept_rows": 552651,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "onesource",
+      "source_rows": 111009,
+      "kept_rows": 106509,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ongc",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "pageind",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "paradeep",
+      "source_rows": 357960,
+      "kept_rows": 353460,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "patanjali",
+      "source_rows": 554989,
+      "kept_rows": 550489,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "paytm",
+      "source_rows": 406335,
+      "kept_rows": 401835,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "pcbl",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "persistent",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "petronet",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "pfc",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "pfizer",
+      "source_rows": 557383,
+      "kept_rows": 552883,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "pgel",
+      "source_rows": 555731,
+      "kept_rows": 551231,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "pghh",
+      "source_rows": 538911,
+      "kept_rows": 537786,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "phoenixltd",
+      "source_rows": 557394,
+      "kept_rows": 552894,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "pidilitind",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "piind",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "pinelabs",
+      "source_rows": 36705,
+      "kept_rows": 32205,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "piramalfin",
+      "source_rows": 38580,
+      "kept_rows": 34080,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "pnb",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "pnbhousing",
+      "source_rows": 557392,
+      "kept_rows": 552892,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "policybzr",
+      "source_rows": 407460,
+      "kept_rows": 402960,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "polycab",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "polymed",
+      "source_rows": 557352,
+      "kept_rows": 552852,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "poonawalla",
+      "source_rows": 557353,
+      "kept_rows": 552853,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "powergrid",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "powerindia",
+      "source_rows": 550332,
+      "kept_rows": 545923,
+      "future_rows_removed": 4409
+    },
+    {
+      "table": "pplpharma",
+      "source_rows": 320835,
+      "kept_rows": 316335,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "prajind",
+      "source_rows": 539051,
+      "kept_rows": 537926,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "premierene",
+      "source_rows": 147841,
+      "kept_rows": 143341,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "prestige",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ptcil",
+      "source_rows": 261630,
+      "kept_rows": 257130,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "pvrinox",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "pwl",
+      "source_rows": 35955,
+      "kept_rows": 31455,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "radico",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "railtel",
+      "source_rows": 472770,
+      "kept_rows": 468270,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "rainbow",
+      "source_rows": 362851,
+      "kept_rows": 358351,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "ramcocem",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "rblbank",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "rcf",
+      "source_rows": 539037,
+      "kept_rows": 537912,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "recltd",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "redington",
+      "source_rows": 557397,
+      "kept_rows": 552897,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "reliance",
+      "source_rows": 557355,
+      "kept_rows": 552855,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "rhim",
+      "source_rows": 557171,
+      "kept_rows": 552671,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "rites",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "rkforge",
+      "source_rows": 557012,
+      "kept_rows": 552512,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "rpower",
+      "source_rows": 557392,
+      "kept_rows": 552892,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "rrkabel",
+      "source_rows": 235666,
+      "kept_rows": 231166,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "rvnl",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sagility",
+      "source_rows": 129782,
+      "kept_rows": 125282,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sail",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sailife",
+      "source_rows": 120789,
+      "kept_rows": 116289,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sammaancap",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sapphire",
+      "source_rows": 406317,
+      "kept_rows": 401817,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sardaen",
+      "source_rows": 557044,
+      "kept_rows": 552544,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "saregama",
+      "source_rows": 557018,
+      "kept_rows": 552518,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sbfc",
+      "source_rows": 244666,
+      "kept_rows": 240166,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sbicard",
+      "source_rows": 550650,
+      "kept_rows": 546150,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sbilife",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sbin",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "schaeffler",
+      "source_rows": 557026,
+      "kept_rows": 552526,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "schneider",
+      "source_rows": 538864,
+      "kept_rows": 537739,
+      "future_rows_removed": 1125
+    },
+    {
+      "table": "sci",
+      "source_rows": 557354,
+      "kept_rows": 552854,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "shreecem",
+      "source_rows": 557397,
+      "kept_rows": 552897,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "shriramfin",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "shyammetl",
+      "source_rows": 443520,
+      "kept_rows": 439020,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "siemens",
+      "source_rows": 557353,
+      "kept_rows": 552853,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "signature",
+      "source_rows": 233790,
+      "kept_rows": 229290,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sjvn",
+      "source_rows": 557393,
+      "kept_rows": 552893,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sobha",
+      "source_rows": 557393,
+      "kept_rows": 552893,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "solarinds",
+      "source_rows": 557208,
+      "kept_rows": 552708,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sonacoms",
+      "source_rows": 443536,
+      "kept_rows": 439036,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sonatsoftw",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "splpetro",
+      "source_rows": 358954,
+      "kept_rows": 354456,
+      "future_rows_removed": 4498
+    },
+    {
+      "table": "srf",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "starhealth",
+      "source_rows": 400725,
+      "kept_rows": 396225,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sumichem",
+      "source_rows": 555524,
+      "kept_rows": 551024,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sundarmfin",
+      "source_rows": 557255,
+      "kept_rows": 552755,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "sunpharma",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "suntv",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "supremeind",
+      "source_rows": 557391,
+      "kept_rows": 552891,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "suzlon",
+      "source_rows": 557393,
+      "kept_rows": 552893,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "swancorp",
+      "source_rows": 557180,
+      "kept_rows": 552680,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "swiggy",
+      "source_rows": 129412,
+      "kept_rows": 124912,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "syngene",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "syrma",
+      "source_rows": 334335,
+      "kept_rows": 329835,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "taril",
+      "source_rows": 556780,
+      "kept_rows": 552280,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tatacap",
+      "source_rows": 44640,
+      "kept_rows": 40140,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tatachem",
+      "source_rows": 557355,
+      "kept_rows": 552855,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tatacomm",
+      "source_rows": 557388,
+      "kept_rows": 552888,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tataconsum",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tataelxsi",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tatainvest",
+      "source_rows": 557364,
+      "kept_rows": 552864,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tatapower",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tatasteel",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tatatech",
+      "source_rows": 217965,
+      "kept_rows": 213465,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tbotek",
+      "source_rows": 176154,
+      "kept_rows": 171655,
+      "future_rows_removed": 4499
+    },
+    {
+      "table": "tcs",
+      "source_rows": 557400,
+      "kept_rows": 552900,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "techm",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "technoe",
+      "source_rows": 556178,
+      "kept_rows": 551678,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tega",
+      "source_rows": 400321,
+      "kept_rows": 395822,
+      "future_rows_removed": 4499
+    },
+    {
+      "table": "tejasnet",
+      "source_rows": 557260,
+      "kept_rows": 552760,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tennind",
+      "source_rows": 35580,
+      "kept_rows": 31080,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "theleela",
+      "source_rows": 79139,
+      "kept_rows": 74639,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "thermax",
+      "source_rows": 557355,
+      "kept_rows": 552855,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tiindia",
+      "source_rows": 557365,
+      "kept_rows": 552865,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "timken",
+      "source_rows": 557368,
+      "kept_rows": 552868,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "titagarh",
+      "source_rows": 557367,
+      "kept_rows": 552867,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "titan",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tmcv",
+      "source_rows": 37455,
+      "kept_rows": 32955,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "tmpv",
+      "source_rows": 557355,
+      "kept_rows": 552855,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "torntpharm",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "torntpower",
+      "source_rows": 557399,
+      "kept_rows": 552899,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "travelfood",
+      "source_rows": 67884,
+      "kept_rows": 63384,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "trent",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "trident",
+      "source_rows": 557398,
+      "kept_rows": 552898,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "triturbine",
+      "source_rows": 557234,
+      "kept_rows": 552734,
+      "future_rows_removed": 4500
+    },
+    {
+      "table": "triveni",
+      "source_rows": 539037,
+      "kept_rows": 539037,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "ttml",
+      "source_rows": 557313,
+      "kept_rows": 557313,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "tvsmotor",
+      "source_rows": 557398,
+      "kept_rows": 557398,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "ubl",
+      "source_rows": 557399,
+      "kept_rows": 557399,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "ucobank",
+      "source_rows": 557398,
+      "kept_rows": 557398,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "ultracemco",
+      "source_rows": 557399,
+      "kept_rows": 557399,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "unionbank",
+      "source_rows": 557399,
+      "kept_rows": 557399,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "unitdspr",
+      "source_rows": 557398,
+      "kept_rows": 557398,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "unominda",
+      "source_rows": 557397,
+      "kept_rows": 557397,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "upl",
+      "source_rows": 557400,
+      "kept_rows": 557400,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "urbanco",
+      "source_rows": 51015,
+      "kept_rows": 51015,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "ushamart",
+      "source_rows": 557324,
+      "kept_rows": 557324,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "utiamc",
+      "source_rows": 508227,
+      "kept_rows": 508227,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "vbl",
+      "source_rows": 557398,
+      "kept_rows": 557398,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "vedl",
+      "source_rows": 557399,
+      "kept_rows": 557399,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "ventive",
+      "source_rows": 99789,
+      "kept_rows": 99789,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "vguard",
+      "source_rows": 539022,
+      "kept_rows": 539022,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "vijaya",
+      "source_rows": 422891,
+      "kept_rows": 422891,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "vmm",
+      "source_rows": 120789,
+      "kept_rows": 120789,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "voltas",
+      "source_rows": 557398,
+      "kept_rows": 557398,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "vtl",
+      "source_rows": 557351,
+      "kept_rows": 557351,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "waareeener",
+      "source_rows": 133600,
+      "kept_rows": 133600,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "welcorp",
+      "source_rows": 557393,
+      "kept_rows": 557393,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "welspunliv",
+      "source_rows": 557383,
+      "kept_rows": 557383,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "whirlpool",
+      "source_rows": 557392,
+      "kept_rows": 557392,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "wipro",
+      "source_rows": 557400,
+      "kept_rows": 557400,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "wockpharma",
+      "source_rows": 557400,
+      "kept_rows": 557400,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "yesbank",
+      "source_rows": 557400,
+      "kept_rows": 557400,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "zeel",
+      "source_rows": 557400,
+      "kept_rows": 557400,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "zensartech",
+      "source_rows": 557387,
+      "kept_rows": 557387,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "zentec",
+      "source_rows": 557307,
+      "kept_rows": 557307,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "zfcvindia",
+      "source_rows": 556672,
+      "kept_rows": 556672,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "zyduslife",
+      "source_rows": 557399,
+      "kept_rows": 557399,
+      "future_rows_removed": 0
+    },
+    {
+      "table": "zyduswell",
+      "source_rows": 557387,
+      "kept_rows": 557387,
+      "future_rows_removed": 0
+    }
+  ]
+}

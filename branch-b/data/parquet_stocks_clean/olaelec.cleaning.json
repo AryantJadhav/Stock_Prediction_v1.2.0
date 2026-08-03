@@ -1,0 +1,11 @@
+{
+  "table": "olaelec",
+  "source_rows": 153821,
+  "clean_rows": 153075,
+  "dropped_rows": 746,
+  "dropped_session_count": 2,
+  "dropped_sessions": [
+    "2024-11-13",
+    "2025-12-15"
+  ]
+}

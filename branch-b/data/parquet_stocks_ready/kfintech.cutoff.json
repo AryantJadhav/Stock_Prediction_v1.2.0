@@ -1,0 +1,6 @@
+{
+  "table": "kfintech",
+  "source_rows": 302791,
+  "kept_rows": 298291,
+  "future_rows_removed": 4500
+}

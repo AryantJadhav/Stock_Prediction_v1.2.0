@@ -1,0 +1,12 @@
+{
+  "table": "lgeindia",
+  "source_rows": 44259,
+  "clean_rows": 43140,
+  "dropped_rows": 1119,
+  "dropped_session_count": 3,
+  "dropped_sessions": [
+    "2025-11-19",
+    "2025-12-15",
+    "2026-02-26"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "table": "tatacap",
+  "source_rows": 44635,
+  "clean_rows": 44265,
+  "dropped_rows": 370,
+  "dropped_session_count": 1,
+  "dropped_sessions": [
+    "2025-12-15"
+  ]
+}

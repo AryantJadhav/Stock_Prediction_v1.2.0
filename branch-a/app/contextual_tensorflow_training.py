@@ -7,6 +7,11 @@ from pathlib import Path
 
 import tensorflow as tf
 
+# Disable XLA JIT globally. On native Linux with CUDA, TF 2.21 routes GPU ops
+# through XLA which triggers a cuDNN 9.3 autotuner crash on RTX 4090 for
+# certain Conv2D shapes. This keeps full GPU acceleration via cuDNN directly.
+tf.config.optimizer.set_jit(False)
+
 MAX_INDEX_MEMBERSHIPS = 12
 FEATURES = {
     "gaf": tf.io.FixedLenFeature([], tf.string), "label": tf.io.FixedLenFeature([], tf.int64),
@@ -80,7 +85,7 @@ def build_model() -> tf.keras.Model:
     x = tf.keras.layers.Dropout(0.25)(x)
     output = tf.keras.layers.Dense(3, activation="softmax", name="direction")(x)
     model = tf.keras.Model(inputs, output, name="branch_a_contextual_gaf_cnn")
-    model.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+    model.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss="sparse_categorical_crossentropy", metrics=["accuracy"], jit_compile=False)
     return model
 
 

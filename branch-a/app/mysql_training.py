@@ -43,8 +43,8 @@ def load_closes(table: str) -> pd.DataFrame:
     )
     try:
         frame = pd.read_sql(
-            f"SELECT record_date AS timestamp, close_price AS close FROM `{table}` "
-            "WHERE record_date IS NOT NULL AND close_price > 0 ORDER BY record_date ASC",
+            f"SELECT date AS timestamp, close FROM `{table}` "
+            "WHERE date IS NOT NULL AND close > 0 ORDER BY date ASC",
             connection,
         )
     finally:
@@ -52,7 +52,7 @@ def load_closes(table: str) -> pd.DataFrame:
     if frame.empty:
         raise ValueError(f"no valid candles found in MySQL table {table}")
     if frame["timestamp"].duplicated().any():
-        raise ValueError(f"MySQL table {table} contains duplicate record_date values")
+        raise ValueError(f"MySQL table {table} contains duplicate date values")
     return frame
 
 

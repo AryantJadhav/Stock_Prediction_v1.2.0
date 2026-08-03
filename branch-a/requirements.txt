@@ -1,0 +1,9 @@
+# Use Python 3.12 for this service. PyTorch support for Python 3.14 is not yet
+# guaranteed across platforms.
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+numpy>=2.0,<3.0
+pandas>=2.2,<3.0
+torch>=2.4,<3.0
+pydantic>=2.8,<3.0
+pytest>=8.0,<9.0

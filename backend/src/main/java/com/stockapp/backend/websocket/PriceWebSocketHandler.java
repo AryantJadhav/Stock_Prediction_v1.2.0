@@ -8,6 +8,7 @@ import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
 
 import jakarta.annotation.PostConstruct;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
@@ -57,14 +58,14 @@ public class PriceWebSocketHandler extends TextWebSocketHandler {
             double low = Math.min(open, close) * (1 - random.nextDouble() * 0.002);
             lastPrice.put(symbol, close);
 
-            Map<String, Object> candle = Map.of(
-                    "symbol", symbol,
-                    "time", System.currentTimeMillis() / 1000,
-                    "open", round2(open),
-                    "high", round2(high),
-                    "low", round2(low),
-                    "close", round2(close)
-            );
+            Map<String, Object> candle = new LinkedHashMap<>();
+            candle.put("symbol", symbol);
+            candle.put("time", System.currentTimeMillis() / 1000);
+            candle.put("open", round2(open));
+            candle.put("high", round2(high));
+            candle.put("low", round2(low));
+            candle.put("close", round2(close));
+            candle.put("previousClose", round2(prevClose));
 
             sendToAll(candle);
         }

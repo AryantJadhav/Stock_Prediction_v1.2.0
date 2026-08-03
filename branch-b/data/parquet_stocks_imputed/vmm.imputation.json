@@ -1,0 +1,11 @@
+{
+  "table": "vmm",
+  "source_rows": 120763,
+  "output_rows": 120789,
+  "imputed_rows": 26,
+  "imputed_session_count": 2,
+  "imputed_sessions": [
+    "2024-12-18",
+    "2025-12-15"
+  ]
+}

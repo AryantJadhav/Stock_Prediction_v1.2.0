@@ -1,0 +1,13 @@
+{
+  "table": "waareeener",
+  "source_rows": 133571,
+  "clean_rows": 132120,
+  "dropped_rows": 1451,
+  "dropped_session_count": 4,
+  "dropped_sessions": [
+    "2024-10-28",
+    "2024-11-13",
+    "2025-04-25",
+    "2025-12-15"
+  ]
+}
