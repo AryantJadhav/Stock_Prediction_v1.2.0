@@ -1,0 +1,12 @@
+# Secrets -- never commit the real key, only .env.example
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local outputs (news pulls / model caches) -- regenerate, don't version
+data/
+artifacts/
+.hf_cache/
