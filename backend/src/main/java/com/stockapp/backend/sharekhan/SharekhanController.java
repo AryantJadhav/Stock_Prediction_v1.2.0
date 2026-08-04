@@ -52,7 +52,29 @@ public class SharekhanController {
             // A malformed timestamp should not block restoring the token; the
             // session check will simply treat it as issued now.
         }
+        // Sharekhan tokens die at midnight IST, so one issued on an earlier
+        // calendar day is already dead. Restoring it would report a healthy
+        // session that fails on the first real call -- worse than reporting
+        // "not connected", because it hides the reason.
+        if (issuedAt != null) {
+            java.time.ZoneId ist = java.time.ZoneId.of("Asia/Kolkata");
+            java.time.LocalDate issuedOn = issuedAt.atZone(ist).toLocalDate();
+            if (issuedOn.isBefore(java.time.LocalDate.now(ist))) {
+                throw new ResponseStatusException(HttpStatus.GONE,
+                        "The saved access token was issued on " + issuedOn
+                      + " and expired at midnight IST. Generate a new one.");
+            }
+        }
         service.restoreSession(saved.apiKey(), saved.secretKey(), saved.accessToken(), issuedAt);
+        // Restore the customer id too, otherwise holdings and positions fail
+        // after a restart even though the token came back fine -- the session
+        // looks healthy and only those two screens break, which is a confusing
+        // way to discover a missing field.
+        if (saved.customerId() != null && !saved.customerId().isBlank()) {
+            try {
+                service.setCustomerId(Long.parseLong(saved.customerId().trim()));
+            } catch (NumberFormatException ignored) { /* stored value not numeric */ }
+        }
         return service.sessionStatus();
     }
 

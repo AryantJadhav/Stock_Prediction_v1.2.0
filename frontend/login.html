@@ -191,11 +191,22 @@ async function exchange() {
   }
   sessionStorage.setItem("authToken", body.token);
   sessionStorage.setItem("authUser", body.username);
-  // Broker setup comes before the workspace: the dashboard is empty without a
-  // Sharekhan connection, and the token expires daily, so this is a checkpoint
-  // on every sign-in rather than a one-time onboarding step.
-  status("Signed in. Checking your broker connection…", "ok");
-  setTimeout(() => location.replace("sharekhan.html"), 300);
+  // Straight to the workspace. Broker setup used to sit in front of it as a
+  // daily checkpoint, but the credentials are stored per user now and the
+  // token is restored automatically, so the connection page is only needed
+  // when something is actually missing -- and the dashboard's Broker session
+  // panel links there when it is. Making everyone pass through a setup screen
+  // on every sign-in taxed the common case to serve the rare one.
+  status("Signed in. Opening your workspace…", "ok");
+  // Try to bring back yesterday's stored session first, so the dashboard loads
+  // already connected rather than showing a dead broker panel. Failure is fine:
+  // the panel then prompts to connect, which is the correct state anyway.
+  fetch("/api/sharekhan/restore", {method:"POST", headers:{Authorization:"Bearer " + body.token}})
+    .catch(() => {})
+    // Land on the Dashboard tab explicitly. index.html on its own restores
+    // whatever hash was last used, so a user who left on Positions would come
+    // back to Positions after signing in -- not what "after login" should mean.
+    .finally(() => setTimeout(() => location.replace("index.html#dashboard"), 200));
 }
 
 function mountSignIn() {

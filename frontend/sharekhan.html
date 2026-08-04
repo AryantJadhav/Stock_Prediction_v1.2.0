@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broker connection · StockPulse</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09111f;color:#edf3ff;font-family:Inter,system-ui,sans-serif;padding:28px}
+.wrap{max-width:640px;margin:0 auto}
+header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+h1{font-size:22px;letter-spacing:-.5px;margin:0}
+.sub{color:#8798bb;font-size:12px;margin:0 0 22px}
+.back{margin-left:auto;background:#1b2b4a;border:1px solid #314a76;border-radius:6px;color:#b7c7e5;font-size:12px;padding:7px 12px;cursor:pointer}
+.back:hover{background:#25395f}
+section{background:#111b31;border:1px solid #223354;border-radius:13px;padding:18px;margin-bottom:16px}
+section h2{font-size:14px;margin:0}
+section .step{color:#5b84cf;font-size:11px;font-weight:700;letter-spacing:.6px;margin-bottom:6px}
+section small.hint{display:block;color:#8798bb;font-size:12px;line-height:1.55;margin-top:6px}
+label{display:block;font-size:11px;color:#8798bb;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.4px}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid #2a3d63;background:#0c1529;color:#edf3ff;outline:0;font:inherit;font-size:13px}
+input:focus{border-color:#5b84cf;box-shadow:0 0 0 2px #29497a}
+button.action{width:100%;border:0;border-radius:8px;padding:11px;margin-top:14px;background:#2b4f8d;color:#f3f7ff;font-size:13px;cursor:pointer}
+button.action:hover{background:#33599c}
+button.action:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:#234d72}
+.ok{color:#2dd4a8;font-size:12px;line-height:1.5;margin-top:11px}
+.err{color:#fb7185;font-size:12px;line-height:1.5;margin-top:11px}
+.status{background:#0c1529;border-radius:9px;padding:12px;font-size:12px;color:#a7b7d6;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Broker connection</h1>
+    <button class="back" onclick="location.href='index.html'">Back to app</button>
+  </header>
+  <p class="sub">Sharekhan Trade API · tokens expire at 11:59 PM IST each day</p>
+
+  <!-- Customer ID first: holdings, positions, orders and funds all require it,
+       and without it those screens fail with a precondition error that reads as
+       a bug rather than a missing setting. -->
+  <section>
+    <div class="step">STEP 1</div>
+    <h2>Customer ID</h2>
+    <small class="hint">Your Sharekhan login ID — the number you sign in with. Holdings, Positions, Orders and Funds all need it; the API key alone is not enough.</small>
+    <label for="customerId">Customer ID</label>
+    <input id="customerId" inputmode="numeric" placeholder="e.g. 1234567" autocomplete="off">
+    <button class="action secondary" id="saveCustomer">Save customer ID</button>
+    <p id="customerMsg"></p>
+  </section>
+
+  <section>
+    <div class="step">STEP 2</div>
+    <h2>API credentials</h2>
+    <small class="hint">From your Sharekhan developer portal. The secret key is encrypted before it is stored and is never sent back to this page.</small>
+    <label for="apiKey">API key</label>
+    <input id="apiKey" placeholder="API key" autocomplete="off">
+    <label for="secretKey">Secret key</label>
+    <input id="secretKey" type="password" placeholder="Secret key" autocomplete="off">
+    <button class="action secondary" id="saveKeys">Save credentials</button>
+    <p id="keysMsg"></p>
+  </section>
+
+  <section>
+    <div class="step">STEP 3</div>
+    <h2>Generate token</h2>
+    <small class="hint">Opens Sharekhan's login page. After signing in you are redirected to a URL containing <code>request_token=…</code> — copy that whole URL, or just the token, and paste it below.</small>
+    <button class="action" id="generate">Open Sharekhan login</button>
+    <label for="token">Request token (or the full redirect URL)</label>
+    <input id="token" placeholder="Paste request token or redirect URL" autocomplete="off">
+    <button class="action" id="connect">Connect</button>
+    <p id="connectMsg"></p>
+  </section>
+
+  <!-- Second API key. A single WebSocket carries every segment, so this is not
+       needed to reach BSE -- it exists to split subscription load once one
+       connection nears its instrument cap. Optional: everything works without
+       it, using the primary key alone. -->
+  <section>
+    <div class="step">OPTIONAL</div>
+    <h2>Second API key</h2>
+    <small class="hint">Only needed if one connection runs out of subscription slots. When set, BSE instruments stream on this second session and NSE stays on the first. Leave blank to run everything on one key.</small>
+    <label for="apiKey2">API key (secondary)</label>
+    <input id="apiKey2" placeholder="Second API key" autocomplete="off">
+    <label for="secretKey2">Secret key (secondary)</label>
+    <input id="secretKey2" type="password" placeholder="Second secret key" autocomplete="off">
+    <button class="action secondary" id="saveKeys2">Save second credentials</button>
+    <p id="keys2Msg"></p>
+    <button class="action" id="generate2">Open Sharekhan login (secondary)</button>
+    <label for="token2">Request token (or the full redirect URL)</label>
+    <input id="token2" placeholder="Paste request token or redirect URL" autocomplete="off">
+    <button class="action" id="connect2">Connect second session</button>
+    <p id="connect2Msg"></p>
+  </section>
+
+  <section>
+    <h2>Session status</h2>
+    <div class="status" id="status">Checking…</div>
+    <div class="status" id="storage">Checking cloud storage…</div>
+  </section>
+</div>
+
+<script>
+const token = () => sessionStorage.getItem('authToken');
+const authHeaders = () => ({'Content-Type':'application/json', Authorization:'Bearer ' + token()});
+const show = (id, text, good) => { const node = document.getElementById(id); node.className = good ? 'ok' : 'err'; node.textContent = text; };
+
+// Signed-out users have no session token, so every call below would 401 with no
+// explanation. Send them to sign in rather than letting the page look broken.
+if (!token()) location.replace('login.html');
+
+/* ---- Step 1: customer id ---- */
+document.getElementById('saveCustomer').onclick = () => {
+  const value = document.getElementById('customerId').value.trim();
+  if (!/^\d+$/.test(value)) { show('customerMsg', 'Customer ID should be digits only.', false); return; }
+  // Saved to the user's Supabase row AND applied to the live session: the first
+  // makes it survive restarts and follow the account to any machine, the second
+  // makes Holdings work immediately without reconnecting.
+  Promise.all([
+    fetch('/api/broker/customer-id', {method:'POST', headers:authHeaders(), body:JSON.stringify({customerId: value})}),
+    fetch('/api/portfolio/customer-id?value=' + encodeURIComponent(value), {method:'POST', headers:authHeaders()})
+  ]).then(([stored, applied]) => {
+    if (!applied.ok) return applied.text().then(text => { throw new Error(text); });
+    show('customerMsg', stored.ok
+        ? 'Saved to your account. It will fill in automatically next time you sign in.'
+        : 'Applied for this session, but could not be saved to your account — check cloud storage settings.', stored.ok);
+  }).catch(error => show('customerMsg', String(error.message || error).slice(0, 300), false));
+};
+
+/* ---- Prefill everything already on file for this user ---- */
+fetch('/api/broker/credentials', {headers:authHeaders()})
+  .then(response => response.ok ? response.json() : null)
+  .then(saved => {
+    if (!saved || !saved.stored) return;
+    if (saved.customerId) document.getElementById('customerId').value = saved.customerId;
+    if (saved.apiKey) document.getElementById('apiKey').value = saved.apiKey;
+    if (saved.hasSecret) {
+      // Fetched separately so the secret travels only when this page asks for
+      // it, not on every routine credentials poll. Owner is derived from the
+      // session token, so this can only return your own key.
+      fetch('/api/broker/secret', {headers:authHeaders()})
+        .then(response => response.ok ? response.json() : null)
+        .then(body => { if (body && body.secretKey) { document.getElementById('secretKey').value = body.secretKey; show('keysMsg', 'API key and secret loaded from your account.', true); } })
+        .catch(() => {});
+    }
+    if (saved.customerId) show('customerMsg', 'Loaded from your account.', true);
+  })
+  .catch(() => {});
+
+/* ---- Step 2: credentials ---- */
+document.getElementById('saveKeys').onclick = () => {
+  const apiKey = document.getElementById('apiKey').value.trim();
+  const secretKey = document.getElementById('secretKey').value.trim();
+  const customerId = document.getElementById('customerId').value.trim();
+  if (!apiKey) { show('keysMsg', 'The API key is required.', false); return; }
+  // A blank secret means "keep the one already stored", so returning users can
+  // update just the API key without retyping a key they cannot see.
+  fetch('/api/sharekhan/configure', {method:'POST', headers:authHeaders(), body:JSON.stringify({apiKey, secretKey})})
+    .then(response => response.ok ? response.json() : response.text().then(text => { throw new Error(text); }))
+    .then(() => fetch('/api/broker/credentials', {method:'POST', headers:authHeaders(), body:JSON.stringify({apiKey, secretKey, customerId})}).catch(() => {}))
+    .then(() => show('keysMsg', 'Saved to your account.', true))
+    .catch(error => show('keysMsg', String(error.message || error).slice(0, 300), false));
+};
+
+/* ---- Step 3: token ---- */
+document.getElementById('generate').onclick = () => {
+  fetch('/api/sharekhan/login-url', {headers:authHeaders()})
+    .then(response => response.ok ? response.json() : response.text().then(text => { throw new Error(text); }))
+    /* The backend returns { "url": ... } -- the record component is named `url`,
+       so reading body.loginUrl always yielded undefined and reported a missing
+       API key that was in fact saved correctly. */
+    .then(body => { const target = body.url || body.loginUrl; if (target) window.open(target, '_blank'); else throw new Error('No login URL returned — check that the API key is saved.'); })
+    .catch(error => show('connectMsg', String(error.message || error).slice(0, 300), false));
+};
+
+document.getElementById('connect').onclick = () => {
+  const raw = document.getElementById('token').value.trim();
+  if (!raw) { show('connectMsg', 'Paste the request token or the redirect URL.', false); return; }
+  // The token is sent as a JSON body rather than a query parameter: request
+  // tokens can contain '+', which a query parameter decodes to a space and
+  // silently corrupts.
+  fetch('/api/sharekhan/connect', {method:'POST', headers:authHeaders(), body:JSON.stringify({requestToken: raw})})
+    .then(response => response.ok ? response.json() : response.text().then(text => { throw new Error(text); }))
+    /* Field is `tokenSaved`, not `saved` -- same record-naming trap as above. */
+    .then(body => { show('connectMsg', body.connected ? 'Connected. Access token acquired.' + (body.tokenSaved ? ' Saved to your account.' : '') : 'Sharekhan rejected the token. Generate a fresh one and try again.', !!body.connected); refresh(); })
+    .catch(error => show('connectMsg', String(error.message || error).slice(0, 300), false));
+};
+
+/* ---- Optional second session ---- */
+document.getElementById('saveKeys2').onclick = () => {
+  const apiKey = document.getElementById('apiKey2').value.trim();
+  const secretKey = document.getElementById('secretKey2').value.trim();
+  if (!apiKey || !secretKey) { show('keys2Msg', 'Both the second API key and its secret are required.', false); return; }
+  fetch('/api/sharekhan/secondary/configure', {method:'POST', headers:authHeaders(), body:JSON.stringify({apiKey, secretKey})})
+    .then(response => response.ok ? response.json() : response.text().then(text => { throw new Error(text); }))
+    .then(() => show('keys2Msg', 'Second credentials saved.', true))
+    .catch(error => show('keys2Msg', String(error.message || error).slice(0, 300), false));
+};
+document.getElementById('generate2').onclick = () => {
+  fetch('/api/sharekhan/secondary/login-url', {headers:authHeaders()})
+    .then(response => response.ok ? response.json() : response.text().then(text => { throw new Error(text); }))
+    .then(body => { const target = body.url || body.loginUrl; if (target) window.open(target, '_blank'); else throw new Error('No login URL — save the second API key first.'); })
+    .catch(error => show('connect2Msg', String(error.message || error).slice(0, 300), false));
+};
+document.getElementById('connect2').onclick = () => {
+  const raw = document.getElementById('token2').value.trim();
+  if (!raw) { show('connect2Msg', 'Paste the request token or redirect URL.', false); return; }
+  fetch('/api/sharekhan/secondary/connect', {method:'POST', headers:authHeaders(), body:JSON.stringify({requestToken: raw})})
+    .then(response => response.ok ? response.json() : response.text().then(text => { throw new Error(text); }))
+    .then(body => show('connect2Msg', body.connected ? 'Second session connected. BSE instruments will stream on it.' : 'Sharekhan rejected the token.', !!body.connected))
+    .catch(error => show('connect2Msg', String(error.message || error).slice(0, 300), false));
+};
+
+/* ---- status ---- */
+function refresh() {
+  fetch('/api/sharekhan/session', {headers:authHeaders()})
+    .then(response => response.ok ? response.json() : null)
+    .then(state => { document.getElementById('status').textContent = state ? (state.detail || (state.present ? 'Connected' : 'Not connected')) : 'Could not read session status.'; })
+    .catch(() => { document.getElementById('status').textContent = 'Backend unreachable.'; });
+}
+refresh();
+setInterval(refresh, 30000);
+
+/* Whether saving can work at all. Without this, a missing encryption key or
+   Supabase config looked exactly like a successful save that quietly kept
+   nothing. */
+fetch('/api/broker/storage-status', {headers:authHeaders()})
+  .then(response => response.ok ? response.json() : null)
+  .then(state => {
+    const node = document.getElementById('storage');
+    if (!state) { node.textContent = 'Could not read cloud storage status.'; return; }
+    node.textContent = state.supabaseConfigured && state.encryptionConfigured
+      ? 'Cloud storage active — credentials are saved to your account and encrypted.'
+      : `Cloud storage OFF (database=${state.supabaseConfigured ? 'ok' : 'missing'}, encryption=${state.encryptionConfigured ? 'ok' : 'missing'}). Credentials will not persist across restarts.`;
+    node.style.color = state.supabaseConfigured && state.encryptionConfigured ? '#2dd4a8' : '#fb7185';
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>

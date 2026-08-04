@@ -54,6 +54,15 @@ public class PortfolioController {
         return fetch("position");
     }
 
+    /**
+     * Split holdings and positions across the two broker sessions.
+     *
+     * Not about rate limits -- Sharekhan imposes none on calls. It is about not
+     * serialising two independent screens through one session, and about each
+     * having somewhere to fail over to. If the preferred session is unavailable
+     * the other serves both, because a split that cannot degrade turns one
+     * broken key into a half-broken application.
+     */
     private Map<String, Object> fetch(String keyword) {
         // Both calls take the customer id: getHolding(Long), getPosition(Long).
         // An earlier version searched for a NO-ARGUMENT method and therefore

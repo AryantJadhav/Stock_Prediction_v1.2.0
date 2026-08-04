@@ -59,7 +59,18 @@ public class SharekhanService {
         // signed in.
         this.customerId = number(customerId);
     }
-    public void configure(String apiKey, String secretKey) { this.apiKey = blank(apiKey); this.secretKey = blank(secretKey); }
+    /**
+     * Set the API key, and the secret only when one is actually supplied.
+     *
+     * A blank secret means "keep what is already held", not "clear it". The
+     * connection page never shows the stored secret back to the user, so a
+     * returning user re-saving their API key submits an empty secret field --
+     * treating that as a clear would silently break the next login.
+     */
+    public void configure(String apiKey, String secretKey) {
+        this.apiKey = blank(apiKey);
+        if (secretKey != null && !secretKey.isBlank()) this.secretKey = secretKey.trim();
+    }
 
     /**
      * Reinstate a previously issued access token (e.g. loaded from Supabase
@@ -84,6 +95,8 @@ public class SharekhanService {
 
     /** The live access token, so it can be persisted. Null when not connected. */
     public String currentAccessToken() { return accessToken; }
+    /** Needed by the live feed: some SDK constructors take the key alongside the token. */
+    public String currentApiKey() { return apiKey; }
 
     public Instant issuedAt() { return issuedAt; }
     /**
@@ -109,7 +122,8 @@ public class SharekhanService {
      * corrupts the token. Only %XX escapes are decoded; a literal '+' is left
      * exactly as it arrived.
      */
-    static String extractRequestToken(String raw) {
+    /** Package-private no longer: the secondary session needs the same parsing. */
+    public static String extractRequestToken(String raw) {
         String value = raw == null ? "" : raw.trim();
         if (value.regionMatches(true, 0, "http", 0, 4)) {
             Matcher matcher = REQUEST_TOKEN_IN_URL.matcher(value);
