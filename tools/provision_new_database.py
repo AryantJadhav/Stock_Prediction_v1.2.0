@@ -176,9 +176,31 @@ def main() -> None:
     else:
         print("No --source given; sector/industry will be left NULL")
 
-    matched = [symbol for symbol in scrip_codes if symbol in source_rows]
-    unmatched = [symbol for symbol in scrip_codes if symbol not in source_rows]
-    print(f"Sector data available for {len(matched)}; missing for {len(unmatched)}")
+    # Resolve each scrip-code symbol to its row in the source database.
+    #
+    # The scrip-code file carries sanitised names (M_M), because branch-b strips
+    # '&' for MLflow parameter safety, while the source database stores the real
+    # ticker (M&M). Try the exact name first, then the '&' form, and only when
+    # that form genuinely exists -- so this can never invent a match. The source
+    # spelling wins for the new row, keeping the new database consistent with the
+    # old one and with anything already querying by symbol.
+    resolved_rows: dict[str, tuple[str, dict]] = {}
+    unmatched: list[str] = []
+    for symbol in scrip_codes:
+        if symbol in source_rows:
+            resolved_rows[symbol] = (symbol, source_rows[symbol])
+            continue
+        ampersand = symbol.replace("_", "&")
+        if "_" in symbol and ampersand in source_rows:
+            resolved_rows[symbol] = (ampersand, source_rows[ampersand])
+            continue
+        unmatched.append(symbol)
+
+    via_ampersand = {key: name for key, (name, _) in resolved_rows.items() if name != key}
+    print(f"Sector data available for {len(resolved_rows)}; missing for {len(unmatched)}")
+    if via_ampersand:
+        print("  Matched via '&': "
+              + ", ".join(f"{key}->{name}" for key, name in sorted(via_ampersand.items())))
     if unmatched:
         print("  Missing: " + ", ".join(sorted(unmatched)[:25])
               + (" ..." if len(unmatched) > 25 else ""))
@@ -207,7 +229,9 @@ def main() -> None:
     # --- populate company ----------------------------------------------------
     inserted = 0
     for symbol, scrip_code in sorted(scrip_codes.items()):
-        meta = source_rows.get(symbol, {})
+        # Prefer the source database's own spelling of the ticker (M&M, not M_M)
+        # so existing queries against `company` keep working unchanged.
+        canonical, meta = resolved_rows.get(symbol, (symbol, {}))
         cursor.execute(
             """
             INSERT INTO company (symbol, exchange, sector, industry, sub_industry, market_cap, scrip_code)
@@ -220,7 +244,7 @@ def main() -> None:
                 market_cap   = COALESCE(VALUES(market_cap), market_cap),
                 scrip_code   = VALUES(scrip_code)
             """,
-            (symbol, meta.get("exchange") or "NSE", meta.get("sector"), meta.get("industry"),
+            (canonical, meta.get("exchange") or "NSE", meta.get("sector"), meta.get("industry"),
              meta.get("sub_industry"), meta.get("market_cap"), scrip_code),
         )
         inserted += 1
@@ -231,7 +255,8 @@ def main() -> None:
     if args.with_price_tables:
         created = 0
         for symbol in sorted(scrip_codes):
-            table = table_name_for(symbol)
+            canonical = resolved_rows.get(symbol, (symbol, {}))[0]
+            table = table_name_for(canonical)
             if not table:
                 print(f"  skipped {symbol}: no usable table name")
                 continue
