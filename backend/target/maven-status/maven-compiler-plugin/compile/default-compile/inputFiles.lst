@@ -7,7 +7,12 @@ D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stoc
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\ingest\HistoricalIngestController.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\ingest\HistoricalIngestService.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\ingest\IntervalProbe.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\ingest\MacroIngestController.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\ingest\MacroIngestService.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\ingest\MacroInstrumentService.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\ingest\SegmentDiscoveryController.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\portfolio\CompanyController.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\portfolio\PortfolioController.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\sharekhan\SharekhanController.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\sharekhan\SharekhanService.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\storage\BrokerCredentialController.java

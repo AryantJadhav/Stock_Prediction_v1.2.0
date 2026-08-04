@@ -67,11 +67,13 @@ TIMEFRAMES="3m,5m,15m,45m,1h,1d"
 EPOCHS=20
 TFRECORD_DIR="$ROOT/artifacts/tfrecords-contextual"
 MODEL_DIR="$ROOT/artifacts/models/per_company"
+START_FROM="${START_FROM:-1}"   # Skip companies before this index (1-based)
 mkdir -p "$MODEL_DIR"
 
 log "Timeframes : $TIMEFRAMES"
 log "Epochs     : $EPOCHS"
 log "Model dir  : $MODEL_DIR"
+log "Start from : company index $START_FROM"
 
 cd "$ROOT"
 
@@ -126,11 +128,18 @@ import json, sys
 rows = json.load(sys.stdin)
 for r in rows:
     print(r['id'], r['symbol'], r['table'])
-" | while IFS=' ' read -r COMPANY_ID SYMBOL TABLE_NAME; do
+" > /tmp/_company_list.txt
+
+while IFS=' ' read -r COMPANY_ID SYMBOL TABLE_NAME; do
 
   COMPANY_IDX=$((COMPANY_IDX + 1))
   SAFE_SYMBOL=$(echo "$SYMBOL" | tr '&' '_' | tr ' ' '_')
   PREFIX="company${COMPANY_ID}_${SAFE_SYMBOL}"
+
+  # Skip companies before START_FROM index
+  if [[ "$COMPANY_IDX" -lt "$START_FROM" ]]; then
+    continue
+  fi
 
   log "[$COMPANY_IDX/$TOTAL_COMPANIES] ── Company $COMPANY_ID | $SYMBOL ──────────────"
 
@@ -203,7 +212,7 @@ print('yes' if d.get('status')=='complete' and int(d.get('completed_epochs',0))>
     log "[$COMPANY_IDX/$TOTAL_COMPANIES]   ✅ $SYMBOL — all timeframes done"
   fi
 
-done
+done < /tmp/_company_list.txt
 
 # ── Summary ───────────────────────────────────────────────────
 log_section "ALL DONE — Per-company training complete"

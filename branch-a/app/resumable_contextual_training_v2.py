@@ -21,8 +21,8 @@ def dataset(root: Path, split: str, training: bool, batch_size: int) -> tf.data.
     data = tf.data.TFRecordDataset([str(path) for path in files], compression_type="GZIP", num_parallel_reads=tf.data.AUTOTUNE)
     data = data.map(parse_record, num_parallel_calls=tf.data.AUTOTUNE)
     if training:
-        data = data.shuffle(10_000, seed=42, reshuffle_each_iteration=True)
-    return data.batch(batch_size).prefetch(tf.data.AUTOTUNE)
+        data = data.shuffle(50_000, seed=42, reshuffle_each_iteration=True)
+    return data.batch(batch_size, drop_remainder=training).prefetch(tf.data.AUTOTUNE)
 
 
 def main() -> None:
@@ -31,7 +31,7 @@ def main() -> None:
     parser.add_argument("--timeframe", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--epochs", type=int, default=20)
-    parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--symbol", default=None,
                         help="Optional: scope training to a single company symbol. "
                              "If omitted, trains on all symbols under the timeframe.")

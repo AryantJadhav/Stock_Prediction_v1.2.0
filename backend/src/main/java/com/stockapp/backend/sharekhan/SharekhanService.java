@@ -40,6 +40,8 @@ public class SharekhanService {
     private final Long state, versionId;
     private volatile String accessToken;
     private volatile Instant issuedAt;
+    /** Required by getHolding/getPosition/getFunds/getOrder; captured at login. */
+    private volatile Long customerId;
 
     /**
      * exchange -> (UPPERCASE trading symbol -> scrip code).
@@ -50,8 +52,12 @@ public class SharekhanService {
      */
     private final Map<String, Map<String, String>> instrumentCache = new ConcurrentHashMap<>();
 
-    public SharekhanService(@Value("${sharekhan.api-key:}") String apiKey, @Value("${sharekhan.vendor-key:}") String vendorKey, @Value("${sharekhan.version-id:}") String versionId, @Value("${sharekhan.state:12345}") Long state, @Value("${sharekhan.secret-key:}") String secretKey, @Value("${sharekhan.access-token:}") String accessToken) {
+    public SharekhanService(@Value("${sharekhan.api-key:}") String apiKey, @Value("${sharekhan.vendor-key:}") String vendorKey, @Value("${sharekhan.version-id:}") String versionId, @Value("${sharekhan.state:12345}") Long state, @Value("${sharekhan.secret-key:}") String secretKey, @Value("${sharekhan.access-token:}") String accessToken, @Value("${sharekhan.customer-id:}") String customerId) {
         this.apiKey = blank(apiKey); this.vendorKey = blank(vendorKey); this.secretKey = blank(secretKey); this.state = state; this.versionId = number(versionId); this.accessToken = blank(accessToken);
+        // Configured value is a fallback only: a real login response overwrites
+        // it, so a stale configured id can never mask the account actually
+        // signed in.
+        this.customerId = number(customerId);
     }
     public void configure(String apiKey, String secretKey) { this.apiKey = blank(apiKey); this.secretKey = blank(secretKey); }
 
@@ -139,8 +145,48 @@ public class SharekhanService {
         if (issued.isBlank()) return false;
         accessToken = issued;
         issuedAt = Instant.now();
+        // Holdings, positions, orders and funds all require the customer id --
+        // getHolding(Long), getPosition(Long), getFunds(String, Long). It is not
+        // derivable from the access token, so it has to be captured here, from
+        // the only response that carries it.
+        Long fromLogin = customerIdIn(response);
+        if (fromLogin != null) customerId = fromLogin;   // keep any configured fallback otherwise
         return true;
     }
+
+    /**
+     * Pull the customer id out of the session response.
+     *
+     * Searched by key name rather than assumed, because the field's exact
+     * spelling and nesting are undocumented -- it may be customerId, customer_id
+     * or cust_id, at the top level or inside "data".
+     */
+    private Long customerIdIn(JSONObject response) {
+        Long found = scanForCustomerId(response);
+        if (found == null && response.opt("data") instanceof JSONObject data) {
+            found = scanForCustomerId(data);
+        }
+        return found;
+    }
+
+    private Long scanForCustomerId(JSONObject node) {
+        for (String key : node.keySet()) {
+            String lower = key.toLowerCase();
+            if (!lower.contains("cust")) continue;
+            Object value = node.opt(key);
+            if (value instanceof Number number) return number.longValue();
+            try {
+                return Long.parseLong(String.valueOf(value).trim());
+            } catch (NumberFormatException ignored) { /* not the numeric id */ }
+        }
+        return null;
+    }
+
+    /** Customer id from the current session, if the login response carried one. */
+    public Long customerId() { return customerId; }
+
+    /** Manual override, for accounts whose session response omits the id. */
+    public void setCustomerId(Long value) { this.customerId = value; }
 
     /**
      * Sharekhan access tokens expire at midnight IST, so a token issued on a
@@ -178,6 +224,20 @@ public class SharekhanService {
     public record SessionStatus(boolean present, String issuedAt, boolean expiredLikely,
                                 long minutesRemaining, String detail) { }
     public JSONObject historical(String exchange, String scripCode, String interval) { require(apiKey, "SHAREKHAN_API_KEY"); require(accessToken, "SHAREKHAN_ACCESS_TOKEN"); return new SharekhanConnect(vendorKey, apiKey, accessToken).getHistorical(exchange, scripCode, interval); }
+
+    /**
+     * A configured SDK client, for calls this service does not wrap explicitly.
+     *
+     * Exposed so the portfolio endpoints can locate holdings/positions methods
+     * reflectively: the jar ships without javadoc, and hard-coding a guessed
+     * method name would fail at runtime with a NoSuchMethodError rather than
+     * anything diagnosable.
+     */
+    public com.sharekhan.SharekhanConnect client() {
+        require(apiKey, "SHAREKHAN_API_KEY");
+        require(accessToken, "SHAREKHAN_ACCESS_TOKEN");
+        return new SharekhanConnect(vendorKey, apiKey, accessToken);
+    }
 
     /** Raw instrument-master response for an exchange, straight from the SDK. */
     public JSONObject activeScripts(String exchange) {

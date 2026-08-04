@@ -44,6 +44,7 @@ public class HistoricalIngestService {
     private final SharekhanService sharekhan;
     private final JdbcTemplate jdbc;
     private final org.springframework.beans.factory.ObjectProvider<IntervalProbe> probeProvider;
+    private final org.springframework.beans.factory.ObjectProvider<MacroIngestService> macroProvider;
 
     private final AtomicBoolean running = new AtomicBoolean(false);
     private final AtomicReference<Progress> progress =
@@ -55,10 +56,12 @@ public class HistoricalIngestService {
      * would create a circular bean dependency at startup.
      */
     public HistoricalIngestService(SharekhanService sharekhan, JdbcTemplate jdbc,
-                                   org.springframework.beans.factory.ObjectProvider<IntervalProbe> probeProvider) {
+                                   org.springframework.beans.factory.ObjectProvider<IntervalProbe> probeProvider,
+                                   org.springframework.beans.factory.ObjectProvider<MacroIngestService> macroProvider) {
         this.sharekhan = sharekhan;
         this.jdbc = jdbc;
         this.probeProvider = probeProvider;
+        this.macroProvider = macroProvider;
     }
 
     /**
@@ -138,6 +141,23 @@ public class HistoricalIngestService {
     }
 
     private void run(String interval) {
+        // Commodities, currencies and indices FIRST. They are only ~60
+        // instruments and take a couple of minutes, whereas the equity loop
+        // takes 20-30. Running them first means an interrupted session still
+        // captured them, and it makes them impossible to forget -- as a separate
+        // button they could go uncollected for weeks, and gaps in these series
+        // cannot be backfilled because Sharekhan only serves a trailing window.
+        try {
+            MacroIngestService macro = macroProvider.getIfAvailable();
+            if (macro != null) {
+                phase("Downloading commodities, currencies and indices…");
+                macro.runNow(interval);
+            }
+        } catch (Exception error) {
+            // Never block the equity download on this; it reports its own state.
+            System.err.println("[ingest] macro download failed: " + error.getMessage());
+        }
+
         List<Map<String, Object>> symbols;
         try {
             symbols = jdbc.queryForList(
@@ -180,6 +200,7 @@ public class HistoricalIngestService {
         }
         progress.set(new Progress(false, "done", total, done, inserted, skipped, failed,
                 null, List.copyOf(failures), null));
+
     }
 
     /** @return number of bars actually written (duplicates are ignored by the database). */
@@ -242,7 +263,20 @@ public class HistoricalIngestService {
      */
     public record Sample(int bars, boolean intraday, String first, String last) { }
 
+    /**
+     * Parse a payload into bars, for callers that want the data rather than a
+     * summary. Shared deliberately: this parser is the one thing here that has
+     * been validated against real Sharekhan responses (tradeDate + tradeTime as
+     * separate fields, unpadded dates, "qty" for volume), and a second
+     * implementation for commodities would re-introduce every bug it took to
+     * get this right.
+     */
+    public static List<Bar> parseBars(org.json.JSONObject payload) {
+        return new JSONObjectLike(payload).bars();
+    }
+
     public static Sample sample(org.json.JSONObject payload) {
+        if (payload == null) return new Sample(0, false, null, null);
         try {
             List<Bar> parsed = new JSONObjectLike(payload).bars();
             if (parsed.isEmpty()) return new Sample(0, false, null, null);
@@ -320,6 +354,18 @@ public class HistoricalIngestService {
     private record JSONObjectLike(org.json.JSONObject raw) {
 
         List<Bar> bars() {
+            // The SDK returns null (after printing its own parse complaint) when
+            // the body is not JSON at all. That happens for contracts with no
+            // trades in the window -- NSE weekly currency futures in particular
+            // return an empty body rather than an empty array. Without this
+            // guard it surfaced as a bare NullPointerException, which said
+            // nothing about the actual cause.
+            if (raw == null) {
+                throw new IllegalStateException(
+                        "Sharekhan returned an empty or non-JSON body. This normally means the "
+                      + "contract had no trades in the requested window -- typically a thin or "
+                      + "near-expiry contract.");
+            }
             org.json.JSONArray rows = arrayIn(raw);
             if (rows == null) {
                 throw new IllegalStateException("no bar array in response; keys=" + raw.keySet());
@@ -430,8 +476,8 @@ public class HistoricalIngestService {
             DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss"),
     };
 
-    private record Bar(LocalDateTime timestamp, double open, double high,
-                       double low, double close, long volume) { }
+    public record Bar(LocalDateTime timestamp, double open, double high,
+                      double low, double close, long volume) { }
 
     /**
      * @param phase    what the run is doing right now, in plain words. Exists

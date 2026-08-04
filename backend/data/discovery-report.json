@@ -1,0 +1,1556 @@
+{
+  "generatedAt": "2026-08-04T14:27:40.942770+05:30[Asia/Calcutta]",
+  "located": {
+    "GOLD": [
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "GOLDSTAR POWER LIMITED",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.05,
+          "instType": "SM",
+          "optionType": "",
+          "indices": "0",
+          "groupName": "NA",
+          "scripCode": 1,
+          "tradingSymbol": "GOLDSTAR",
+          "isinCode": "INE405Y01021"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "2.50%GOLDBONDS2028SR-VI",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "GB",
+          "optionType": "",
+          "indices": "0",
+          "groupName": "NA",
+          "scripCode": 149,
+          "tradingSymbol": "SGBSEP28VI",
+          "isinCode": "IN0020200195"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "2.50%GOLDBONDS2028SR-VII",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "GB",
+          "optionType": "",
+          "indices": "0",
+          "groupName": "NA",
+          "scripCode": 834,
+          "tradingSymbol": "SGBOC28VII",
+          "isinCode": "IN0020200203"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "2.5%GOLDBONDS2028SR-VIII",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "GB",
+          "optionType": "",
+          "indices": "0",
+          "groupName": "NA",
+          "scripCode": 1342,
+          "tradingSymbol": "SGBN28VIII",
+          "isinCode": "IN0020200286"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "2.50%GOLDBONDS2029SR-IX",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "GB",
+          "optionType": "",
+          "indices": "0",
+          "groupName": "NA",
+          "scripCode": 1920,
+          "tradingSymbol": "SGBJAN29IX",
+          "isinCode": "IN0020200377"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "2.50%GOLDBONDS2029SR-X",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "GB",
+          "optionType": "",
+          "indices": "0",
+          "groupName": "NA",
+          "scripCode": 2003,
+          "tradingSymbol": "SGBJAN29X",
+          "isinCode": "IN0020200385"
+        }
+      }
+    ],
+    "CRUDEOIL": [
+      {
+        "exchange": "MX",
+        "row": {
+          "instType": "FS",
+          "optionType": "FUT",
+          "lotSize": 100,
+          "multiplier": 1,
+          "strike": 0,
+          "scripCode": 560977,
+          "expiry": "19/08/2026",
+          "tradingSymbol": "CRUDEOIL",
+          "tickSize": 1
+        }
+      },
+      {
+        "exchange": "MX",
+        "row": {
+          "instType": "FS",
+          "optionType": "FUT",
+          "lotSize": 10,
+          "multiplier": 1,
+          "strike": 0,
+          "scripCode": 560978,
+          "expiry": "19/08/2026",
+          "tradingSymbol": "CRUDEOILM",
+          "tickSize": 1
+        }
+      },
+      {
+        "exchange": "MX",
+        "row": {
+          "instType": "FS",
+          "optionType": "FUT",
+          "lotSize": 100,
+          "multiplier": 1,
+          "strike": 0,
+          "scripCode": 565899,
+          "expiry": "21/09/2026",
+          "tradingSymbol": "CRUDEOIL",
+          "tickSize": 1
+        }
+      },
+      {
+        "exchange": "MX",
+        "row": {
+          "instType": "FS",
+          "optionType": "FUT",
+          "lotSize": 10,
+          "multiplier": 1,
+          "strike": 0,
+          "scripCode": 565900,
+          "expiry": "21/09/2026",
+          "tradingSymbol": "CRUDEOILM",
+          "tickSize": 1
+        }
+      },
+      {
+        "exchange": "MX",
+        "row": {
+          "instType": "FS",
+          "optionType": "FUT",
+          "lotSize": 100,
+          "multiplier": 1,
+          "strike": 0,
+          "scripCode": 569900,
+          "expiry": "19/10/2026",
+          "tradingSymbol": "CRUDEOIL",
+          "tickSize": 1
+        }
+      },
+      {
+        "exchange": "MX",
+        "row": {
+          "instType": "FS",
+          "optionType": "FUT",
+          "lotSize": 10,
+          "multiplier": 1,
+          "strike": 0,
+          "scripCode": 569901,
+          "expiry": "19/10/2026",
+          "tradingSymbol": "CRUDEOILM",
+          "tickSize": 1
+        }
+      }
+    ],
+    "VIX": [{
+      "exchange": "NC",
+      "row": {
+        "lotSize": 0,
+        "multiplier": 0,
+        "companyName": "NA",
+        "strike": 0,
+        "industry": "NA",
+        "tickSize": 0,
+        "instType": "EQ",
+        "optionType": "",
+        "indices": "0",
+        "groupName": "Strategy Indices",
+        "scripCode": 26023,
+        "tradingSymbol": "INDIAVIX",
+        "isinCode": "NA"
+      }
+    }],
+    "SILVER": [
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "ICICIPRAMC - ICICISILVE",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26011,26048",
+          "groupName": "NA",
+          "scripCode": 7942,
+          "tradingSymbol": "SILVERIETF",
+          "isinCode": "INF109KC1Y56"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "BIRLASLAMC - SILVER",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 8003,
+          "tradingSymbol": "SILVER",
+          "isinCode": "INF209KB19F6"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "NIPPONAMC - NETFSILVER",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 8080,
+          "tradingSymbol": "SILVERBEES",
+          "isinCode": "INF204KC1402"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "SILVER TOUCH TECHNO LTD",
+          "strike": 0,
+          "industry": "IT Consulting & Software",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "0",
+          "groupName": "NA",
+          "scripCode": 9422,
+          "tradingSymbol": "SILVERTUC",
+          "isinCode": "INE625X01026"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "DSPAMC - DSPSILVETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 10761,
+          "tradingSymbol": "SILVERADD",
+          "isinCode": "INF740KA1RE3"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "HDFCAMC - HDFCSILVER",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 10876,
+          "tradingSymbol": "HDFCSILVER",
+          "isinCode": "INF179KC1DI2"
+        }
+      }
+    ],
+    "GBPINR": [
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 134,
+          "scripCode": 14670,
+          "expiry": "14/08/2026",
+          "tradingSymbol": "GBPINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 134,
+          "scripCode": 5680,
+          "expiry": "09/10/2026",
+          "tradingSymbol": "GBPINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 125.5,
+          "scripCode": 5286,
+          "expiry": "25/09/2026",
+          "tradingSymbol": "GBPINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 129,
+          "scripCode": 3477,
+          "expiry": "04/09/2026",
+          "tradingSymbol": "GBPINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 121,
+          "scripCode": 3174,
+          "expiry": "18/09/2026",
+          "tradingSymbol": "GBPINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 130.75,
+          "scripCode": 7605,
+          "expiry": "01/10/2026",
+          "tradingSymbol": "GBPINR",
+          "tickSize": 0.0025
+        }
+      }
+    ],
+    "SENSEX": [
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "ICICI PRUD SENSEX ETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 4378,
+          "tradingSymbol": "SENSEXIETF",
+          "isinCode": "INF346A01034"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "UTIAMC - UTISENSETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 10515,
+          "tradingSymbol": "SENSEXBETA",
+          "isinCode": "INF789FB1X58"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "HDFC BSE SENSEX ETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 11593,
+          "tradingSymbol": "HDFCSENSEX",
+          "isinCode": "INF179KC1HX2"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "AXIS BSE SENSEX ETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 14742,
+          "tradingSymbol": "SENSEXAXIS",
+          "isinCode": "INF846K010Q0"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "DSPAMC - DSPSENXETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 17613,
+          "tradingSymbol": "SENSEXADD",
+          "isinCode": "INF740KA1SZ6"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "MIRAEAMC - SENSEXETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048,26070",
+          "groupName": "NA",
+          "scripCode": 19224,
+          "tradingSymbol": "SENSEXETF",
+          "isinCode": "INF769K01KT9"
+        }
+      }
+    ],
+    "EURINR": [
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 102.75,
+          "scripCode": 12046,
+          "expiry": "14/08/2026",
+          "tradingSymbol": "EURINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 116.5,
+          "scripCode": 8534,
+          "expiry": "28/09/2026",
+          "tradingSymbol": "EURINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 107.25,
+          "scripCode": 3817,
+          "expiry": "29/12/2026",
+          "tradingSymbol": "EURINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 104.25,
+          "scripCode": 6941,
+          "expiry": "01/10/2026",
+          "tradingSymbol": "EURINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 107.5,
+          "scripCode": 12134,
+          "expiry": "11/09/2026",
+          "tradingSymbol": "EURINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 106,
+          "scripCode": 2070,
+          "expiry": "09/10/2026",
+          "tradingSymbol": "EURINR",
+          "tickSize": 0.0025
+        }
+      }
+    ],
+    "NATURALGAS": [
+      {
+        "exchange": "MX",
+        "row": {
+          "instType": "FS",
+          "optionType": "FUT",
+          "lotSize": 1250,
+          "multiplier": 1,
+          "strike": 0,
+          "scripCode": 561496,
+          "expiry": "26/08/2026",
+          "tradingSymbol": "NATURALGAS",
+          "tickSize": 0.1
+        }
+      },
+      {
+        "exchange": "MX",
+        "row": {
+          "instType": "FS",
+          "optionType": "FUT",
+          "lotSize": 1250,
+          "multiplier": 1,
+          "strike": 0,
+          "scripCode": 568245,
+          "expiry": "25/09/2026",
+          "tradingSymbol": "NATURALGAS",
+          "tickSize": 0.1
+        }
+      },
+      {
+        "exchange": "MX",
+        "row": {
+          "instType": "FS",
+          "optionType": "FUT",
+          "lotSize": 1250,
+          "multiplier": 1,
+          "strike": 0,
+          "scripCode": 570750,
+          "expiry": "27/10/2026",
+          "tradingSymbol": "NATURALGAS",
+          "tickSize": 0.1
+        }
+      },
+      {
+        "exchange": "MX",
+        "row": {
+          "instType": "FS",
+          "optionType": "FUT",
+          "lotSize": 1250,
+          "multiplier": 1,
+          "strike": 0,
+          "scripCode": 574319,
+          "expiry": "24/11/2026",
+          "tradingSymbol": "NATURALGAS",
+          "tickSize": 0.1
+        }
+      },
+      {
+        "exchange": "MX",
+        "row": {
+          "instType": "OS",
+          "optionType": "CE",
+          "lotSize": 1250,
+          "multiplier": 1,
+          "strike": 295,
+          "scripCode": 574321,
+          "expiry": "24/08/2026",
+          "tradingSymbol": "NATURALGAS",
+          "tickSize": 0.05
+        }
+      },
+      {
+        "exchange": "MX",
+        "row": {
+          "instType": "OS",
+          "optionType": "PE",
+          "lotSize": 1250,
+          "multiplier": 1,
+          "strike": 295,
+          "scripCode": 574322,
+          "expiry": "24/08/2026",
+          "tradingSymbol": "NATURALGAS",
+          "tickSize": 0.05
+        }
+      }
+    ],
+    "USDINR": [
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 102.5,
+          "scripCode": 1588,
+          "expiry": "14/08/2026",
+          "tradingSymbol": "USDINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 98.75,
+          "scripCode": 15544,
+          "expiry": "28/06/2027",
+          "tradingSymbol": "USDINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 91.75,
+          "scripCode": 10115,
+          "expiry": "28/08/2026",
+          "tradingSymbol": "USDINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 96.25,
+          "scripCode": 6171,
+          "expiry": "18/09/2026",
+          "tradingSymbol": "USDINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 93.25,
+          "scripCode": 15666,
+          "expiry": "29/12/2026",
+          "tradingSymbol": "USDINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 95.125,
+          "scripCode": 15105,
+          "expiry": "14/08/2026",
+          "tradingSymbol": "USDINR",
+          "tickSize": 0.0025
+        }
+      }
+    ],
+    "NIFTY": [
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "AXIS MUTUAL FUND - AXIS NIFTY BANK ETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 1044,
+          "tradingSymbol": "BNKETFAXIS",
+          "isinCode": "INF846K01X63"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "AXIS MUTUAL FUND - AXIS NIFTY IT ETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 3010,
+          "tradingSymbol": "ITAXIS",
+          "isinCode": "INF846K01Y96"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "AXIS MUTUAL FUND - AXIS NIFTY HEALTHCARE ETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 3608,
+          "tradingSymbol": "HEALTHAXIS",
+          "isinCode": "INF846K01Z12"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "AXIS MUTUAL FUND - AXIS NIFTY INDIA CONSUMPTION ETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 5732,
+          "tradingSymbol": "CONSUMAXIS",
+          "isinCode": "INF846K016C7"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "KOTAKMAMC-KOTAKBKETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048",
+          "groupName": "NA",
+          "scripCode": 5851,
+          "tradingSymbol": "BANKNIFTY1",
+          "isinCode": "INF174KA1ZB7"
+        }
+      },
+      {
+        "exchange": "NC",
+        "row": {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "MIRAEAMC - MAN50ETF",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "26048,26070",
+          "groupName": "NA",
+          "scripCode": 6353,
+          "tradingSymbol": "NIFTYETF",
+          "isinCode": "INF769K01EG9"
+        }
+      }
+    ],
+    "JPYINR": [
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 53.25,
+          "scripCode": 12570,
+          "expiry": "11/09/2026",
+          "tradingSymbol": "JPYINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 63.75,
+          "scripCode": 9126,
+          "expiry": "28/10/2026",
+          "tradingSymbol": "JPYINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 66.75,
+          "scripCode": 1348,
+          "expiry": "21/08/2026",
+          "tradingSymbol": "JPYINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 58,
+          "scripCode": 7395,
+          "expiry": "07/08/2026",
+          "tradingSymbol": "JPYINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 56.5,
+          "scripCode": 8968,
+          "expiry": "28/10/2026",
+          "tradingSymbol": "JPYINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 60.5,
+          "scripCode": 7483,
+          "expiry": "07/08/2026",
+          "tradingSymbol": "JPYINR",
+          "tickSize": 0.0025
+        }
+      }
+    ]
+  },
+  "historicalProbes": [
+    {
+      "symbol": "SILVER",
+      "intraday": true,
+      "last": "2026-08-03T23:29:40",
+      "exchange": "MX",
+      "scrip": "471725",
+      "interval": "1minute",
+      "expiry": "2026-09-04",
+      "bars": 4634,
+      "first": "2026-07-27T09:00:59",
+      "apiMessage": "chart"
+    },
+    {
+      "symbol": "SILVER",
+      "intraday": false,
+      "last": "2026-08-03T00:00",
+      "exchange": "MX",
+      "scrip": "471725",
+      "interval": "daily",
+      "expiry": "2026-09-04",
+      "bars": 2781,
+      "first": "2010-12-06T00:00",
+      "apiMessage": "chart"
+    },
+    {
+      "symbol": "GOLD",
+      "intraday": true,
+      "last": "2026-08-03T23:29:59",
+      "exchange": "MX",
+      "scrip": "483079",
+      "interval": "1minute",
+      "expiry": "2026-10-05",
+      "bars": 3936,
+      "first": "2026-07-27T09:00:55",
+      "apiMessage": "chart"
+    },
+    {
+      "symbol": "GOLD",
+      "intraday": false,
+      "last": "2026-08-03T00:00",
+      "exchange": "MX",
+      "scrip": "483079",
+      "interval": "daily",
+      "expiry": "2026-10-05",
+      "bars": 2902,
+      "first": "2011-02-07T00:00",
+      "apiMessage": "chart"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "intraday": true,
+      "last": "2026-08-03T23:29:58",
+      "exchange": "MX",
+      "scrip": "560977",
+      "interval": "1minute",
+      "expiry": "2026-08-19",
+      "bars": 5218,
+      "first": "2026-07-27T09:00:59",
+      "apiMessage": "chart"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "intraday": false,
+      "last": "2026-08-03T00:00",
+      "exchange": "MX",
+      "scrip": "560977",
+      "interval": "daily",
+      "expiry": "2026-08-19",
+      "bars": 1811,
+      "first": "2011-03-22T00:00",
+      "apiMessage": "chart"
+    },
+    {
+      "symbol": "NATURALGAS",
+      "intraday": true,
+      "last": "2026-08-03T23:29:59",
+      "exchange": "MX",
+      "scrip": "561496",
+      "interval": "1minute",
+      "expiry": "2026-08-26",
+      "bars": 5211,
+      "first": "2026-07-27T09:00:59",
+      "apiMessage": "chart"
+    },
+    {
+      "symbol": "NATURALGAS",
+      "intraday": false,
+      "last": "2026-08-03T00:00",
+      "exchange": "MX",
+      "scrip": "561496",
+      "interval": "daily",
+      "expiry": "2026-08-26",
+      "bars": 179,
+      "first": "2024-02-19T00:00",
+      "apiMessage": "chart"
+    },
+    {
+      "symbol": "JPYINR",
+      "intraday": false,
+      "exchange": "RN",
+      "scrip": "2789",
+      "interval": "1minute",
+      "expiry": "2026-08-28",
+      "error": "NullPointerException: Cannot invoke \"org.json.JSONObject.opt(String)\" because \"payload\" is null",
+      "bars": 0
+    },
+    {
+      "symbol": "JPYINR",
+      "intraday": false,
+      "last": "2026-07-31T00:00",
+      "exchange": "RN",
+      "scrip": "2789",
+      "interval": "daily",
+      "expiry": "2026-08-28",
+      "bars": 952,
+      "first": "2010-10-20T00:00",
+      "apiMessage": "chart"
+    },
+    {
+      "symbol": "GBPINR",
+      "intraday": false,
+      "exchange": "RN",
+      "scrip": "2675",
+      "interval": "1minute",
+      "expiry": "2026-08-28",
+      "error": "NullPointerException: Cannot invoke \"org.json.JSONObject.opt(String)\" because \"payload\" is null",
+      "bars": 0
+    },
+    {
+      "symbol": "GBPINR",
+      "intraday": false,
+      "last": "2026-07-31T00:00",
+      "exchange": "RN",
+      "scrip": "2675",
+      "interval": "daily",
+      "expiry": "2026-08-28",
+      "bars": 2112,
+      "first": "2010-10-20T00:00",
+      "apiMessage": "chart"
+    },
+    {
+      "symbol": "EURINR",
+      "intraday": false,
+      "exchange": "RN",
+      "scrip": "2658",
+      "interval": "1minute",
+      "expiry": "2026-08-28",
+      "error": "NullPointerException: Cannot invoke \"org.json.JSONObject.opt(String)\" because \"payload\" is null",
+      "bars": 0
+    },
+    {
+      "symbol": "EURINR",
+      "intraday": false,
+      "last": "2026-03-20T00:00",
+      "exchange": "RN",
+      "scrip": "2658",
+      "interval": "daily",
+      "expiry": "2026-08-28",
+      "bars": 882,
+      "first": "2010-10-20T00:00",
+      "apiMessage": "chart"
+    },
+    {
+      "symbol": "USDINR",
+      "intraday": false,
+      "exchange": "RN",
+      "scrip": "2807",
+      "interval": "1minute",
+      "expiry": "2026-08-28",
+      "error": "NullPointerException: Cannot invoke \"org.json.JSONObject.opt(String)\" because \"payload\" is null",
+      "bars": 0
+    },
+    {
+      "symbol": "USDINR",
+      "intraday": false,
+      "last": "2026-07-17T00:00",
+      "exchange": "RN",
+      "scrip": "2807",
+      "interval": "daily",
+      "expiry": "2026-08-28",
+      "bars": 3244,
+      "first": "2010-10-20T00:00",
+      "apiMessage": "chart"
+    }
+  ],
+  "sdkMethods": [
+    "JSONObject cancelOrder(OrderParams)",
+    "JSONObject generateSession(String, String, String, Long, String, Long)",
+    "JSONObject generateSessionWithoutVersionId(String, String, String, Long, String)",
+    "JSONObject getActiveScript(String)",
+    "JSONObject getFunds(String, Long)",
+    "JSONObject getHistorical(String, String, String)",
+    "JSONObject getHolding(Long)",
+    "JSONObject getOrder(Long)",
+    "JSONObject getPosition(Long)",
+    "JSONObject getTrades(String, Long, String)",
+    "JSONObject modifyorder(OrderParams)",
+    "JSONObject orderHistory(String, Long, String)",
+    "JSONObject placeOrder(OrderParams)",
+    "String decodeToken(String, String)",
+    "String decryptionMethod(String, String)",
+    "String encodeToken(String, String)",
+    "String encryptionMethod(String, String)",
+    "String getLoginURL(String, String, String, Long)"
+  ],
+  "resolvedContracts": [
+    {
+      "symbol": "SILVER",
+      "exchange": "MX",
+      "scrip": "471725",
+      "expiry": "2026-09-04"
+    },
+    {
+      "symbol": "GOLD",
+      "exchange": "MX",
+      "scrip": "483079",
+      "expiry": "2026-10-05"
+    },
+    {
+      "symbol": "CRUDEOIL",
+      "exchange": "MX",
+      "scrip": "560977",
+      "expiry": "2026-08-19"
+    },
+    {
+      "symbol": "NATURALGAS",
+      "exchange": "MX",
+      "scrip": "561496",
+      "expiry": "2026-08-26"
+    },
+    {
+      "symbol": "JPYINR",
+      "exchange": "RN",
+      "scrip": "2789",
+      "expiry": "2026-08-28"
+    },
+    {
+      "symbol": "GBPINR",
+      "exchange": "RN",
+      "scrip": "2675",
+      "expiry": "2026-08-28"
+    },
+    {
+      "symbol": "EURINR",
+      "exchange": "RN",
+      "scrip": "2658",
+      "expiry": "2026-08-28"
+    },
+    {
+      "symbol": "USDINR",
+      "exchange": "RN",
+      "scrip": "2807",
+      "expiry": "2026-08-28"
+    }
+  ],
+  "segments": [
+    {
+      "instruments": 5282,
+      "dumpedTo": "D:\\Coding\\Stock Predictor\\Stock_Prediction_v1.2.0\\backend\\data\\instruments\\NC.json",
+      "exchange": "NC",
+      "ok": true,
+      "fields": [
+        "lotSize",
+        "multiplier",
+        "companyName",
+        "strike",
+        "industry",
+        "tickSize",
+        "instType",
+        "optionType",
+        "indices",
+        "groupName",
+        "scripCode",
+        "expiry",
+        "tradingSymbol",
+        "isinCode"
+      ],
+      "samples": [
+        {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "GOLDSTAR POWER LIMITED",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.05,
+          "instType": "SM",
+          "optionType": "",
+          "indices": "0",
+          "groupName": "NA",
+          "scripCode": 1,
+          "expiry": null,
+          "tradingSymbol": "GOLDSTAR",
+          "isinCode": "INE405Y01021"
+        },
+        {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "21ST CENTURY MGMT SERVICE",
+          "strike": 0,
+          "industry": "Capital Markets Related Services",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "0",
+          "groupName": "NA",
+          "scripCode": 4,
+          "expiry": null,
+          "tradingSymbol": "21STCENMGM",
+          "isinCode": "INE253B01015"
+        }
+      ],
+      "expiryLikeFields": {}
+    },
+    {
+      "instruments": 15077,
+      "dumpedTo": "D:\\Coding\\Stock Predictor\\Stock_Prediction_v1.2.0\\backend\\data\\instruments\\BC.json",
+      "exchange": "BC",
+      "ok": true,
+      "fields": [
+        "lotSize",
+        "multiplier",
+        "companyName",
+        "strike",
+        "industry",
+        "tickSize",
+        "instType",
+        "optionType",
+        "indices",
+        "groupName",
+        "scripCode",
+        "expiry",
+        "tradingSymbol",
+        "isinCode"
+      ],
+      "samples": [
+        {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "HOUSING AND URBAN DEVELOPMENT CORPORATION LTD TAX FREE, SECURED, REDEEMABLE, NON-CONVERTIBLE DEBENTURES û SERIES II: 7.51% PER ANNUM (FOR CATEGORY I, II & III) & 8.01% PER ANNUM (FOR CATEGORY IV)",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "N5",
+          "optionType": "",
+          "indices": "0",
+          "groupName": "NA",
+          "scripCode": 90249,
+          "expiry": null,
+          "tradingSymbol": "HUDCON5",
+          "isinCode": "INE031A07865"
+        },
+        {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": "NHAI-7.35%-11-1-31-TAXFREENCD",
+          "strike": 0,
+          "industry": "NA",
+          "tickSize": 0.01,
+          "instType": "EQ",
+          "optionType": "",
+          "indices": "0",
+          "groupName": "NA",
+          "scripCode": 440008,
+          "expiry": null,
+          "tradingSymbol": "735NHA-ML",
+          "isinCode": "INE906B07EI0"
+        }
+      ],
+      "expiryLikeFields": {}
+    },
+    {
+      "instruments": 11287,
+      "dumpedTo": "D:\\Coding\\Stock Predictor\\Stock_Prediction_v1.2.0\\backend\\data\\instruments\\RN.json",
+      "exchange": "RN",
+      "ok": true,
+      "fields": [
+        "lotSize",
+        "multiplier",
+        "companyName",
+        "strike",
+        "industry",
+        "tickSize",
+        "instType",
+        "optionType",
+        "indices",
+        "groupName",
+        "scripCode",
+        "expiry",
+        "tradingSymbol",
+        "isinCode"
+      ],
+      "samples": [
+        {
+          "lotSize": 0,
+          "multiplier": 1000,
+          "companyName": null,
+          "strike": 53.25,
+          "industry": null,
+          "tickSize": 0.0025,
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "indices": null,
+          "groupName": null,
+          "scripCode": 12570,
+          "expiry": "11/09/2026",
+          "tradingSymbol": "JPYINR",
+          "isinCode": null
+        },
+        {
+          "lotSize": 0,
+          "multiplier": 1000,
+          "companyName": null,
+          "strike": 134,
+          "industry": null,
+          "tickSize": 0.0025,
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "indices": null,
+          "groupName": null,
+          "scripCode": 14670,
+          "expiry": "14/08/2026",
+          "tradingSymbol": "GBPINR",
+          "isinCode": null
+        }
+      ],
+      "expiryLikeFields": {"expiry": {
+        "examples": [
+          "11/09/2026",
+          "14/08/2026",
+          "28/10/2026",
+          "09/10/2026",
+          "28/06/2027",
+          "25/09/2026",
+          "04/09/2026",
+          "28/09/2026"
+        ],
+        "distinctValues": 19
+      }}
+    },
+    {
+      "instruments": 75162,
+      "dumpedTo": "D:\\Coding\\Stock Predictor\\Stock_Prediction_v1.2.0\\backend\\data\\instruments\\NF.json",
+      "exchange": "NF",
+      "ok": true,
+      "fields": [
+        "lotSize",
+        "multiplier",
+        "companyName",
+        "strike",
+        "industry",
+        "tickSize",
+        "instType",
+        "optionType",
+        "indices",
+        "groupName",
+        "scripCode",
+        "expiry",
+        "tradingSymbol",
+        "isinCode"
+      ],
+      "samples": [
+        {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": null,
+          "strike": 0,
+          "industry": null,
+          "tickSize": 0,
+          "instType": "0",
+          "optionType": "0",
+          "indices": "0",
+          "groupName": null,
+          "scripCode": 10001,
+          "expiry": "0",
+          "tradingSymbol": "BIGTRADEPLUS",
+          "isinCode": null
+        },
+        {
+          "lotSize": 30,
+          "multiplier": 0,
+          "companyName": null,
+          "strike": 72600,
+          "industry": null,
+          "tickSize": 0.05,
+          "instType": "OI",
+          "optionType": "CE",
+          "indices": "0",
+          "groupName": null,
+          "scripCode": 35000,
+          "expiry": "29/09/2026",
+          "tradingSymbol": "BANKNIFTY",
+          "isinCode": null
+        }
+      ],
+      "expiryLikeFields": {"expiry": {
+        "examples": [
+          "0",
+          "29/09/2026",
+          "25/08/2026",
+          "29/12/2026",
+          "30/03/2027",
+          "27/10/2026",
+          "29/06/2027",
+          "01/09/2026"
+        ],
+        "distinctValues": 12
+      }}
+    },
+    {
+      "instruments": 37160,
+      "dumpedTo": "D:\\Coding\\Stock Predictor\\Stock_Prediction_v1.2.0\\backend\\data\\instruments\\MX.json",
+      "exchange": "MX",
+      "ok": true,
+      "fields": [
+        "lotSize",
+        "multiplier",
+        "companyName",
+        "strike",
+        "industry",
+        "tickSize",
+        "instType",
+        "optionType",
+        "indices",
+        "groupName",
+        "scripCode",
+        "expiry",
+        "tradingSymbol",
+        "isinCode"
+      ],
+      "samples": [
+        {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": null,
+          "strike": 0,
+          "industry": null,
+          "tickSize": 0,
+          "instType": "",
+          "optionType": "FUT",
+          "indices": null,
+          "groupName": null,
+          "scripCode": 323,
+          "expiry": "0",
+          "tradingSymbol": "MCX",
+          "isinCode": null
+        },
+        {
+          "lotSize": 0,
+          "multiplier": 0,
+          "companyName": null,
+          "strike": 0,
+          "industry": null,
+          "tickSize": 0,
+          "instType": "",
+          "optionType": "FUT",
+          "indices": null,
+          "groupName": null,
+          "scripCode": 324,
+          "expiry": "0",
+          "tradingSymbol": "MCXMETAL",
+          "isinCode": null
+        }
+      ],
+      "expiryLikeFields": {"expiry": {
+        "examples": [
+          "0",
+          "05/08/2026",
+          "04/09/2026",
+          "31/08/2026",
+          "28/08/2026",
+          "24/08/2026"
+        ],
+        "distinctValues": 6
+      }}
+    }
+  ]
+}

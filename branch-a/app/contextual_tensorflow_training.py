@@ -12,6 +12,11 @@ import tensorflow as tf
 # certain Conv2D shapes. This keeps full GPU acceleration via cuDNN directly.
 tf.config.optimizer.set_jit(False)
 
+# ── Mixed Precision (FP16) ──────────────────────────────────────────
+# Conv2D/Dense kernels run in float16 for ~2× speedup on RTX 4090 Tensor Cores.
+# Loss scaling is handled automatically. Numerically sensitive ops stay float32.
+tf.keras.mixed_precision.set_global_policy("mixed_float16")
+
 MAX_INDEX_MEMBERSHIPS = 12
 FEATURES = {
     "gaf": tf.io.FixedLenFeature([], tf.string), "label": tf.io.FixedLenFeature([], tf.int64),
@@ -83,7 +88,8 @@ def build_model() -> tf.keras.Model:
     x = tf.keras.layers.Concatenate()(features)
     x = tf.keras.layers.Dense(64, activation="relu")(x)
     x = tf.keras.layers.Dropout(0.25)(x)
-    output = tf.keras.layers.Dense(3, activation="softmax", name="direction")(x)
+    # Final Dense layer: force float32 output for numerical stability with mixed precision
+    output = tf.keras.layers.Dense(3, activation="softmax", dtype="float32", name="direction")(x)
     model = tf.keras.Model(inputs, output, name="branch_a_contextual_gaf_cnn")
     model.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss="sparse_categorical_crossentropy", metrics=["accuracy"], jit_compile=False)
     return model
