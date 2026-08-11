@@ -19,6 +19,20 @@ class DataConfig:
     # 15:30 closing-auction bar when session_close_minute=15:29.
     allow_minutes_after_close: int = 0
     rolling_volatility_window: int = 30
+    # Technical indicators, all computed causally within a single session (see
+    # data.py). Windows are in MINUTES, not days -- the conventional 14/12/26/9
+    # daily-bar parameters are reused as minute counts because the series here
+    # is minute bars; they are short enough to warm up well inside one session.
+    rsi_window: int = 14
+    macd_fast_window: int = 12
+    macd_slow_window: int = 26
+    macd_signal_window: int = 9
+    # Cross-sectional features (market/sector return) are averages ACROSS the
+    # companies present in the frame, so they only mean "the market" when the
+    # frame actually holds a market. Below this many companies at a timestamp
+    # they are emitted as a neutral 0.0 rather than a misleading average of a
+    # handful of stocks -- see the warning in prepare_minute_frame().
+    min_companies_for_cross_section: int = 20
     max_rows_per_materialization: int = 2_000_000
     # Market regime: fast/slow trailing SMA of close, both causal (no lookahead).
     regime_fast_window: int = 15
@@ -42,7 +56,14 @@ class DataConfig:
 
 @dataclass(frozen=True)
 class ModelConfig:
-    quantiles: tuple[float, ...] = (0.1, 0.5, 0.9)
+    # Five quantiles, not three. The median is the point forecast; the 0.1/0.9
+    # pair gives the 80% interval evaluate.py calibrates against; and the
+    # 0.25/0.75 pair exists so the forecast distribution has enough resolution
+    # to derive a direction probability from (three points is too coarse -- the
+    # answer ends up dominated by the interpolation rule rather than the model).
+    # MUST stay sorted ascending: evaluate.py and the feature export locate the
+    # median and the interval bounds by position in this tuple.
+    quantiles: tuple[float, ...] = (0.1, 0.25, 0.5, 0.75, 0.9)
     hidden_size: int = 48
     attention_head_size: int = 4
     dropout: float = 0.15

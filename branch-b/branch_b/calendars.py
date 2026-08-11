@@ -127,6 +127,67 @@ def days_to_next_rbi_policy(session_dates: pd.Series, horizon_cap: int = 60) -> 
     return pd.Series(np.clip(days, 0, horizon_cap), index=session_dates.index)
 
 
+# --- NSE derivatives expiry -------------------------------------------------
+#
+# Monthly F&O contracts on NSE expire on the LAST THURSDAY of the contract
+# month. That convention has held for monthly equity/index futures throughout
+# the range this repo trains on, so it is safe to compute arithmetically rather
+# than maintain by hand like the RBI calendar.
+#
+# TWO DELIBERATE LIMITATIONS, both of which make this feature approximate:
+#
+#   1. Holiday shifting is NOT modelled. When the last Thursday is an NSE
+#      trading holiday, expiry moves to the preceding trading day. Detecting
+#      that needs a full NSE holiday calendar, which this repo does not have.
+#      Affected sessions get a days-to-expiry value one day too high.
+#   2. WEEKLY expiries are not modelled at all. Their weekday has been changed
+#      by NSE/SEBI several times (Thursday -> Wednesday -> Tuesday and back
+#      across 2024-2025 for different indices), so any fixed rule would be
+#      wrong for large stretches of history. Encoding a wrong weekly rule is
+#      worse than encoding none.
+#
+# Monthly expiry alone still captures the effect most visible in single-stock
+# minute data: the volume/volatility bulge in the last days of the series.
+_THURSDAY = 3  # Monday=0, matching pandas' .weekday
+
+
+def _last_thursday_of_month(timestamps: pd.Series) -> pd.Series:
+    """Last Thursday of each timestamp's own calendar month, vectorized."""
+    month_end = timestamps.dt.to_period("M").dt.to_timestamp(how="end").dt.normalize()
+    # Days to step back from month end to land on the most recent Thursday.
+    offset = (month_end.dt.weekday - _THURSDAY) % 7
+    return month_end - pd.to_timedelta(offset, unit="D")
+
+
+def days_to_monthly_expiry(session_dates: pd.Series, horizon_cap: int = 60) -> pd.Series:
+    """Calendar days from each session date to the next monthly F&O expiry.
+
+    Known in advance (it is pure calendar arithmetic), so this belongs in
+    time_varying_known_reals alongside the RBI features. 0 on expiry day
+    itself. Sessions after this month's expiry roll forward to next month's.
+    """
+    dates = pd.to_datetime(session_dates).dt.normalize()
+    expiry = _last_thursday_of_month(dates)
+    # Past this month's expiry the relevant contract is next month's, so
+    # recompute from a date guaranteed to land in the following month.
+    rolled = _last_thursday_of_month((dates.dt.to_period("M") + 1).dt.to_timestamp(how="start"))
+    expiry = expiry.where(expiry >= dates, rolled)
+    days = (expiry - dates).dt.days.astype("float64")
+    return pd.Series(np.clip(days, 0, horizon_cap), index=session_dates.index)
+
+
+def is_monthly_expiry_day(session_dates: pd.Series) -> pd.Series:
+    """"1" on a monthly F&O expiry date, "0" otherwise.
+
+    Plain object dtype, matching is_rbi_policy_day() and data.py's sibling
+    categoricals. See the module note above: a holiday-shifted expiry is
+    reported as "0" here and on the true (shifted) trading day alike.
+    """
+    dates = pd.to_datetime(session_dates).dt.normalize()
+    on_expiry = dates == _last_thursday_of_month(dates)
+    return on_expiry.map({True: "1", False: "0"}).astype(str)
+
+
 def is_rbi_policy_day(session_dates: pd.Series) -> pd.Series:
     """"1" on a scheduled MPC decision date, "0" otherwise. Known in advance.
 

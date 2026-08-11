@@ -1,0 +1,20 @@
+# Dependencies for the container image.
+#
+# Deliberately NOT `-r requirements.txt`. That file is the old PyTorch service
+# (torch, fastapi, uvicorn) and pulling it in added ~2.5 GB of wheels that
+# nothing in the Phase 1 pipeline imports:
+#
+#   phase1_tfrecord_builder / phase1_training / phase1_diagnostics -> tensorflow
+#   phase1_predict / predict_service                               -> tensorflow (stdlib http.server, no fastapi)
+#   tactical_features / features                                   -> numpy, pandas
+#   contextual_tfrecord_builder                                    -> mysql-connector
+#
+# tensorflow is NOT listed. The base image already ships a TF build matched to
+# its CUDA and cuDNN; naming it here invites pip to replace that build with a
+# generic wheel whose CUDA expectations differ, which is the exact failure the
+# pinned base image exists to prevent.
+
+numpy>=2.0,<3.0
+pandas>=2.2,<3.0
+mysql-connector-python>=9.0,<10.0
+pytest>=8.0,<9.0

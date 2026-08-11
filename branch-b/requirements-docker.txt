@@ -1,0 +1,26 @@
+# Same as requirements.txt, minus torch. The base image (pytorch/pytorch:*-cuda)
+# already ships a torch build matched to its own CUDA/cuDNN versions -- naming
+# torch here would let pip swap in a wheel from PyPI, which is the exact mistake
+# that cost real time on Branch A (TensorFlow silently falling back to CPU
+# because the CUDA libraries pip installed did not match what the image shipped).
+# lightning and pytorch-forecasting both declare torch as a dependency, but pip
+# will not touch an already-installed version that satisfies the constraint.
+lightning>=2.4,<3.0
+pytorch-forecasting>=1.1,<2.0
+optuna>=3.6,<5.0
+optuna-integration[pytorch_lightning]>=3.6,<5.0
+mlflow>=2.15,<4.0
+pandas>=2.2,<3.0
+pyarrow>=16,<22
+numpy>=2.0,<3.0
+scikit-learn>=1.5,<2.0
+matplotlib>=3.9,<4.0
+
+mysql-connector-python>=9.0,<10.0
+tqdm>=4.66,<5.0
+
+# google-cloud-bigquery (used only by fetch_gdelt.py, a manual one-off tool
+# for pulling GDELT event coverage, not part of the training loop) is
+# deliberately left out of the image -- it is a heavy dependency for a script
+# nothing else here calls. `docker exec` in and `pip install` it if you need
+# to run fetch_gdelt inside the container.

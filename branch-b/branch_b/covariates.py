@@ -30,12 +30,17 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .calendars import days_to_next_rbi_policy, is_rbi_policy_day
+from .calendars import (
+    days_to_monthly_expiry,
+    days_to_next_rbi_policy,
+    is_monthly_expiry_day,
+    is_rbi_policy_day,
+)
 
 VIX_COLUMN = "vix_prev_close"
 EVENT_COLUMNS = ("event_count_prev", "goldstein_mean_prev", "tone_mean_prev")
-CALENDAR_KNOWN_REALS = (VIX_COLUMN, "days_to_next_rbi_policy", *EVENT_COLUMNS)
-CALENDAR_KNOWN_CATEGORICALS = ("is_rbi_policy_day",)
+CALENDAR_KNOWN_REALS = (VIX_COLUMN, "days_to_next_rbi_policy", "days_to_monthly_expiry", *EVENT_COLUMNS)
+CALENDAR_KNOWN_CATEGORICALS = ("is_rbi_policy_day", "is_monthly_expiry_day")
 
 
 def _lagged_daily_series(csv_path: Path, value_column: str, out_name: str) -> pd.DataFrame:
@@ -141,6 +146,8 @@ def attach_calendar_covariates(
 
     out["days_to_next_rbi_policy"] = days_to_next_rbi_policy(join_date)
     out["is_rbi_policy_day"] = is_rbi_policy_day(join_date)
+    out["days_to_monthly_expiry"] = days_to_monthly_expiry(join_date)
+    out["is_monthly_expiry_day"] = is_monthly_expiry_day(join_date)
 
     coverage = {
         "symbols_total": int(out["symbol"].nunique()),

@@ -79,7 +79,7 @@ public class LiveFeedController {
             if (!perExchange.isEmpty()) keysBySymbol.put(symbol, perExchange);
         }
 
-        feed.watch(allKeys);
+        feed.watch("quotes", allKeys);
         Map<String, Object> ticks = feed.snapshot(allKeys);
 
         /* Outside market hours nothing ticks, so every price column would be

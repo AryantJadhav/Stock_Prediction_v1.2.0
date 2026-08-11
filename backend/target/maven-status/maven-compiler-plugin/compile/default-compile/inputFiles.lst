@@ -15,9 +15,15 @@ D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stoc
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\live\FeedRouter.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\live\LiveFeedController.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\live\LiveFeedService.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\maintenance\DateRepairTool.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\portfolio\CompanyController.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\portfolio\PortfolioController.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\portfolio\QuoteController.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\prediction\PredictionController.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\session\LiveBarAggregator.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\session\MarketClock.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\session\SessionConsolidator.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\session\SessionController.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\sharekhan\SecondarySessionController.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\sharekhan\SharekhanController.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\sharekhan\SharekhanService.java
@@ -25,4 +31,6 @@ D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stoc
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\storage\CredentialCipher.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\storage\SupabaseClient.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\storage\UserDirectory.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\universe\UniverseController.java
+D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\universe\UniverseService.java
 D:\Coding\Stock Predictor\Stock_Prediction_v1.2.0\backend\src\main\java\com\stockapp\backend\websocket\PriceWebSocketHandler.java

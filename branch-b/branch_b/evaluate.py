@@ -10,7 +10,7 @@ import numpy as np
 from pytorch_forecasting import TemporalFusionTransformer
 
 from .calendars import load_rbi_dates, set_active_rbi_dates
-from .config import DataConfig
+from .config import DataConfig, ModelConfig
 from .data import ParquetMinuteReader, build_tft_dataset, make_categorical_encoders
 
 
@@ -80,10 +80,29 @@ def main() -> None:
         config, checkpoint_encoders,
     )
     loader = dataset.to_dataloader(train=False, batch_size=args.batch_size, num_workers=4)
-    prediction, x = model.predict(loader, mode="prediction", return_x=True)
+    # mode="quantiles", not "prediction". With a QuantileLoss, pytorch-forecasting's
+    # to_prediction() collapses the quantile axis (it averages the quantile heads),
+    # returning (samples, horizon) -- so the [..., i] indexing below would have been
+    # selecting a HORIZON STEP while calling it a quantile. mode="quantiles" keeps
+    # the axis these metrics are actually about.
+    prediction, x = model.predict(loader, mode="quantiles", return_x=True)
     pred, actual = _array(prediction), _array(x["decoder_target"])
-    median = pred[..., 1]
-    lower, upper = pred[..., 0], pred[..., 2]
+    # Quantile positions are read from the CHECKPOINT's own loss, not assumed.
+    # These used to be hardcoded as [0]/[1]/[2], which silently pointed at the
+    # wrong quantiles the moment ModelConfig.quantiles changed length -- the
+    # metrics would still compute, just against the 0.25 quantile labelled as
+    # the median. Reading them back makes an old checkpoint evaluate correctly
+    # under a new config, and vice versa.
+    quantiles = list(getattr(model.loss, "quantiles", None) or ModelConfig().quantiles)
+    if pred.shape[-1] != len(quantiles):
+        raise ValueError(
+            f"checkpoint predicts {pred.shape[-1]} quantiles but its loss declares "
+            f"{len(quantiles)} ({quantiles}); cannot locate the median safely"
+        )
+    locate = lambda q: min(range(len(quantiles)), key=lambda i: abs(quantiles[i] - q))
+    median_index, lower_index, upper_index = locate(0.5), locate(0.1), locate(0.9)
+    median = pred[..., median_index]
+    lower, upper = pred[..., lower_index], pred[..., upper_index]
     naive = np.repeat(_array(x["encoder_target"])[:, -1, None], actual.shape[1], axis=1)
     coverage = float(np.mean((actual >= lower) & (actual <= upper)))
     metrics = {"tft_mae_median": float(np.mean(np.abs(median - actual))),

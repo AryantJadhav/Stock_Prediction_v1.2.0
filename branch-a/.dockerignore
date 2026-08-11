@@ -1,0 +1,47 @@
+# Everything excluded here is excluded from the BUILD CONTEXT -- the tarball
+# Docker uploads to the daemon before the first instruction runs. Without this
+# file the context includes .venv-tf312 (several GB of Windows-only wheels) and
+# artifacts/ (datasets and models), so every build spends minutes copying data
+# that must not be in the image anyway.
+
+# Windows virtualenv. Its binaries are PE, not ELF: useless in the container and
+# actively harmful if it ever shadowed site-packages.
+.venv*/
+venv/
+env/
+
+# Datasets, TFRecords and trained models. Mounted at run time, never baked in.
+artifacts/
+data/
+logs/
+*.tfrecord
+*.keras
+*.pt
+*.h5
+*.npy
+*.parquet
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Host-specific launchers. The container is driven by run_docker.sh.
+*.ps1
+run_gpu_wsl.sh
+run_phase1.sh
+run_full_training.sh
+train_*_worker.sh
+
+# Exported images. Several GB each, and re-uploading one into the build context
+# of the next build is pure waste -- and the file is a snapshot of a PREVIOUS
+# image, so it must never end up inside a new one.
+*.tar
+*.tar.gz

@@ -247,3 +247,6 @@ data/*
 !**/requirements.txt
 !**/pipeline.example.json
 !**/*.md
+
+# Broken symlink artifact, machine-specific path, not portable
+branch-a/artifacts

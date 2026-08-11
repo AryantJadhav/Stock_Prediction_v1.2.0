@@ -1,0 +1,6 @@
+[2026-08-10 15:00:00] Initial directory structure inspection failed due to path error.
+[2026-08-10 15:05:00] Searched codebase for model architecture, TFT, LSTM/Transformer, and found TFT implementation in data.py, evaluate.py, and model.py (missing).
+[2026-08-10 15:10:00] Modified data.py to add embargo/purging logic and temporal leakage validation.
+[2026-08-10 15:15:00] Attempted to read model.py but found it missing; noted in audit.
+[2026-08-10 15:20:00] Updated audit report to reflect missing model.py and revised classification of existing components.
+[2026-08-10 15:25:00] Proposed next steps: add multi-horizon logic, update config.py, and document reliance on PyTorch Forecasting's TFT.

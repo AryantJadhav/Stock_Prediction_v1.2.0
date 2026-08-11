@@ -237,7 +237,43 @@ public class SharekhanService {
      */
     public record SessionStatus(boolean present, String issuedAt, boolean expiredLikely,
                                 long minutesRemaining, String detail) { }
-    public JSONObject historical(String exchange, String scripCode, String interval) { require(apiKey, "SHAREKHAN_API_KEY"); require(accessToken, "SHAREKHAN_ACCESS_TOKEN"); return new SharekhanConnect(vendorKey, apiKey, accessToken).getHistorical(exchange, scripCode, interval); }
+    /**
+     * Suppress the SDK's own stdout while a call runs.
+     *
+     * The vendor jar prints every response body to System.out, pretty-printed.
+     * A historical call returns ~3,750 bars, which is roughly 34,000 lines and
+     * about 1 MB of text -- per symbol. Across 519 symbols that is half a
+     * gigabyte of log writes that nobody reads, and it is the largest single
+     * cost in the download, larger than the HTTP calls themselves.
+     *
+     * System.setOut is JVM-global, so this is synchronized and held for the
+     * shortest possible span. The trade-off is accepted knowingly: any other
+     * thread printing during these milliseconds loses its output. Everything
+     * this application writes deliberately goes to System.err or the response,
+     * and losing a line of vendor noise is preferable to half a gigabyte of it.
+     */
+    private static final Object STDOUT_LOCK = new Object();
+    private static final java.io.PrintStream SINK = new java.io.PrintStream(
+            java.io.OutputStream.nullOutputStream());
+
+    private <T> T quietly(java.util.function.Supplier<T> call) {
+        synchronized (STDOUT_LOCK) {
+            java.io.PrintStream original = System.out;
+            System.setOut(SINK);
+            try {
+                return call.get();
+            } finally {
+                System.setOut(original);
+            }
+        }
+    }
+
+    public JSONObject historical(String exchange, String scripCode, String interval) {
+        require(apiKey, "SHAREKHAN_API_KEY");
+        require(accessToken, "SHAREKHAN_ACCESS_TOKEN");
+        return quietly(() -> new SharekhanConnect(vendorKey, apiKey, accessToken)
+                .getHistorical(exchange, scripCode, interval));
+    }
 
     /**
      * A configured SDK client, for calls this service does not wrap explicitly.
@@ -257,7 +293,10 @@ public class SharekhanService {
     public JSONObject activeScripts(String exchange) {
         require(apiKey, "SHAREKHAN_API_KEY");
         require(accessToken, "SHAREKHAN_ACCESS_TOKEN");
-        return new SharekhanConnect(vendorKey, apiKey, accessToken).getActiveScript(exchange);
+        // The instrument masters are the worst offenders: NSE F&O alone is
+        // 73,932 instruments, and the SDK prints all of them.
+        return quietly(() -> new SharekhanConnect(vendorKey, apiKey, accessToken)
+                .getActiveScript(exchange));
     }
 
     /**

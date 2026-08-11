@@ -38,8 +38,16 @@ import java.util.concurrent.atomic.AtomicReference;
 public class HistoricalIngestService {
 
     private static final ZoneId IST = ZoneId.of("Asia/Kolkata");
-    /** Politeness gap between symbols. Slower than necessary beats being rate-limited. */
-    private static final long DELAY_MS = 250;
+    /**
+     * Politeness gap between symbols.
+     *
+     * Sharekhan documents no call limit -- the only stated constraint is 1000
+     * live subscriptions per key -- so this is caution rather than a published
+     * requirement. 120 ms still spaces 519 symbols across roughly a minute of
+     * wall time, which is unlikely to look like abuse, while removing about two
+     * minutes of pure waiting from a full run.
+     */
+    private static final long DELAY_MS = 120;
 
     private final SharekhanService sharekhan;
     private final JdbcTemplate jdbc;
@@ -203,11 +211,82 @@ public class HistoricalIngestService {
 
     }
 
+    /**
+     * Drop bars whose date cannot be real, before they reach the database.
+     *
+     * WHY THIS EXISTS
+     *
+     * The tables inherited ~40% of their rows with the day and month
+     * transposed. Sharekhan sends "12/3/2026" -- day first -- and the pandas
+     * loader that originally populated them read it month first, falling back
+     * to day-first only when the leading field exceeded 12. So every date on
+     * the 1st to the 12th of a month moved, and every date from the 13th
+     * onward survived. On HDFCBANK that put 62,557 rows on Saturdays and
+     * Sundays and pushed the series end four months into the future.
+     *
+     * None of it was noticed for years, because nothing ever asked whether a
+     * trade date was a day the market was open. The parser here is correct
+     * (d/M/yyyy) and this check is not needed to protect it -- it is here so
+     * that the NEXT tool to write these tables cannot repeat the mistake
+     * quietly. A wrong date is not a cosmetic defect: Branch A splits
+     * chronologically and purges around the boundary, so misdated rows put
+     * future bars into the training set and every accuracy figure downstream
+     * becomes a measurement of something else.
+     *
+     * ONLY ONE HARD RULE: a trade cannot have happened in the future. That is
+     * true without exception and is the half of the transposition signature
+     * that can be acted on safely.
+     *
+     * WEEKEND BARS ARE KEPT, and this is the important part. The NSE does trade
+     * some weekends -- Muhurat on Diwali, whichever day it falls on; Saturday
+     * disaster-recovery sessions; a Union Budget landing on a Saturday. An
+     * earlier version of this method dropped them, and the matching cleanup
+     * deleted six real sessions from HDFCBANK before anyone noticed. Rejecting
+     * real market data to guard against a bug that no longer exists in this
+     * parser would be the more expensive mistake, and a silent one.
+     *
+     * So weekend bars are counted and reported, never discarded. A run that
+     * suddenly reports many of them is worth investigating; a run reporting one
+     * in late October is Diwali.
+     *
+     * Public holidays need no rule at all -- they show up as an absent date
+     * rather than a wrong one.
+     */
+    private List<Bar> plausible(List<Bar> bars, String symbol) {
+        java.time.LocalDateTime now = java.time.LocalDateTime.now(IST);
+        List<Bar> kept = new ArrayList<>(bars.size());
+        int weekend = 0, future = 0;
+        for (Bar bar : bars) {
+            if (bar.timestamp().isAfter(now)) {
+                future++;
+                continue;                       // impossible; the only safe drop
+            }
+            java.time.DayOfWeek day = bar.timestamp().getDayOfWeek();
+            if (day == java.time.DayOfWeek.SATURDAY || day == java.time.DayOfWeek.SUNDAY) {
+                weekend++;                      // noted, and KEPT
+            }
+            kept.add(bar);
+        }
+        if (future > 0) {
+            System.err.println("[ingest] " + symbol + ": dropped " + future
+                    + " future-dated bars of " + bars.size() + ". A trade cannot "
+                    + "have happened tomorrow -- this is the signature of a "
+                    + "day/month transposition in the date parser.");
+        }
+        if (weekend > 0) {
+            System.err.println("[ingest] " + symbol + ": " + weekend + " weekend-dated "
+                    + "bars kept. Expected around Diwali (Muhurat), on exchange "
+                    + "disaster-recovery Saturdays, and on a Budget Saturday. "
+                    + "Investigate only if this is large or frequent.");
+        }
+        return kept;
+    }
+
     /** @return number of bars actually written (duplicates are ignored by the database). */
     private int ingestSymbol(String symbol, String scripCode, Object companyId, String interval) {
         JSONObjectLike payload = new JSONObjectLike(
                 sharekhan.historical(SharekhanService.NSE_CASH, scripCode, interval));
-        List<Bar> bars = payload.bars();
+        List<Bar> bars = plausible(payload.bars(), symbol);
         if (bars.isEmpty()) return 0;
 
         String table = tableFor(symbol);

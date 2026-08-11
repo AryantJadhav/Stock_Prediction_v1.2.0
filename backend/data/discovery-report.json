@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-04T14:27:40.942770+05:30[Asia/Calcutta]",
+  "generatedAt": "2026-08-06T18:45:30.341242200+05:30[Asia/Calcutta]",
   "located": {
     "GOLD": [
       {
@@ -333,36 +333,8 @@
           "optionType": "CE",
           "lotSize": 0,
           "multiplier": 1000,
-          "strike": 134,
-          "scripCode": 14670,
-          "expiry": "14/08/2026",
-          "tradingSymbol": "GBPINR",
-          "tickSize": 0.0025
-        }
-      },
-      {
-        "exchange": "RN",
-        "row": {
-          "instType": "OPTCUR",
-          "optionType": "PE",
-          "lotSize": 0,
-          "multiplier": 1000,
-          "strike": 134,
-          "scripCode": 5680,
-          "expiry": "09/10/2026",
-          "tradingSymbol": "GBPINR",
-          "tickSize": 0.0025
-        }
-      },
-      {
-        "exchange": "RN",
-        "row": {
-          "instType": "OPTCUR",
-          "optionType": "PE",
-          "lotSize": 0,
-          "multiplier": 1000,
-          "strike": 125.5,
-          "scripCode": 5286,
+          "strike": 122.5,
+          "scripCode": 5158,
           "expiry": "25/09/2026",
           "tradingSymbol": "GBPINR",
           "tickSize": 0.0025
@@ -375,23 +347,9 @@
           "optionType": "PE",
           "lotSize": 0,
           "multiplier": 1000,
-          "strike": 129,
-          "scripCode": 3477,
-          "expiry": "04/09/2026",
-          "tradingSymbol": "GBPINR",
-          "tickSize": 0.0025
-        }
-      },
-      {
-        "exchange": "RN",
-        "row": {
-          "instType": "OPTCUR",
-          "optionType": "CE",
-          "lotSize": 0,
-          "multiplier": 1000,
-          "strike": 121,
-          "scripCode": 3174,
-          "expiry": "18/09/2026",
+          "strike": 135,
+          "scripCode": 7406,
+          "expiry": "21/08/2026",
           "tradingSymbol": "GBPINR",
           "tickSize": 0.0025
         }
@@ -403,9 +361,51 @@
           "optionType": "PE",
           "lotSize": 0,
           "multiplier": 1000,
-          "strike": 130.75,
-          "scripCode": 7605,
-          "expiry": "01/10/2026",
+          "strike": 120.5,
+          "scripCode": 11665,
+          "expiry": "29/12/2026",
+          "tradingSymbol": "GBPINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 134.5,
+          "scripCode": 8585,
+          "expiry": "21/08/2026",
+          "tradingSymbol": "GBPINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 131.75,
+          "scripCode": 9350,
+          "expiry": "27/08/2026",
+          "tradingSymbol": "GBPINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 125.75,
+          "scripCode": 3343,
+          "expiry": "04/09/2026",
           "tradingSymbol": "GBPINR",
           "tickSize": 0.0025
         }
@@ -526,25 +526,11 @@
         "exchange": "RN",
         "row": {
           "instType": "OPTCUR",
-          "optionType": "CE",
+          "optionType": "PE",
           "lotSize": 0,
           "multiplier": 1000,
-          "strike": 102.75,
-          "scripCode": 12046,
-          "expiry": "14/08/2026",
-          "tradingSymbol": "EURINR",
-          "tickSize": 0.0025
-        }
-      },
-      {
-        "exchange": "RN",
-        "row": {
-          "instType": "OPTCUR",
-          "optionType": "CE",
-          "lotSize": 0,
-          "multiplier": 1000,
-          "strike": 116.5,
-          "scripCode": 8534,
+          "strike": 115.25,
+          "scripCode": 16146,
           "expiry": "28/09/2026",
           "tradingSymbol": "EURINR",
           "tickSize": 0.0025
@@ -557,9 +543,9 @@
           "optionType": "CE",
           "lotSize": 0,
           "multiplier": 1000,
-          "strike": 107.25,
-          "scripCode": 3817,
-          "expiry": "29/12/2026",
+          "strike": 103,
+          "scripCode": 3045,
+          "expiry": "29/03/2027",
           "tradingSymbol": "EURINR",
           "tickSize": 0.0025
         }
@@ -571,9 +557,9 @@
           "optionType": "CE",
           "lotSize": 0,
           "multiplier": 1000,
-          "strike": 104.25,
-          "scripCode": 6941,
-          "expiry": "01/10/2026",
+          "strike": 111.25,
+          "scripCode": 2869,
+          "expiry": "18/09/2026",
           "tradingSymbol": "EURINR",
           "tickSize": 0.0025
         }
@@ -585,9 +571,9 @@
           "optionType": "CE",
           "lotSize": 0,
           "multiplier": 1000,
-          "strike": 107.5,
-          "scripCode": 12134,
-          "expiry": "11/09/2026",
+          "strike": 105.75,
+          "scripCode": 1314,
+          "expiry": "21/08/2026",
           "tradingSymbol": "EURINR",
           "tickSize": 0.0025
         }
@@ -599,9 +585,23 @@
           "optionType": "PE",
           "lotSize": 0,
           "multiplier": 1000,
-          "strike": 106,
-          "scripCode": 2070,
-          "expiry": "09/10/2026",
+          "strike": 114.75,
+          "scripCode": 3910,
+          "expiry": "28/08/2026",
+          "tradingSymbol": "EURINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 117.25,
+          "scripCode": 14042,
+          "expiry": "14/08/2026",
           "tradingSymbol": "EURINR",
           "tickSize": 0.0025
         }
@@ -701,9 +701,9 @@
           "optionType": "PE",
           "lotSize": 0,
           "multiplier": 1000,
-          "strike": 102.5,
-          "scripCode": 1588,
-          "expiry": "14/08/2026",
+          "strike": 101.25,
+          "scripCode": 9238,
+          "expiry": "16/10/2026",
           "tradingSymbol": "USDINR",
           "tickSize": 0.0025
         }
@@ -712,11 +712,39 @@
         "exchange": "RN",
         "row": {
           "instType": "OPTCUR",
-          "optionType": "PE",
+          "optionType": "CE",
           "lotSize": 0,
           "multiplier": 1000,
-          "strike": 98.75,
-          "scripCode": 15544,
+          "strike": 96,
+          "scripCode": 6344,
+          "expiry": "25/09/2026",
+          "tradingSymbol": "USDINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 94.5,
+          "scripCode": 12304,
+          "expiry": "27/08/2026",
+          "tradingSymbol": "USDINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 88.5,
+          "scripCode": 13991,
           "expiry": "28/06/2027",
           "tradingSymbol": "USDINR",
           "tickSize": 0.0025
@@ -726,12 +754,12 @@
         "exchange": "RN",
         "row": {
           "instType": "OPTCUR",
-          "optionType": "PE",
+          "optionType": "CE",
           "lotSize": 0,
           "multiplier": 1000,
-          "strike": 91.75,
-          "scripCode": 10115,
-          "expiry": "28/08/2026",
+          "strike": 93,
+          "scripCode": 10027,
+          "expiry": "21/08/2026",
           "tradingSymbol": "USDINR",
           "tickSize": 0.0025
         }
@@ -740,40 +768,12 @@
         "exchange": "RN",
         "row": {
           "instType": "OPTCUR",
-          "optionType": "PE",
+          "optionType": "CE",
           "lotSize": 0,
           "multiplier": 1000,
-          "strike": 96.25,
-          "scripCode": 6171,
-          "expiry": "18/09/2026",
-          "tradingSymbol": "USDINR",
-          "tickSize": 0.0025
-        }
-      },
-      {
-        "exchange": "RN",
-        "row": {
-          "instType": "OPTCUR",
-          "optionType": "PE",
-          "lotSize": 0,
-          "multiplier": 1000,
-          "strike": 93.25,
-          "scripCode": 15666,
-          "expiry": "29/12/2026",
-          "tradingSymbol": "USDINR",
-          "tickSize": 0.0025
-        }
-      },
-      {
-        "exchange": "RN",
-        "row": {
-          "instType": "OPTCUR",
-          "optionType": "PE",
-          "lotSize": 0,
-          "multiplier": 1000,
-          "strike": 95.125,
-          "scripCode": 15105,
-          "expiry": "14/08/2026",
+          "strike": 94,
+          "scripCode": 6505,
+          "expiry": "04/09/2026",
           "tradingSymbol": "USDINR",
           "tickSize": 0.0025
         }
@@ -894,82 +894,82 @@
         "exchange": "RN",
         "row": {
           "instType": "OPTCUR",
-          "optionType": "PE",
-          "lotSize": 0,
-          "multiplier": 1000,
-          "strike": 53.25,
-          "scripCode": 12570,
-          "expiry": "11/09/2026",
-          "tradingSymbol": "JPYINR",
-          "tickSize": 0.0025
-        }
-      },
-      {
-        "exchange": "RN",
-        "row": {
-          "instType": "OPTCUR",
-          "optionType": "PE",
-          "lotSize": 0,
-          "multiplier": 1000,
-          "strike": 63.75,
-          "scripCode": 9126,
-          "expiry": "28/10/2026",
-          "tradingSymbol": "JPYINR",
-          "tickSize": 0.0025
-        }
-      },
-      {
-        "exchange": "RN",
-        "row": {
-          "instType": "OPTCUR",
-          "optionType": "CE",
-          "lotSize": 0,
-          "multiplier": 1000,
-          "strike": 66.75,
-          "scripCode": 1348,
-          "expiry": "21/08/2026",
-          "tradingSymbol": "JPYINR",
-          "tickSize": 0.0025
-        }
-      },
-      {
-        "exchange": "RN",
-        "row": {
-          "instType": "OPTCUR",
-          "optionType": "CE",
-          "lotSize": 0,
-          "multiplier": 1000,
-          "strike": 58,
-          "scripCode": 7395,
-          "expiry": "07/08/2026",
-          "tradingSymbol": "JPYINR",
-          "tickSize": 0.0025
-        }
-      },
-      {
-        "exchange": "RN",
-        "row": {
-          "instType": "OPTCUR",
-          "optionType": "CE",
-          "lotSize": 0,
-          "multiplier": 1000,
-          "strike": 56.5,
-          "scripCode": 8968,
-          "expiry": "28/10/2026",
-          "tradingSymbol": "JPYINR",
-          "tickSize": 0.0025
-        }
-      },
-      {
-        "exchange": "RN",
-        "row": {
-          "instType": "OPTCUR",
           "optionType": "CE",
           "lotSize": 0,
           "multiplier": 1000,
           "strike": 60.5,
-          "scripCode": 7483,
-          "expiry": "07/08/2026",
+          "scripCode": 3764,
+          "expiry": "04/09/2026",
+          "tradingSymbol": "JPYINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 55.5,
+          "scripCode": 13122,
+          "expiry": "28/06/2027",
+          "tradingSymbol": "JPYINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 60.75,
+          "scripCode": 16335,
+          "expiry": "28/09/2026",
+          "tradingSymbol": "JPYINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "CE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 65,
+          "scripCode": 8804,
+          "expiry": "16/10/2026",
+          "tradingSymbol": "JPYINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 62.25,
+          "scripCode": 8749,
+          "expiry": "16/10/2026",
+          "tradingSymbol": "JPYINR",
+          "tickSize": 0.0025
+        }
+      },
+      {
+        "exchange": "RN",
+        "row": {
+          "instType": "OPTCUR",
+          "optionType": "PE",
+          "lotSize": 0,
+          "multiplier": 1000,
+          "strike": 58.25,
+          "scripCode": 10520,
+          "expiry": "28/09/2026",
           "tradingSymbol": "JPYINR",
           "tickSize": 0.0025
         }
@@ -980,119 +980,97 @@
     {
       "symbol": "SILVER",
       "intraday": true,
-      "last": "2026-08-03T23:29:40",
+      "last": "2026-08-05T23:30:59",
       "exchange": "MX",
       "scrip": "471725",
       "interval": "1minute",
       "expiry": "2026-09-04",
-      "bars": 4634,
+      "bars": 6220,
       "first": "2026-07-27T09:00:59",
       "apiMessage": "chart"
     },
     {
       "symbol": "SILVER",
       "intraday": false,
-      "last": "2026-08-03T00:00",
+      "last": "2026-08-05T00:00",
       "exchange": "MX",
       "scrip": "471725",
       "interval": "daily",
       "expiry": "2026-09-04",
-      "bars": 2781,
+      "bars": 2783,
       "first": "2010-12-06T00:00",
       "apiMessage": "chart"
     },
     {
       "symbol": "GOLD",
       "intraday": true,
-      "last": "2026-08-03T23:29:59",
+      "last": "2026-08-05T23:30:59",
       "exchange": "MX",
       "scrip": "483079",
       "interval": "1minute",
       "expiry": "2026-10-05",
-      "bars": 3936,
+      "bars": 5399,
       "first": "2026-07-27T09:00:55",
       "apiMessage": "chart"
     },
     {
       "symbol": "GOLD",
       "intraday": false,
-      "last": "2026-08-03T00:00",
+      "last": "2026-08-05T00:00",
       "exchange": "MX",
       "scrip": "483079",
       "interval": "daily",
       "expiry": "2026-10-05",
-      "bars": 2902,
+      "bars": 2904,
       "first": "2011-02-07T00:00",
       "apiMessage": "chart"
     },
     {
       "symbol": "CRUDEOIL",
       "intraday": true,
-      "last": "2026-08-03T23:29:58",
+      "last": "2026-08-05T23:30:59",
       "exchange": "MX",
       "scrip": "560977",
       "interval": "1minute",
       "expiry": "2026-08-19",
-      "bars": 5218,
+      "bars": 6960,
       "first": "2026-07-27T09:00:59",
       "apiMessage": "chart"
     },
     {
       "symbol": "CRUDEOIL",
       "intraday": false,
-      "last": "2026-08-03T00:00",
+      "last": "2026-08-05T00:00",
       "exchange": "MX",
       "scrip": "560977",
       "interval": "daily",
       "expiry": "2026-08-19",
-      "bars": 1811,
+      "bars": 1813,
       "first": "2011-03-22T00:00",
       "apiMessage": "chart"
     },
     {
       "symbol": "NATURALGAS",
       "intraday": true,
-      "last": "2026-08-03T23:29:59",
+      "last": "2026-08-05T23:30:59",
       "exchange": "MX",
       "scrip": "561496",
       "interval": "1minute",
       "expiry": "2026-08-26",
-      "bars": 5211,
+      "bars": 6945,
       "first": "2026-07-27T09:00:59",
       "apiMessage": "chart"
     },
     {
       "symbol": "NATURALGAS",
       "intraday": false,
-      "last": "2026-08-03T00:00",
+      "last": "2026-08-05T00:00",
       "exchange": "MX",
       "scrip": "561496",
       "interval": "daily",
       "expiry": "2026-08-26",
-      "bars": 179,
+      "bars": 181,
       "first": "2024-02-19T00:00",
-      "apiMessage": "chart"
-    },
-    {
-      "symbol": "JPYINR",
-      "intraday": false,
-      "exchange": "RN",
-      "scrip": "2789",
-      "interval": "1minute",
-      "expiry": "2026-08-28",
-      "error": "NullPointerException: Cannot invoke \"org.json.JSONObject.opt(String)\" because \"payload\" is null",
-      "bars": 0
-    },
-    {
-      "symbol": "JPYINR",
-      "intraday": false,
-      "last": "2026-07-31T00:00",
-      "exchange": "RN",
-      "scrip": "2789",
-      "interval": "daily",
-      "expiry": "2026-08-28",
-      "bars": 952,
-      "first": "2010-10-20T00:00",
       "apiMessage": "chart"
     },
     {
@@ -1136,6 +1114,28 @@
       "interval": "daily",
       "expiry": "2026-08-28",
       "bars": 882,
+      "first": "2010-10-20T00:00",
+      "apiMessage": "chart"
+    },
+    {
+      "symbol": "JPYINR",
+      "intraday": false,
+      "exchange": "RN",
+      "scrip": "2789",
+      "interval": "1minute",
+      "expiry": "2026-08-28",
+      "error": "NullPointerException: Cannot invoke \"org.json.JSONObject.opt(String)\" because \"payload\" is null",
+      "bars": 0
+    },
+    {
+      "symbol": "JPYINR",
+      "intraday": false,
+      "last": "2026-07-31T00:00",
+      "exchange": "RN",
+      "scrip": "2789",
+      "interval": "daily",
+      "expiry": "2026-08-28",
+      "bars": 952,
       "first": "2010-10-20T00:00",
       "apiMessage": "chart"
     },
@@ -1185,56 +1185,56 @@
   "resolvedContracts": [
     {
       "symbol": "SILVER",
-      "exchange": "MX",
       "scrip": "471725",
+      "exchange": "MX",
       "expiry": "2026-09-04"
     },
     {
       "symbol": "GOLD",
-      "exchange": "MX",
       "scrip": "483079",
+      "exchange": "MX",
       "expiry": "2026-10-05"
     },
     {
       "symbol": "CRUDEOIL",
-      "exchange": "MX",
       "scrip": "560977",
+      "exchange": "MX",
       "expiry": "2026-08-19"
     },
     {
       "symbol": "NATURALGAS",
-      "exchange": "MX",
       "scrip": "561496",
+      "exchange": "MX",
       "expiry": "2026-08-26"
     },
     {
-      "symbol": "JPYINR",
-      "exchange": "RN",
-      "scrip": "2789",
-      "expiry": "2026-08-28"
-    },
-    {
       "symbol": "GBPINR",
-      "exchange": "RN",
       "scrip": "2675",
+      "exchange": "RN",
       "expiry": "2026-08-28"
     },
     {
       "symbol": "EURINR",
-      "exchange": "RN",
       "scrip": "2658",
+      "exchange": "RN",
+      "expiry": "2026-08-28"
+    },
+    {
+      "symbol": "JPYINR",
+      "scrip": "2789",
+      "exchange": "RN",
       "expiry": "2026-08-28"
     },
     {
       "symbol": "USDINR",
-      "exchange": "RN",
       "scrip": "2807",
+      "exchange": "RN",
       "expiry": "2026-08-28"
     }
   ],
   "segments": [
     {
-      "instruments": 5282,
+      "instruments": 5323,
       "dumpedTo": "D:\\Coding\\Stock Predictor\\Stock_Prediction_v1.2.0\\backend\\data\\instruments\\NC.json",
       "exchange": "NC",
       "ok": true,
@@ -1291,7 +1291,7 @@
       "expiryLikeFields": {}
     },
     {
-      "instruments": 15077,
+      "instruments": 15083,
       "dumpedTo": "D:\\Coding\\Stock Predictor\\Stock_Prediction_v1.2.0\\backend\\data\\instruments\\BC.json",
       "exchange": "BC",
       "ok": true,
@@ -1348,7 +1348,7 @@
       "expiryLikeFields": {}
     },
     {
-      "instruments": 11287,
+      "instruments": 11309,
       "dumpedTo": "D:\\Coding\\Stock Predictor\\Stock_Prediction_v1.2.0\\backend\\data\\instruments\\RN.json",
       "exchange": "RN",
       "ok": true,
@@ -1373,51 +1373,51 @@
           "lotSize": 0,
           "multiplier": 1000,
           "companyName": null,
-          "strike": 53.25,
+          "strike": 1.015,
           "industry": null,
-          "tickSize": 0.0025,
+          "tickSize": 0.0001,
           "instType": "OPTCUR",
-          "optionType": "PE",
+          "optionType": "CE",
           "indices": null,
           "groupName": null,
-          "scripCode": 12570,
-          "expiry": "11/09/2026",
-          "tradingSymbol": "JPYINR",
+          "scripCode": 4241,
+          "expiry": "28/06/2027",
+          "tradingSymbol": "EURUSD",
           "isinCode": null
         },
         {
           "lotSize": 0,
           "multiplier": 1000,
           "companyName": null,
-          "strike": 134,
+          "strike": 1.285,
           "industry": null,
-          "tickSize": 0.0025,
+          "tickSize": 0.0001,
           "instType": "OPTCUR",
-          "optionType": "CE",
+          "optionType": "PE",
           "indices": null,
           "groupName": null,
-          "scripCode": 14670,
-          "expiry": "14/08/2026",
-          "tradingSymbol": "GBPINR",
+          "scripCode": 8972,
+          "expiry": "28/06/2027",
+          "tradingSymbol": "GBPUSD",
           "isinCode": null
         }
       ],
       "expiryLikeFields": {"expiry": {
         "examples": [
-          "11/09/2026",
-          "14/08/2026",
-          "28/10/2026",
-          "09/10/2026",
           "28/06/2027",
+          "16/10/2026",
           "25/09/2026",
+          "21/08/2026",
           "04/09/2026",
-          "28/09/2026"
+          "29/12/2026",
+          "27/08/2026",
+          "28/10/2026"
         ],
-        "distinctValues": 19
+        "distinctValues": 20
       }}
     },
     {
-      "instruments": 75162,
+      "instruments": 75857,
       "dumpedTo": "D:\\Coding\\Stock Predictor\\Stock_Prediction_v1.2.0\\backend\\data\\instruments\\NF.json",
       "exchange": "NF",
       "ok": true,
@@ -1482,11 +1482,11 @@
           "29/06/2027",
           "01/09/2026"
         ],
-        "distinctValues": 12
+        "distinctValues": 11
       }}
     },
     {
-      "instruments": 37160,
+      "instruments": 37435,
       "dumpedTo": "D:\\Coding\\Stock Predictor\\Stock_Prediction_v1.2.0\\backend\\data\\instruments\\MX.json",
       "exchange": "MX",
       "ok": true,
@@ -1543,13 +1543,12 @@
       "expiryLikeFields": {"expiry": {
         "examples": [
           "0",
-          "05/08/2026",
           "04/09/2026",
           "31/08/2026",
           "28/08/2026",
           "24/08/2026"
         ],
-        "distinctValues": 6
+        "distinctValues": 5
       }}
     }
   ]

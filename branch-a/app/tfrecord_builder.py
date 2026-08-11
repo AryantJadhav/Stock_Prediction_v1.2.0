@@ -70,8 +70,26 @@ def validate_ohlcv(frame: pd.DataFrame) -> pd.DataFrame:
     result = frame.copy()
     result["timestamp"] = pd.to_datetime(result["timestamp"], errors="raise")
     result = result.sort_values("timestamp", kind="stable").reset_index(drop=True)
-    if result.empty or result["timestamp"].duplicated().any():
-        raise ValueError("OHLCV data is empty or contains duplicate timestamps")
+
+    # Duplicate timestamps happen when a symbol's history was ingested more
+    # than once -- e.g. a re-run of historical backfill that overlapped a
+    # previous load, with no unique key on the date column to stop it at the
+    # database level. This is not rare: on a multi-year, minute-resolution
+    # table it is common enough that raising here silently discarded the
+    # ENTIRE company (all six timeframes) rather than the handful of
+    # offending bars, which is why well-covered blue chips -- more ingestion
+    # runs over more years -- were disappearing from training while thinly
+    # covered small caps sailed through. Keep the first occurrence of each
+    # timestamp (stable sort above preserves original row order) and drop the
+    # rest, rather than failing the whole table over it.
+    duplicate_count = int(result["timestamp"].duplicated().sum())
+    if duplicate_count:
+        print(f"  dropped {duplicate_count} duplicate-timestamp rows "
+              f"(kept first occurrence of each)", flush=True)
+        result = result.drop_duplicates(subset="timestamp", keep="first").reset_index(drop=True)
+
+    if result.empty:
+        raise ValueError("OHLCV data is empty")
     if (result[["open", "high", "low", "close"]] <= 0).any().any():
         raise ValueError("OHLC prices must be positive")
     return result

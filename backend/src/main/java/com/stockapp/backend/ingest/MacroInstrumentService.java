@@ -44,8 +44,20 @@ public class MacroInstrumentService {
      */
     private static final List<String> COMMODITIES = List.of("CRUDEOIL", "GOLD", "SILVER", "NATURALGAS");
 
-    /** Currency futures on the RN segment. */
-    private static final List<String> CURRENCIES = List.of("USDINR", "EURINR", "GBPINR", "JPYINR");
+    /**
+     * Currency futures on the RN segment.
+     *
+     * GBPINR and EURINR removed: both returned an empty body on every attempt.
+     * NSE currency futures other than USDINR trade very thinly, and a contract
+     * with no trades in the window yields nothing to store -- so each cost a
+     * request per run and produced a failure line for a symbol that was never
+     * going to contribute data.
+     *
+     * If JPYINR behaves the same way, USDINR is the only currency worth
+     * carrying, which is also the only one with a real macro link to Indian
+     * equities.
+     */
+    private static final List<String> CURRENCIES = List.of("USDINR", "JPYINR");
 
     /** instType values seen in the masters. */
     private static final String MCX_FUTURE = "FS";       // MCX future ("OS" is an option)

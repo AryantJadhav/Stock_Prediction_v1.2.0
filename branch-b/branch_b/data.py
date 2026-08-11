@@ -6,6 +6,7 @@ so no encoder/decoder window can bridge an overnight or weekend session gap.
 from __future__ import annotations
 
 import re
+import warnings
 from collections import Counter
 from datetime import date, datetime
 from pathlib import Path
@@ -30,7 +31,17 @@ STATIC_CATEGORICALS = ["company_id", "symbol", "sector", "industry", "sub_indust
 KNOWN_CATEGORICALS = ["minute_of_day", "day_of_week", "is_session_open", *covariates.CALENDAR_KNOWN_CATEGORICALS]
 UNKNOWN_CATEGORICALS = ["price_regime"]
 KNOWN_REALS = ["time_idx", "minutes_since_open", "minutes_to_close", *covariates.CALENDAR_KNOWN_REALS]
-OBSERVED_REALS = ["open", "high", "low", "close", "volume", "close_return", "rolling_volatility", "trend_strength"]
+OBSERVED_REALS = [
+    "open", "high", "low", "close", "volume", "close_return", "rolling_volatility", "trend_strength",
+    # Technical indicators -- all ratios or bounded oscillators, never raw
+    # prices, so they stay comparable across companies. See
+    # _attach_technical_indicators().
+    "rsi", "macd", "macd_signal", "macd_histogram", "vwap_distance",
+    # Cross-sectional context: how the market and this stock's sector are
+    # moving at the same minute. See _attach_cross_sectional() for why these
+    # are equal-weighted and what makes them frame-dependent.
+    "market_return", "sector_return", "relative_return",
+]
 RAW_COLUMNS = ["date", "open", "high", "low", "close", "volume", "company_id", "symbol", "exchange", "sector", "industry", "sub_industry", "market_cap"]
 
 # TFT stores every static categorical's distinct values as embedding_labels, which end up
@@ -109,6 +120,12 @@ class ParquetMinuteReader:
             cutoff = cutoff + pd.Timedelta(days=1) - pd.Timedelta(nanoseconds=1)
         totals: Counter[str] = Counter()
         missing: dict[str, Counter[str]] = {name: Counter() for name in ("sector", "industry", "sub_industry", "market_cap")}
+        # Sparse/illiquid symbols only record a bar when a trade actually happens, so
+        # missing minutes are real and expected -- not a data-quality bug. Genuine
+        # continuity is still enforced per-chunk in prepare_minute_frame() at build time
+        # (any session with a gap is dropped there), so counting gaps here instead of
+        # aborting the whole preflight doesn't weaken that guarantee.
+        minute_gaps: Counter[str] = Counter()
         rows = 0
         latest: pd.Timestamp | None = None
         earliest: pd.Timestamp | None = None
@@ -164,10 +181,7 @@ class ParquetMinuteReader:
                                 "sort by company_id/date before training"
                             )
                         if timestamp.date() == previous.date() and timestamp - previous != pd.Timedelta(minutes=1):
-                            raise DataValidationError(
-                                f"Missing minute bar for company_id={company!r} on {timestamp.date()}; "
-                                "refusing false continuity"
-                            )
+                            minute_gaps[company] += 1
                     last_timestamp_by_company[company] = timestamp
                 totals.update(companies)
                 for field in missing:
@@ -192,6 +206,7 @@ class ParquetMinuteReader:
                               "last": last_timestamp_by_company[company].isoformat()}
                     for company in last_timestamp_by_company
                 },
+                "minute_gaps_by_company": dict(minute_gaps),
                 "null_rate_by_company": {field: {key: n / totals[key] for key, n in counter.items()} for field, counter in missing.items()}}
 
     def categorical_manifest(self, symbols: list[str] | None = None) -> dict[str, list[str]]:
@@ -217,6 +232,7 @@ class ParquetMinuteReader:
         values["day_of_week"] = {str(i) for i in range(7)}
         values["is_session_open"] = {"0", "1"}
         values["is_rbi_policy_day"] = {"0", "1"}
+        values["is_monthly_expiry_day"] = {"0", "1"}
         values["price_regime"] = {"trending_up", "trending_down", "range_bound"}
         return {key: sorted(value) for key, value in values.items()}
 
@@ -255,6 +271,104 @@ def _market_cap_bucket(value: pd.Series) -> pd.Series:
     return pd.cut(numeric, [-np.inf, 1e8, 1e9, 1e10, 1e11, np.inf], labels=labels).astype("string").fillna("Unknown")
 
 
+def _attach_technical_indicators(data: pd.DataFrame, config: DataConfig, grouped) -> None:
+    """RSI, MACD and VWAP distance, in place. Causal and intra-session.
+
+    Every indicator here is expressed as a RATIO or a bounded oscillator, never
+    as a raw price. That is deliberate: TimeSeriesDataSet scales
+    time_varying_unknown_reals with one globally-fitted scaler, so a raw MACD
+    line would be dominated by whichever companies happen to trade at the
+    largest rupee prices (this corpus spans roughly Rs.10 to Rs.100000 stocks).
+    Ratios put every company on a comparable footing, matching how the existing
+    ``trend_strength`` feature is already built.
+
+    Windows are minute counts and all reset at each session open, since
+    ``grouped`` is keyed on series_id (company + trading date). An indicator
+    therefore spends its warm-up period at the start of every session; the
+    neutral fills below (RSI 50, MACD 0) are what the model sees until then.
+    """
+    series = data["series_id"]
+
+    # --- RSI (Wilder's smoothing: an EWM with alpha = 1/window) ---
+    delta = grouped.close.diff()
+    gain = delta.clip(lower=0.0)
+    loss = (-delta).clip(lower=0.0)
+    alpha = 1.0 / config.rsi_window
+    smooth = lambda values: values.groupby(series, sort=False).transform(
+        lambda s: s.ewm(alpha=alpha, adjust=False, min_periods=config.rsi_window).mean())
+    average_gain, average_loss = smooth(gain), smooth(loss)
+    # A zero average loss means an unbroken run of up-minutes -- RSI is 100
+    # there, but the division must not produce inf, so it routes through NaN
+    # and the fill below. 50 (neutral) covers the warm-up rows.
+    relative_strength = average_gain / average_loss.replace(0.0, np.nan)
+    rsi = 100.0 - (100.0 / (1.0 + relative_strength))
+    # Two separate zero-loss cases, and they are not the same thing: a run of
+    # pure gains is genuinely RSI 100, but a FLAT series (no gains and no
+    # losses -- common in illiquid minute bars where the price simply doesn't
+    # move) has no directional strength at all and must read neutral, not
+    # maximally overbought.
+    unbroken_gains = (average_loss == 0.0) & (average_gain > 0.0)
+    flat = (average_loss == 0.0) & (average_gain == 0.0)
+    data["rsi"] = rsi.where(~unbroken_gains, 100.0).where(~flat, 50.0).fillna(50.0)
+
+    # --- MACD, as a fraction of the slow EMA rather than an absolute spread ---
+    ema = lambda span: grouped.close.transform(lambda s: s.ewm(span=span, adjust=False).mean())
+    ema_fast, ema_slow = ema(config.macd_fast_window), ema(config.macd_slow_window)
+    macd = ((ema_fast - ema_slow) / ema_slow).clip(-0.05, 0.05).fillna(0.0)
+    data["macd"] = macd
+    data["macd_signal"] = macd.groupby(series, sort=False).transform(
+        lambda s: s.ewm(span=config.macd_signal_window, adjust=False).mean()).fillna(0.0)
+    data["macd_histogram"] = data["macd"] - data["macd_signal"]
+
+    # --- VWAP, expressed as the close's distance from it ---
+    typical_price = (data.high + data.low + data.close) / 3.0
+    turnover = (typical_price * data.volume).groupby(series, sort=False).cumsum()
+    cumulative_volume = data.volume.groupby(series, sort=False).cumsum()
+    # Zero cumulative volume (a session opening with untraded bars) leaves VWAP
+    # undefined; falling back to the close makes the distance 0, which is the
+    # honest "no information yet" value rather than a fabricated deviation.
+    vwap = (turnover / cumulative_volume.replace(0, np.nan)).fillna(data.close)
+    data["vwap_distance"] = ((data.close / vwap) - 1.0).clip(-0.5, 0.5).fillna(0.0)
+
+
+def _attach_cross_sectional(data: pd.DataFrame, config: DataConfig) -> None:
+    """Market and sector co-movement at each timestamp, in place.
+
+    These are the only features in this module computed ACROSS companies rather
+    than within one. Two consequences worth being explicit about:
+
+    * They are equal-weighted, not cap-weighted, because `company.market_cap`
+      is entirely NULL in the source database. An equal-weighted mean of the
+      exported universe is a proxy for "the market", not the Nifty.
+    * They depend on WHICH companies are in the frame. Training on the full
+      corpus and then evaluating on a handful of symbols would compute a
+      different "market" from the same code -- a real train/serve skew. Rather
+      than silently averaging three stocks into a "market return", timestamps
+      thinner than ``min_companies_for_cross_section`` get a neutral 0.0 and a
+      warning. Evaluate on the full universe to keep these features meaningful.
+    """
+    minute_groups = data.groupby("date", sort=False)["close_return"]
+    breadth = minute_groups.transform("size")
+    market_return = minute_groups.transform("mean")
+    thin = breadth < config.min_companies_for_cross_section
+    if thin.any():
+        warnings.warn(
+            f"{int(thin.sum()):,} of {len(data):,} rows have fewer than "
+            f"{config.min_companies_for_cross_section} companies at their timestamp; "
+            "market_return/sector_return are neutralised to 0.0 there. This is expected "
+            "for single-symbol runs and means these features carry no signal for them.",
+            UserWarning, stacklevel=3,
+        )
+    data["market_return"] = market_return.where(~thin, 0.0).fillna(0.0)
+    # Sector membership is only ~82% populated (the rest are literally
+    # "Unknown"), so the Unknown bucket behaves as its own pseudo-sector here.
+    sector_groups = data.groupby(["sector", "date"], sort=False, observed=True)["close_return"]
+    data["sector_return"] = sector_groups.transform("mean").where(~thin, 0.0).fillna(0.0)
+    # How this stock is moving relative to the market -- the part of its return
+    # that is not simply everything moving together.
+    data["relative_return"] = data["close_return"] - data["market_return"]
+
+
 def prepare_minute_frame(frame: pd.DataFrame, config: DataConfig) -> pd.DataFrame:
     """Create known and observed features without changing minute granularity."""
     if frame.empty:
@@ -291,6 +405,8 @@ def prepare_minute_frame(frame: pd.DataFrame, config: DataConfig) -> pd.DataFram
         [data["trend_strength"] > config.regime_trend_threshold, data["trend_strength"] < -config.regime_trend_threshold],
         ["trending_up", "trending_down"], default="range_bound",
     )
+    _attach_technical_indicators(data, config, grouped)
+    _attach_cross_sectional(data, config)
     # Vectorized continuity check: compute diff within each group simultaneously.
     # The first row of every group produces NaN (expected), so we only flag values
     # that are non-NaN and not equal to 1.  Much faster than a Python loop over groups

@@ -66,7 +66,26 @@ public class LiveFeedService {
 
     /** feedKey ("NC2885") -> latest tick. */
     private final Map<String, Map<String, Object>> ticks = new ConcurrentHashMap<>();
+
+    /** What the broker currently has us subscribed to: the union of all leases. */
     private final Set<String> subscribed = ConcurrentHashMap.newKeySet();
+
+    /**
+     * Who wants what, kept apart by owner.
+     *
+     * There are three independent callers -- the browser price socket, the
+     * per-symbol quote endpoint, and the 1-minute bar aggregator -- and each
+     * knows only about its own instruments. When watch() took the caller's list
+     * as THE subscription list, every call unsubscribed the other two callers'
+     * instruments and deleted their cached ticks. Running once a second, that
+     * left the feed permanently churning and the screen permanently empty: ticks
+     * arrived, were stored, and were wiped before anything read them.
+     *
+     * Leases fix that by construction. Each owner declares only its own set; the
+     * broker is reconciled against the UNION, so one caller can never revoke
+     * another's instruments.
+     */
+    private final Map<String, Set<String>> leases = new ConcurrentHashMap<>();
 
     /**
      * Optional second session's access token.
@@ -126,8 +145,14 @@ public class LiveFeedService {
                 lastError = null;
                 try {
                     call(opening, "subscribe", payload("subscribe", "feed", ""));
-                    if (!subscribed.isEmpty()) {
-                        call(opening, "subscribe", payload("feed", "ltp", String.join(",", subscribed)));
+                    // Re-apply the leases, not the old `subscribed` set: a
+                    // reconnect clears the latter, so reading it here would
+                    // silently resubscribe to nothing and leave the screen
+                    // blank until something happened to change a lease.
+                    Set<String> wanted = wantedKeys();
+                    if (!wanted.isEmpty()) {
+                        call(opening, "subscribe", payload("feed", "ltp", String.join(",", wanted)));
+                        subscribed.addAll(wanted);
                     }
                 } catch (Exception error) {
                     lastError = "Subscribe failed: " + error.getMessage();
@@ -277,17 +302,109 @@ public class LiveFeedService {
      * the raw payload means one look at a real tick is enough to correct the
      * mapping, instead of another guessing round.
      */
-    private void absorb(JSONObject tick) {
-        if (tick == null) return;
-        String key = firstText(tick, "symbol", "instrument", "scripCode", "token", "key", "id", "name");
-        if (key == null) return;
+    /**
+     * The first few RAW ticks, exactly as received, written to disk.
+     *
+     * The tick payload's field names are undocumented. The historical endpoint
+     * taught this lesson expensively: it sends `tradeDate` + `tradeTime` as
+     * separate fields and `qty` for volume, none of which were in the guessed
+     * key list, so valid responses parsed to zero bars and the failure looked
+     * like "no data" rather than "wrong field names".
+     *
+     * Captured before any interpretation, so the real shape is visible rather
+     * than inferred from what the parser happened to find.
+     */
+    private static final int SAMPLE_LIMIT = 8;
+    private final java.util.List<String> rawSamples =
+            java.util.Collections.synchronizedList(new ArrayList<>());
+    private volatile boolean samplesWritten = false;
+    private volatile long ticksReceived = 0;
+
+    private void captureSample(JSONObject tick) {
+        if (samplesWritten) return;
+        synchronized (rawSamples) {
+            if (rawSamples.size() >= SAMPLE_LIMIT) return;
+            rawSamples.add(tick.toString());
+            // Rewritten on EVERY tick until the limit, not once at the limit.
+            // Waiting for 8 meant a feed delivering 3 ticks wrote nothing at
+            // all -- and "no file" then looks like "no ticks", which is the one
+            // thing this file exists to disprove.
+            if (rawSamples.size() >= SAMPLE_LIMIT) samplesWritten = true;
+        }
+        try {
+            java.nio.file.Path file = java.nio.file.Path.of("data", "live-ticks-sample.json");
+            java.nio.file.Files.createDirectories(file.getParent());
+            java.util.List<String> snapshot;
+            synchronized (rawSamples) {
+                snapshot = new ArrayList<>(rawSamples);
+            }
+            java.nio.file.Files.writeString(file,
+                    "[\n  " + String.join(",\n  ", snapshot) + "\n]\n");
+            System.err.println("[feed] wrote " + snapshot.size()
+                    + " raw tick sample(s) to " + file.toAbsolutePath());
+        } catch (Exception error) {
+            System.err.println("[feed] could not write tick samples: " + error.getMessage());
+        }
+    }
+
+    /**
+     * Unwrap the message envelope, then absorb each tick inside it.
+     *
+     * The payload is NOT a bare tick. Every message is
+     *
+     *     {"data": <tick or array of ticks>, "message": "feed", "status": 100}
+     *
+     * and `message` is also "connect" or "subscribe" for handshake frames whose
+     * `data` is a plain string. Reading fields off the OUTER object found
+     * nothing, so ticks arrived, were counted, and were silently discarded --
+     * which presented as "connected, waiting for ticks" while the market was
+     * open and data was flowing the whole time.
+     */
+    private void absorb(JSONObject message) {
+        if (message == null) return;
+        Object data = message.opt("data");
+        if (data instanceof JSONArray batch) {
+            // The first frame after subscribing carries a snapshot of every
+            // instrument at once; later frames are single ticks.
+            for (int index = 0; index < batch.length(); index++) {
+                JSONObject tick = batch.optJSONObject(index);
+                if (tick != null) absorbTick(tick);
+            }
+        } else if (data instanceof JSONObject tick) {
+            absorbTick(tick);
+        }
+        // Anything else is a handshake acknowledgement, not market data.
+    }
+
+    private void absorbTick(JSONObject tick) {
+        ticksReceived++;
+        captureSample(tick);
+
+        // Identity is exchangeCode + scripCode: "NC" + 1594 -> "NC1594", which
+        // is exactly the feed-key form used for subscriptions.
+        String exchange = firstText(tick, "exchangeCode", "exchange");
+        Object scrip = tick.opt("scripCode");
+        if (exchange == null || scrip == null || scrip == JSONObject.NULL) return;
+        String key = (exchange + String.valueOf(scrip)).toUpperCase();
+
         Map<String, Object> row = new LinkedHashMap<>(tick.toMap());
-        Double ltp = firstNumber(tick, "ltp", "lastTradedPrice", "lastPrice", "price", "close", "c");
+        Double ltp = firstNumber(tick, "ltp", "lastTradedPrice", "lastPrice");
         if (ltp != null) row.put("ltp", ltp);
-        Double previous = firstNumber(tick, "previousClose", "prevClose", "pClose", "pc");
-        if (previous != null) row.put("previousClose", previous);
+
+        // `close` in this payload is the PREVIOUS day's close, not the current
+        // price -- confirmed against perChange: INFY shows ltp 1173.5, close
+        // 1165, perChange 0.73, and (1173.5-1165)/1165 = 0.73%. Treating it as
+        // the current price would make every day's change read as zero.
+        Double previousClose = firstNumber(tick, "close");
+        if (previousClose != null) row.put("previousClose", previousClose);
+
+        // Session OHLC, and cumulative day volume under `qty` -- the same name
+        // the historical endpoint uses, which is at least consistent.
+        Double volume = firstNumber(tick, "qty");
+        if (volume != null) row.put("volume", volume);
+
         row.put("receivedAt", Instant.now().toString());
-        ticks.put(key.toUpperCase(), row);
+        ticks.put(key, row);
     }
 
     private String firstText(JSONObject node, String... keys) {
@@ -313,17 +430,52 @@ public class LiveFeedService {
 
     // ---------------------------------------------------------- subscriptions
 
-    public synchronized void watch(List<String> feedKeys) {
+    /**
+     * Declare the instruments ONE caller needs.
+     *
+     * The owner string scopes the request: it replaces that owner's previous
+     * list and nothing else. An instrument stays subscribed for as long as any
+     * owner still wants it, so callers never have to know about each other.
+     */
+    public synchronized void watch(String owner, List<String> feedKeys) {
+        Set<String> mine = ConcurrentHashMap.newKeySet();
+        if (feedKeys != null) {
+            for (String key : feedKeys) {
+                if (key != null && !key.isBlank()) mine.add(key.trim().toUpperCase());
+            }
+        }
+        if (mine.isEmpty()) leases.remove(owner); else leases.put(owner, mine);
+        reconcile();
+    }
+
+    /** Union of every live lease -- what the broker should be sending. */
+    private Set<String> wantedKeys() {
+        Set<String> union = new java.util.LinkedHashSet<>();
+        leases.values().forEach(union::addAll);
+        return union;
+    }
+
+    /**
+     * Bring the broker's subscription list in line with the union of leases.
+     *
+     * Separate from watch() because reconnecting has to do the same work: a new
+     * socket starts with nothing subscribed, and the leases are still valid.
+     */
+    private synchronized void reconcile() {
         ensureConnected();
         if (socket == null) return;
 
-        Set<String> wanted = ConcurrentHashMap.newKeySet();
-        feedKeys.forEach(key -> { if (key != null && !key.isBlank()) wanted.add(key.trim().toUpperCase()); });
-
+        Set<String> wanted = wantedKeys();
         List<String> toAdd = new ArrayList<>();
         for (String key : wanted) if (!subscribed.contains(key)) toAdd.add(key);
         List<String> toDrop = new ArrayList<>();
         for (String key : subscribed) if (!wanted.contains(key)) toDrop.add(key);
+
+        // Nothing changed on the vast majority of calls -- this runs once a
+        // second -- so leave the socket alone rather than resending an identical
+        // subscription, which costs a round trip and can reset the broker's
+        // snapshot.
+        if (toAdd.isEmpty() && toDrop.isEmpty()) return;
 
         try {
             if (!toDrop.isEmpty()) {
@@ -356,6 +508,22 @@ public class LiveFeedService {
         out.put("subscribed", subscribed.size());
         out.put("streaming", ticks.size());
         out.put("connectedAt", connectedAt == null ? null : connectedAt.toString());
+        // Distinguishes the two very different silences: no ticks arriving at
+        // all (subscription or market problem) versus ticks arriving that we
+        // cannot key (field-name problem). Without this they look identical.
+        out.put("ticksReceived", ticksReceived);
+        out.put("keyedTicks", ticks.size());
+        out.put("subscribedKeys", new ArrayList<>(subscribed));
+        // Which component asked for what. When the screen is empty this says
+        // immediately whether the instrument was never requested, was requested
+        // but not subscribed, or was subscribed but never ticked.
+        Map<String, Object> byOwner = new LinkedHashMap<>();
+        leases.forEach((owner, keys) -> byOwner.put(owner, new ArrayList<>(keys)));
+        out.put("leases", byOwner);
+        out.put("keyedInstruments", new ArrayList<>(ticks.keySet()));
+        synchronized (rawSamples) {
+            out.put("sampleTick", rawSamples.isEmpty() ? null : rawSamples.get(0));
+        }
         out.put("error", lastError);
         return out;
     }
@@ -364,6 +532,7 @@ public class LiveFeedService {
         invokeQuiet("disconnect");
         socket = null;
         subscribed.clear();
+        leases.clear();
         ticks.clear();
     }
 }
