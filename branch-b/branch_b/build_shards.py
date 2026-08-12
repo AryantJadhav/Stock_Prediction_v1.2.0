@@ -159,7 +159,10 @@ def build(args: argparse.Namespace) -> dict:
     validation_report = output / "data_validation.json"
     if not validation_report.exists():
         print("[setup] Full streaming preflight (leakage/ordering guard, once)...", flush=True)
-        report = reader.validate(args.as_of, symbols=symbols)
+        # Same tolerance the builder will actually repair with, so the preflight
+        # cannot reject a bar that prepare_minute_frame() would have fixed.
+        report = reader.validate(args.as_of, symbols=symbols,
+                                 ohlc_tolerance=data_config.ohlc_repair_tolerance)
         temporary = validation_report.with_suffix(".tmp")
         temporary.write_text(json.dumps(report, indent=2), encoding="utf-8")
         os.replace(temporary, validation_report)

@@ -33,6 +33,16 @@ class DataConfig:
     # they are emitted as a neutral 0.0 rather than a misleading average of a
     # handful of stocks -- see the warning in prepare_minute_frame().
     min_companies_for_cross_section: int = 20
+    # An OHLC bar whose high/low envelope fails to contain its own open/close by
+    # LESS than this fraction is treated as a feed artifact and clamped; anything
+    # worse is treated as corruption and still hard-fails.
+    #
+    # Calibration, not a guess: the corpus holds exactly 103 such bars out of
+    # 243,377,706 -- every one at 09:15:00 on 2024-06-25, the opening minute of a
+    # single morning where the opening tick evidently came from a different
+    # source than the high/low. The worst is 0.88%, so 2% clamps every observed
+    # artifact with headroom while still catching a genuinely inverted bar.
+    ohlc_repair_tolerance: float = 0.02
     max_rows_per_materialization: int = 2_000_000
     # Market regime: fast/slow trailing SMA of close, both causal (no lookahead).
     regime_fast_window: int = 15
@@ -51,6 +61,48 @@ class DataConfig:
 
     @property
     def required_session_rows(self) -> int:
+        return self.max_encoder_length + self.max_prediction_length
+
+
+@dataclass(frozen=True)
+class DailyConfig:
+    """Settings for the DAILY-bar model. Windows are in trading days.
+
+    This model exists because the minute model structurally cannot see past
+    today: its series_id is (company, trading date), so its encoder never
+    crosses a session close. That boundary is correct there -- an overnight gap
+    is not a price move a minute-level model should learn from -- but it means
+    multi-day trend, momentum and regime shifts are simply unreachable.
+
+    On daily bars the overnight gap IS the bar, so the boundary problem
+    disappears and a series can run for years. The two models are complementary
+    and are meant to be kept side by side, not merged.
+    """
+
+    parquet_path: Path
+    # ~4.5 months of context to forecast ~2 trading weeks ahead.
+    max_encoder_length: int = 90
+    max_prediction_length: int = 10
+    rolling_volatility_window: int = 20
+    # Regime windows are the daily analogue of the minute model's 15/45: roughly
+    # one trading month against one trading quarter. The threshold is far wider
+    # (2% vs 0.15%) because daily SMAs separate much further than intraday ones.
+    regime_fast_window: int = 20
+    regime_slow_window: int = 60
+    regime_trend_threshold: float = 0.02
+    # Conventional daily-bar parameters, used here at their intended granularity
+    # (the minute model reuses the same numbers as minute counts).
+    rsi_window: int = 14
+    macd_fast_window: int = 12
+    macd_slow_window: int = 26
+    macd_signal_window: int = 9
+    min_companies_for_cross_section: int = 20
+    max_rows_per_materialization: int = 5_000_000
+    macro_vix_csv: Path | None = None
+    rbi_calendar_csv: Path | None = None
+
+    @property
+    def required_history(self) -> int:
         return self.max_encoder_length + self.max_prediction_length
 
 

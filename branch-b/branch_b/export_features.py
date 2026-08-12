@@ -45,6 +45,7 @@ from .calendars import load_rbi_dates, set_active_rbi_dates
 from .config import DataConfig, ModelConfig
 from .data import ParquetMinuteReader, build_tft_dataset, prepare_minute_frame
 from .evaluate import select_categorical_encoders
+from .regime import forecast_regime
 
 SESSION_OPEN_MINUTE = 9 * 60 + 15
 
@@ -203,6 +204,12 @@ def build_feature_rows(quantiles_array: np.ndarray, reference: np.ndarray, index
         block["direction_confidence"] = np.where(undecided, probabilities["neutral"],
                                                  stacked.max(axis=0))
 
+        # The regime the model EXPECTS over this horizon, derived from its own
+        # forecast distribution -- not the regime observed at the origin. Both
+        # are emitted so a consumer can compare them; see below.
+        block["forecast_regime"] = forecast_regime(
+            block["expected_return"].to_numpy(), block["interval_80_width"].to_numpy())
+
         if series is not None:
             session_date = pd.to_datetime(pd.Series(series).str.split("::").str[-1], errors="coerce")
             # time_idx IS minutes since the session open (see prepare_minute_frame),
@@ -215,6 +222,15 @@ def build_feature_rows(quantiles_array: np.ndarray, reference: np.ndarray, index
                 regime_by_key.get((str(sid), int(idx) - 1), "unknown")
                 for sid, idx in zip(series, start_time_idx)
             ]
+            # A predicted TRANSITION is precisely a disagreement between what
+            # the market is doing now and what the model expects next. It cannot
+            # be read off a single forecast (a transition is defined relative to
+            # a past, and a forecast has none), so it is derived here where both
+            # sides are in hand. "unknown" origins are excluded rather than
+            # counted as a change.
+            known_origin = block["regime_at_origin"] != "unknown"
+            block["regime_change_expected"] = (
+                known_origin & (block["regime_at_origin"] != block["forecast_regime"]))
         frames.append(block)
 
     result = pd.concat(frames, ignore_index=True)
@@ -291,8 +307,12 @@ def main() -> None:
     prepared = prepare_minute_frame(frame, config)
     symbol_by_company = (prepared.drop_duplicates("company_id")
                          .set_index("company_id")["symbol"].astype(str).to_dict())
+    # market_regime, NOT price_regime: regime_at_origin is compared directly
+    # against forecast_regime to derive regime_change_expected, and comparing
+    # the 3-state vocabulary against the 8-state one would mark every single
+    # row as a change.
     regime_by_key = {(str(sid), int(idx)): str(regime) for sid, idx, regime
-                     in zip(prepared["series_id"], prepared["time_idx"], prepared["price_regime"])}
+                     in zip(prepared["series_id"], prepared["time_idx"], prepared["market_regime"])}
 
     rows = build_feature_rows(
         quantiles_array, reference, pd.DataFrame(index), quantile_levels, horizons,
@@ -312,6 +332,10 @@ def main() -> None:
         "neutral_band": args.neutral_band,
         "quantile_crossings_repaired": int(rows.attrs.get("quantile_crossings_repaired", 0)),
         "direction_mix": {key: int(value) for key, value in rows["direction"].value_counts().items()},
+        "forecast_regime_mix": {key: int(value)
+                                for key, value in rows["forecast_regime"].value_counts().items()},
+        "regime_change_expected": int(rows["regime_change_expected"].sum())
+                                  if "regime_change_expected" in rows.columns else 0,
         "mean_interval_80_width": float(rows["interval_80_width"].mean()),
     }
     Path(str(output_path) + ".summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

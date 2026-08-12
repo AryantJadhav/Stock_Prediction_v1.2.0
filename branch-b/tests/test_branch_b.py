@@ -210,9 +210,16 @@ def test_allow_minutes_after_close(tmp_path: Path) -> None:
         allow_minutes_after_close=1,
     )
 
-    # Default (strict): 09:18 is 1 min past close -> must raise.
-    with pytest.raises(DataValidationError):
-        prepare_minute_frame(frame, strict_cfg)
+    # Default (strict): 09:18 is 1 min past close. It used to raise; it is now
+    # dropped with a warning instead. The behaviour that matters is unchanged --
+    # the bar does not silently enter the model, and the operator is told to
+    # widen session_close_minute if it is real. What changed is the blast
+    # radius: raising here discarded the caller's whole chunk, which with
+    # 133,079 such bars across 489 of 529 stocks meant never training at all.
+    with pytest.warns(UserWarning, match="outside the configured session"):
+        strict_result = prepare_minute_frame(frame, strict_cfg)
+    assert late_ts not in set(strict_result["date"]), "late bar must not be kept"
+    assert len(strict_result) == 3, "the three in-session bars must survive"
 
     # Tolerant: must succeed; 09:18 bar should carry minutes_to_close == -1.
     result = prepare_minute_frame(frame, tolerant_cfg)
@@ -356,8 +363,17 @@ def test_naive_metric_keys_renamed() -> None:
 
 def test_prepare_minute_frame_detects_gap_vectorized(tmp_path: Path) -> None:
     """
-    A session with a missing minute bar in the middle must cause
-    prepare_minute_frame() to raise DataValidationError via the vectorized check.
+    A session with a missing minute bar must never reach the model: the
+    vectorized check still detects it and the session is discarded, never
+    stitched shut.
+
+    What changed is scope, not strictness. The gapped session is now dropped
+    individually instead of raising for the whole frame -- with 6,278,519 gaps
+    spread across all 529 companies, one thinly-traded stock was taking out
+    every 3.2M-row monthly chunk, and a real run produced zero shards from 35
+    chunks. When the gapped session is the ONLY one, as here, there is nothing
+    left and it still raises. Coverage of the mixed case lives in
+    test_branch_b_partial_sessions.py.
     """
     from branch_b.data import DataValidationError, prepare_minute_frame
 
@@ -367,8 +383,9 @@ def test_prepare_minute_frame_detects_gap_vectorized(tmp_path: Path) -> None:
     rows = _session_rows("COMP_A", "2024-01-02", n_minutes=20, skip_minute=5)
     frame = pd.DataFrame(rows)
 
-    with pytest.raises(DataValidationError, match="Missing/duplicate minute bar"):
-        prepare_minute_frame(frame, config)
+    with pytest.raises(DataValidationError, match="nothing is left to build from"):
+        with pytest.warns(UserWarning, match="missing or duplicate minute bar"):
+            prepare_minute_frame(frame, config)
 
 
 # ---------------------------------------------------------------------------

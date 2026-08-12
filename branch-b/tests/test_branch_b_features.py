@@ -130,6 +130,12 @@ def test_indicators_reset_at_every_session_open(tmp_path: Path) -> None:
     config = _make_config(tmp_path)
     day_one = _session("COMP_A", "2024-01-02", 40)
     day_one["close"] = 100.0 + np.arange(len(day_one), dtype=float)
+    # high/low must follow the close, or the bar is internally impossible --
+    # a close of 139 inside a 99..101 envelope. Harmless before the OHLC
+    # envelope guard existed; now correctly rejected as corruption.
+    day_one["open"] = day_one["close"]
+    day_one["high"] = day_one["close"] + 0.5
+    day_one["low"] = day_one["close"] - 0.5
     day_two = _session("COMP_A", "2024-01-03", 40)
     result = prepare_minute_frame(pd.concat([day_one, day_two], ignore_index=True), config)
 
@@ -226,3 +232,59 @@ def test_new_features_are_registered_for_the_model() -> None:
         assert feature in data_module.OBSERVED_REALS, f"{feature} not registered"
     assert "days_to_monthly_expiry" in data_module.KNOWN_REALS
     assert "is_monthly_expiry_day" in data_module.KNOWN_CATEGORICALS
+
+
+# --- symbol filtering (regression guard) ------------------------------------
+
+def _write_corpus(tmp_path: Path) -> Path:
+    """Two per-stock files whose company_id (table name) differs from their
+    symbol (NSE ticker) -- the exact shape Phase 1's metadata join produces."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    directory = tmp_path / "parquet_stocks"
+    directory.mkdir()
+    for company, ticker in (("mm", "M_M"), ("reliance", "RELIANCE")):
+        stamps = pd.date_range("2024-01-02 09:15", periods=30, freq="min")
+        frame = pd.DataFrame({
+            "date": stamps, "open": 100.0, "high": 101.0, "low": 99.0, "close": 100.5,
+            "volume": 1000.0, "company_id": company, "symbol": ticker, "exchange": "NSE",
+            "sector": "IT", "industry": "Software", "sub_industry": "SaaS", "market_cap": 5e9,
+        })
+        pq.write_table(pa.Table.from_pandas(frame, preserve_index=False),
+                       directory / f"{company}.parquet")
+    return directory
+
+
+def test_symbol_filter_accepts_table_names(tmp_path: Path) -> None:
+    """REGRESSION: the exporter used to write the table name into both
+    company_id and symbol. Once `symbol` became the real NSE ticker, filtering
+    on symbol alone matched NOTHING for every caller passing table names --
+    which is what the entire CLI does. A run would then "succeed" on a fraction
+    of the requested data instead of failing."""
+    from branch_b.data import ParquetMinuteReader
+
+    reader = ParquetMinuteReader(_write_corpus(tmp_path))
+    by_table = reader.read_period("2024-01-01", "2024-01-03", 100_000, symbols=["mm"])
+    assert len(by_table) == 30, "table name matched nothing"
+    assert set(by_table["company_id"]) == {"mm"}
+
+    # Real tickers must keep working too.
+    by_ticker = reader.read_period("2024-01-01", "2024-01-03", 100_000, symbols=["RELIANCE"])
+    assert len(by_ticker) == 30
+    assert set(by_ticker["company_id"]) == {"reliance"}
+
+
+def test_unknown_symbol_raises_instead_of_shrinking_silently(tmp_path: Path) -> None:
+    """A typo must not quietly reduce the dataset -- that is how a training run
+    reports success while having seen almost none of the requested data."""
+    from branch_b.data import DataValidationError, ParquetMinuteReader
+
+    reader = ParquetMinuteReader(_write_corpus(tmp_path))
+    for call in (
+        lambda: reader.read_period("2024-01-01", "2024-01-03", 100_000, symbols=["mm", "nosuchco"]),
+        lambda: reader.validate("2024-06-01", symbols=["nosuchco"]),
+        lambda: reader.categorical_manifest(symbols=["nosuchco"]),
+    ):
+        with pytest.raises(DataValidationError, match="match no Parquet file"):
+            call()

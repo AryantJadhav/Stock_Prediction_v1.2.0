@@ -23,13 +23,17 @@ from tqdm.auto import tqdm
 from . import covariates
 from .config import DataConfig
 from .covariates import attach_calendar_covariates, load_vix_daily
+from .regime import REGIME_LABELS, classify_market_regime
 
 TARGET = "close"
 STATIC_CATEGORICALS = ["company_id", "symbol", "sector", "industry", "sub_industry", "exchange", "market_cap_bucket"]
 # is_rbi_policy_day is known ahead of time (RBI's calendar is public); price_regime is not
 # (it's derived from price history up to "now"), so it lives in UNKNOWN_CATEGORICALS instead.
 KNOWN_CATEGORICALS = ["minute_of_day", "day_of_week", "is_session_open", *covariates.CALENDAR_KNOWN_CATEGORICALS]
-UNKNOWN_CATEGORICALS = ["price_regime"]
+# price_regime (3 states) is kept alongside market_regime (8 states) rather than
+# replaced: existing checkpoints carry an encoder fitted on its vocabulary, and
+# silently changing the values under that name would remap embedding rows.
+UNKNOWN_CATEGORICALS = ["price_regime", "market_regime"]
 KNOWN_REALS = ["time_idx", "minutes_since_open", "minutes_to_close", *covariates.CALENDAR_KNOWN_REALS]
 OBSERVED_REALS = [
     "open", "high", "low", "close", "volume", "close_return", "rolling_volatility", "trend_strength",
@@ -79,6 +83,10 @@ class ParquetMinuteReader:
         sources = sorted(self.path.glob("*.parquet")) if self.path.is_dir() else self.path
         if isinstance(sources, list) and not sources:
             raise DataValidationError(f"No Parquet files found in {self.path}")
+        # company_id is the file stem in the per-stock layout, which makes symbol
+        # validation free. None for a single-file corpus, where it is unknowable
+        # without a scan and _check_symbols therefore skips.
+        self.available = {path.stem for path in sources} if isinstance(sources, list) else None
         self.dataset = ds.dataset(sources, format="parquet")
         missing = set(RAW_COLUMNS) - set(self.dataset.schema.names)
         if missing:
@@ -96,22 +104,66 @@ class ParquetMinuteReader:
             right = ds.field("date") < pa.scalar(_timestamp(end).to_datetime64())
             predicate = right if predicate is None else predicate & right
         if symbols:
-            right = ds.field("symbol").isin(list(symbols))
+            # Matched against company_id AND symbol, because those stopped being
+            # the same string. The exporter originally wrote the table name into
+            # both; it now writes the real NSE ticker into `symbol` (M&M, not
+            # `mm`), so filtering on `symbol` alone silently matched nothing for
+            # every caller passing table names -- which is what the whole CLI
+            # does. company_id is still the table name and is the stable join
+            # key, so it is the reliable side; symbol is accepted too so callers
+            # passing real tickers keep working.
+            requested = list(symbols)
+            right = ds.field("company_id").isin(requested) | ds.field("symbol").isin(requested)
             predicate = right if predicate is None else predicate & right
         return predicate
 
-    def _scanner(self, columns: list[str], start: str | None = None, end: str | None = None, *,
-                 symbols: list[str] | None = None, use_threads: bool = True):
-        predicate = self._filter(start, end, symbols)
-        return self.dataset.scanner(columns=columns, filter=predicate, batch_size=self.batch_size, use_threads=use_threads)
+    def _check_symbols(self, symbols: list[str] | None) -> None:
+        """Fail loudly on a symbol that matches no file.
 
-    def validate(self, as_of: str | date | datetime, symbols: list[str] | None = None) -> dict[str, Any]:
+        A typo used to shrink the result set instead of erroring, so a training
+        run could "succeed" on a fraction of the data it was asked for. The
+        per-stock layout makes this check free: company_id is the file stem.
+        """
+        if not symbols or self.available is None:
+            return
+        unknown = [name for name in symbols
+                   if name not in self.available and name.lower() not in self.available]
+        if unknown:
+            raise DataValidationError(
+                f"{len(unknown)} requested symbol(s) match no Parquet file in {self.path}: "
+                f"{sorted(unknown)[:10]}. Symbols are the per-stock file names "
+                f"(e.g. 'reliance', 'bajaj-auto'), not necessarily the NSE ticker."
+            )
+
+    def _scanner(self, columns: list[str], start: str | None = None, end: str | None = None, *,
+                 symbols: list[str] | None = None, use_threads: bool = True,
+                 batch_readahead: int | None = None, fragment_readahead: int | None = None):
+        """batch_readahead/fragment_readahead cap how much the scanner buffers ahead.
+
+        Arrow's defaults (16 batches, 4 fragments) are tuned for throughput and
+        scale with core count, which on a many-core box reading 500+ per-stock
+        files means a lot of decoded string data resident at once. Passing lower
+        values trades some speed for a much smaller peak footprint -- see
+        categorical_manifest(), which was killed by exactly this.
+        """
+        predicate = self._filter(start, end, symbols)
+        extra = {}
+        if batch_readahead is not None:
+            extra["batch_readahead"] = batch_readahead
+        if fragment_readahead is not None:
+            extra["fragment_readahead"] = fragment_readahead
+        return self.dataset.scanner(columns=columns, filter=predicate, batch_size=self.batch_size,
+                                    use_threads=use_threads, **extra)
+
+    def validate(self, as_of: str | date | datetime, symbols: list[str] | None = None,
+                 ohlc_tolerance: float = 0.02) -> dict[str, Any]:
         """Fail loudly on future dates and invalid bars; reports static null rate by company.
 
         symbols=None (default) validates the whole dataset, as before. Passing a
         symbol subset restricts the scan to just those -- useful when you're only
         about to train on a handful of stocks and don't want to pay the cost of
         validating all 500+ every run."""
+        self._check_symbols(symbols)
         # A date-only --as-of is a trading-day cutoff, rather than midnight at
         # the beginning of that day. Preserve timestamp precision when one is
         # explicitly supplied.
@@ -126,6 +178,12 @@ class ParquetMinuteReader:
         # (any session with a gap is dropped there), so counting gaps here instead of
         # aborting the whole preflight doesn't weaken that guarantee.
         minute_gaps: Counter[str] = Counter()
+        # Sessions ingested twice. Reported rather than raised -- see the note
+        # at the check itself.
+        duplicate_bars: Counter[str] = Counter()
+        # Bars whose OHLC envelope misses their own body by less than the repair
+        # tolerance -- clamped at build time, counted here so they stay visible.
+        ohlc_artifacts: Counter[str] = Counter()
         rows = 0
         latest: pd.Timestamp | None = None
         earliest: pd.Timestamp | None = None
@@ -164,21 +222,53 @@ class ParquetMinuteReader:
                 numeric = frame[["open", "high", "low", "close", "volume"]].apply(pd.to_numeric, errors="coerce")
                 if not np.isfinite(numeric.to_numpy()).all() or (numeric[["open", "high", "low", "close"]] <= 0).any(axis=None) or (numeric.volume < 0).any():
                     raise DataValidationError("OHLC must be finite/positive and volume finite/non-negative")
-                invalid_ohlc = ((numeric.low > numeric[["open", "close", "high"]].min(axis=1)) |
-                                (numeric.high < numeric[["open", "close", "low"]].max(axis=1)))
-                if invalid_ohlc.any():
-                    sample = frame.loc[invalid_ohlc, ["company_id", "symbol", "date", "open", "high", "low", "close", "volume"]].head(10).to_dict("records")
-                    raise DataValidationError(f"Invalid OHLC relationship: expected low <= open/close <= high; sample={sample}")
+                # Graded rather than binary. A bar whose envelope misses its own
+                # body by a fraction of a percent is a feed artifact that
+                # repair_ohlc_envelope() clamps at build time, so aborting the
+                # preflight over it would block training on data the builder
+                # handles fine. A large miss is still corruption and still stops
+                # the run -- the distinction is the whole point.
+                envelope_error = ohlc_envelope_error(numeric)
+                corrupt = envelope_error > ohlc_tolerance
+                if corrupt.any():
+                    sample = frame.loc[corrupt, ["company_id", "symbol", "date", "open", "high", "low", "close", "volume"]].head(10).to_dict("records")
+                    raise DataValidationError(
+                        f"Invalid OHLC relationship beyond the {ohlc_tolerance:.1%} repair "
+                        f"tolerance (worst {envelope_error.max():.2%}); expected "
+                        f"low <= open/close <= high; sample={sample}")
+                repairable = envelope_error > 0
+                if repairable.any():
+                    ohlc_artifacts.update(companies_for_ohlc := frame.loc[repairable, "company_id"].astype(str))
+                    del companies_for_ohlc
                 companies = frame.company_id.astype(str)
                 for company, timestamp in zip(companies, dates):
                     previous = last_timestamp_by_company.get(company)
                     if company not in first_timestamp_by_company:
                         first_timestamp_by_company[company] = timestamp
                     if previous is not None:
-                        if timestamp <= previous:
+                        # A repeated timestamp and a backwards one are different
+                        # faults with different fixes, and conflating them sends
+                        # the reader to the wrong one: the original message said
+                        # "sort by company_id/date", but sorting cannot remove a
+                        # duplicate. Two bars for the same minute means the
+                        # source has two rows for it -- often the same session
+                        # ingested twice, possibly with DIFFERENT prices, which
+                        # only a human can adjudicate.
+                        if timestamp == previous:
+                            # Counted, not fatal -- same reasoning as minute_gaps
+                            # above. A repeated minute means the session was
+                            # ingested twice; resolve_duplicate_bars() picks the
+                            # copy continuous with the neighbouring sessions at
+                            # build time, so aborting the whole preflight here
+                            # would block training on data the builder can
+                            # actually handle. The count surfaces in the report
+                            # so it stays visible rather than silently absorbed.
+                            duplicate_bars[company] += 1
+                            continue
+                        if timestamp < previous:
                             raise DataValidationError(
-                                f"Canonical parquet is not strictly ordered for company_id={company!r}; "
-                                "sort by company_id/date before training"
+                                f"Canonical parquet is not strictly ordered for company_id={company!r}: "
+                                f"{timestamp} follows {previous}; sort by company_id/date before training"
                             )
                         if timestamp.date() == previous.date() and timestamp - previous != pd.Timedelta(minutes=1):
                             minute_gaps[company] += 1
@@ -207,6 +297,8 @@ class ParquetMinuteReader:
                     for company in last_timestamp_by_company
                 },
                 "minute_gaps_by_company": dict(minute_gaps),
+                "duplicate_bars_by_company": dict(duplicate_bars),
+                "ohlc_artifacts_by_company": dict(ohlc_artifacts),
                 "null_rate_by_company": {field: {key: n / totals[key] for key, n in counter.items()} for field, counter in missing.items()}}
 
     def categorical_manifest(self, symbols: list[str] | None = None) -> dict[str, list[str]]:
@@ -216,15 +308,26 @@ class ParquetMinuteReader:
         to a subset here must match whatever subset you actually train on --
         the resulting encoders won't have entries for companies outside it, so
         adding more symbols later needs a fresh manifest scan, not the old one."""
+        self._check_symbols(symbols)
         values: dict[str, set[str]] = {name: {"Unknown"} for name in STATIC_CATEGORICALS}
         total_rows = self.dataset.count_rows(filter=self._filter(symbols=symbols))
         progress = tqdm(total=total_rows, desc="Scanning categorical vocabulary", unit="rows", unit_scale=True)
         try:
-            for batch in self._scanner(["company_id", "symbol", "sector", "industry", "sub_industry", "exchange"], symbols=symbols).to_batches():
-                frame = batch.to_pandas()
-                progress.update(len(frame))
-                for name in ("company_id", "symbol", "sector", "industry", "sub_industry", "exchange"):
-                    values[name].update(_mlflow_safe_category(frame[name]))
+            fields = ("company_id", "symbol", "sector", "industry", "sub_industry", "exchange")
+            # Readahead is capped here (and not elsewhere) because this scan is
+            # the widest string read in the pipeline: six text columns over the
+            # entire corpus. With Arrow's defaults it buffered enough decoded
+            # string batches to get the container SIGKILLed on a 8 GB engine.
+            for batch in self._scanner(list(fields), symbols=symbols,
+                                       batch_readahead=2, fragment_readahead=1).to_batches():
+                progress.update(batch.num_rows)
+                for position, name in enumerate(fields):
+                    # Deduplicate BEFORE sanitizing and before touching the set.
+                    # These are per-stock files, so a 131k-row batch almost always
+                    # holds a single distinct value per column -- cleaning the full
+                    # column first meant building 131k strings to learn one of them.
+                    distinct = batch.column(position).unique().to_pandas()
+                    values[name].update(_mlflow_safe_category(distinct))
         finally:
             progress.close()
         values["market_cap_bucket"].update({"lt_1e8", "1e8_1e9", "1e9_1e10", "1e10_1e11", "ge_1e11"})
@@ -234,6 +337,7 @@ class ParquetMinuteReader:
         values["is_rbi_policy_day"] = {"0", "1"}
         values["is_monthly_expiry_day"] = {"0", "1"}
         values["price_regime"] = {"trending_up", "trending_down", "range_bound"}
+        values["market_regime"] = set(REGIME_LABELS)
         return {key: sorted(value) for key, value in values.items()}
 
     def read_period(self, start: str, end: str, max_rows: int, symbols: list[str] | None = None) -> pd.DataFrame:
@@ -245,6 +349,7 @@ class ParquetMinuteReader:
         more feasible than all companies over a short one (a 530-symbol dataset
         spanning years can be 250M+ rows; 50 symbols over the same years is
         roughly a tenth of that)."""
+        self._check_symbols(symbols)
         pieces: list[pd.DataFrame] = []
         count = 0
         # total is the memory-guard ceiling, not the actual row count for [start, end),
@@ -271,6 +376,197 @@ def _market_cap_bucket(value: pd.Series) -> pd.Series:
     return pd.cut(numeric, [-np.inf, 1e8, 1e9, 1e10, 1e11, np.inf], labels=labels).astype("string").fillna("Unknown")
 
 
+def compute_rsi(close: pd.Series, groups: pd.Series, window: int) -> pd.Series:
+    """Wilder's RSI within each group. Shared by the minute and daily models.
+
+    ``groups`` is what the indicator RESETS on, and it differs by model: the
+    minute model groups on series_id (company + trading date, so every session
+    warms up fresh), the daily model groups on company_id (history is
+    continuous across days, which is the entire point of that model). The maths
+    is identical, so it lives here rather than being written twice and drifting.
+    """
+    delta = close.groupby(groups, sort=False).diff()
+    gain = delta.clip(lower=0.0)
+    loss = (-delta).clip(lower=0.0)
+    alpha = 1.0 / window
+    smooth = lambda values: values.groupby(groups, sort=False).transform(
+        lambda s: s.ewm(alpha=alpha, adjust=False, min_periods=window).mean())
+    average_gain, average_loss = smooth(gain), smooth(loss)
+    relative_strength = average_gain / average_loss.replace(0.0, np.nan)
+    rsi = 100.0 - (100.0 / (1.0 + relative_strength))
+    # Two distinct zero-loss cases: an unbroken run of gains really is 100,
+    # but a FLAT series (no gains and no losses -- common in illiquid bars) has
+    # no directional strength at all and must read neutral, not overbought.
+    unbroken_gains = (average_loss == 0.0) & (average_gain > 0.0)
+    flat = (average_loss == 0.0) & (average_gain == 0.0)
+    return rsi.where(~unbroken_gains, 100.0).where(~flat, 50.0).fillna(50.0)
+
+
+def compute_macd(close: pd.Series, groups: pd.Series, fast: int, slow: int, signal: int,
+                 clip: float = 0.05) -> tuple[pd.Series, pd.Series, pd.Series]:
+    """MACD as a FRACTION of the slow EMA, plus its signal line and histogram.
+
+    Expressed as a ratio rather than an absolute spread because this corpus
+    spans roughly Rs.10 to Rs.100000 stocks and TimeSeriesDataSet scales the
+    reals with one globally-fitted scaler -- a raw MACD line would be dominated
+    by whichever companies happen to trade at the largest rupee prices.
+    """
+    ema = lambda span: close.groupby(groups, sort=False).transform(
+        lambda s: s.ewm(span=span, adjust=False).mean())
+    ema_fast, ema_slow = ema(fast), ema(slow)
+    macd = ((ema_fast - ema_slow) / ema_slow).clip(-clip, clip).fillna(0.0)
+    macd_signal = macd.groupby(groups, sort=False).transform(
+        lambda s: s.ewm(span=signal, adjust=False).mean()).fillna(0.0)
+    return macd, macd_signal, macd - macd_signal
+
+
+def ohlc_envelope_error(frame: pd.DataFrame) -> pd.Series:
+    """How far a bar's high/low envelope fails to contain its own open/close.
+
+    Returned as a FRACTION of the violated price, never absolute currency: two
+    paise is a rounding artifact on a Rs.30000 stock and a real break on a
+    Rs.8 one. Valid bars score 0.
+    """
+    body_low = frame[["open", "close"]].min(axis=1)
+    body_high = frame[["open", "close"]].max(axis=1)
+    low_error = (frame["low"] - body_low).clip(lower=0) / body_low.abs()
+    high_error = (body_high - frame["high"]).clip(lower=0) / body_high.abs()
+    # An inverted bar (high < low) shows up in both terms, so max() catches it.
+    return pd.concat([low_error, high_error], axis=1).max(axis=1).fillna(0.0)
+
+
+def repair_ohlc_envelope(frame: pd.DataFrame, tolerance: float) -> tuple[pd.DataFrame, dict]:
+    """Clamp near-miss OHLC envelopes; still refuse genuinely broken ones.
+
+    The repair itself is the standard one, and matches ``repair_ohlc.py``:
+    widen low/high just enough to contain the open and close. What is added
+    here is the TOLERANCE, because this project deliberately treats bad OHLC as
+    corruption rather than noise, and blanket-clamping would throw that guard
+    away.
+
+    Anything above ``tolerance`` is left to raise: a bar whose envelope misses
+    its body by tens of percent is not a rounding artifact, and silently
+    "fixing" it would manufacture a plausible-looking bar out of corrupt input
+    -- the failure mode this codebase is most careful to avoid.
+    """
+    if frame.empty:
+        return frame, {"repaired_bars": 0}
+    error = ohlc_envelope_error(frame)
+    broken = error > tolerance
+    if broken.any():
+        columns = ["company_id", "date", "open", "high", "low", "close"]
+        available = [name for name in columns if name in frame.columns]
+        sample = frame.loc[broken, available].head(5).to_dict("records")
+        raise DataValidationError(
+            f"{int(broken.sum())} bar(s) have an OHLC envelope missing their own open/close "
+            f"by more than {tolerance:.1%} (worst {error.max():.2%}) -- too large to be a feed "
+            f"artifact, so this is treated as corruption rather than repaired. Sample={sample}"
+        )
+    invalid = error > 0
+    if not invalid.any():
+        return frame, {"repaired_bars": 0}
+
+    data = frame.copy()
+    data.loc[invalid, "low"] = np.minimum.reduce([
+        data.loc[invalid, "low"], data.loc[invalid, "open"], data.loc[invalid, "close"]])
+    data.loc[invalid, "high"] = np.maximum.reduce([
+        data.loc[invalid, "high"], data.loc[invalid, "open"], data.loc[invalid, "close"]])
+    return data, {"repaired_bars": int(invalid.sum()), "worst_error": float(error.max())}
+
+
+def resolve_duplicate_bars(frame: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Collapse sessions that were ingested twice, keeping the coherent copy.
+
+    THE PROBLEM. 452 of 529 exported stocks carry two complete recordings of
+    2025-01-02 and 2026-01-02 -- every minute of those sessions appears twice,
+    with DIFFERENT prices. Left alone this is fatal rather than merely noisy:
+    prepare_minute_frame's continuity check sees a repeated time_idx and raises,
+    and build() responds by discarding the entire three-month chunk. One bad day
+    would cost a quarter of training data.
+
+    THE RULE. For each affected (company, day), the copies are scored on how
+    well they join the surrounding sessions:
+
+        |open / previous_close - 1|  +  |next_open / close - 1|
+
+    and the lower score wins. This is decided PER STOCK AND PER DAY on purpose.
+    The obvious shortcut -- "keep the higher prices" -- is wrong for 37% of
+    cases (327 of 879): in split- and bonus-adjusted names like BAJFINANCE and
+    BRITANNIA the continuous copy is the LOWER one, and a blanket rule would
+    silently substitute an unadjusted series for the real one.
+
+    Fallbacks, in order, when continuity cannot be judged (the duplicated day
+    sits at the edge of the chunk with no neighbour): prefer the copy with more
+    bars, then the first. Both are arbitrary but deterministic, and the report
+    records which rule fired so the choice is never invisible.
+
+    Returns the de-duplicated frame and a report. Nothing is written to the
+    source data -- the raw export keeps both copies.
+    """
+    if frame.empty:
+        return frame, {"duplicate_sessions": 0}
+    duplicated = frame.duplicated(["company_id", "date"], keep=False)
+    if not duplicated.any():
+        return frame, {"duplicate_sessions": 0}
+
+    data = frame.copy()
+    data["_day"] = data["date"].dt.normalize()
+    data["_copy"] = data.groupby(["company_id", "date"], sort=False).cumcount()
+
+    # Day-level bounds per company, computed from the FIRST copy only so the
+    # reference prices are not themselves contaminated by the duplicates.
+    clean = data[data["_copy"] == 0]
+    bounds = (clean.sort_values("date")
+              .groupby(["company_id", "_day"], sort=True)
+              .agg(day_open=("open", "first"), day_close=("close", "last")))
+
+    affected = data.loc[duplicated, ["company_id", "_day"]].drop_duplicates()
+    drop_index, decisions = [], []
+    for company, day in affected.itertuples(index=False):
+        try:
+            company_days = bounds.loc[company]
+        except KeyError:
+            continue
+        ordered = company_days.index.tolist()
+        position = ordered.index(day) if day in ordered else -1
+        previous_close = company_days.iloc[position - 1]["day_close"] if position > 0 else np.nan
+        next_open = (company_days.iloc[position + 1]["day_open"]
+                     if 0 <= position < len(ordered) - 1 else np.nan)
+
+        session = data[(data.company_id == company) & (data._day == day)]
+        scored = []
+        for copy_id, part in session.groupby("_copy", sort=True):
+            part = part.sort_values("date")
+            entry = abs(part["open"].iloc[0] / previous_close - 1) if previous_close == previous_close else np.nan
+            exit_ = abs(next_open / part["close"].iloc[-1] - 1) if next_open == next_open else np.nan
+            score = np.nan if (entry != entry and exit_ != exit_) else np.nansum([entry, exit_])
+            scored.append((copy_id, score, len(part), part.index))
+        if len(scored) < 2:
+            continue
+
+        usable = [row for row in scored if row[1] == row[1]]
+        if usable:
+            keep, rule = min(usable, key=lambda row: row[1])[0], "continuity"
+        else:
+            keep, rule = max(scored, key=lambda row: row[2])[0], "bar-count"
+        for copy_id, _score, _bars, index in scored:
+            if copy_id != keep:
+                drop_index.extend(index.tolist())
+        decisions.append({"company_id": company, "day": str(day.date()),
+                          "kept_copy": int(keep), "rule": rule,
+                          "copies": len(scored)})
+
+    resolved = data.drop(index=drop_index).drop(columns=["_day", "_copy"])
+    by_rule: Counter[str] = Counter(entry["rule"] for entry in decisions)
+    return resolved, {
+        "duplicate_sessions": len(decisions),
+        "rows_dropped": len(drop_index),
+        "resolved_by": dict(by_rule),
+        "companies": sorted({entry["company_id"] for entry in decisions}),
+        "days": sorted({entry["day"] for entry in decisions}),
+    }
+
+
 def _attach_technical_indicators(data: pd.DataFrame, config: DataConfig, grouped) -> None:
     """RSI, MACD and VWAP distance, in place. Causal and intra-session.
 
@@ -289,36 +585,12 @@ def _attach_technical_indicators(data: pd.DataFrame, config: DataConfig, grouped
     """
     series = data["series_id"]
 
-    # --- RSI (Wilder's smoothing: an EWM with alpha = 1/window) ---
-    delta = grouped.close.diff()
-    gain = delta.clip(lower=0.0)
-    loss = (-delta).clip(lower=0.0)
-    alpha = 1.0 / config.rsi_window
-    smooth = lambda values: values.groupby(series, sort=False).transform(
-        lambda s: s.ewm(alpha=alpha, adjust=False, min_periods=config.rsi_window).mean())
-    average_gain, average_loss = smooth(gain), smooth(loss)
-    # A zero average loss means an unbroken run of up-minutes -- RSI is 100
-    # there, but the division must not produce inf, so it routes through NaN
-    # and the fill below. 50 (neutral) covers the warm-up rows.
-    relative_strength = average_gain / average_loss.replace(0.0, np.nan)
-    rsi = 100.0 - (100.0 / (1.0 + relative_strength))
-    # Two separate zero-loss cases, and they are not the same thing: a run of
-    # pure gains is genuinely RSI 100, but a FLAT series (no gains and no
-    # losses -- common in illiquid minute bars where the price simply doesn't
-    # move) has no directional strength at all and must read neutral, not
-    # maximally overbought.
-    unbroken_gains = (average_loss == 0.0) & (average_gain > 0.0)
-    flat = (average_loss == 0.0) & (average_gain == 0.0)
-    data["rsi"] = rsi.where(~unbroken_gains, 100.0).where(~flat, 50.0).fillna(50.0)
-
-    # --- MACD, as a fraction of the slow EMA rather than an absolute spread ---
-    ema = lambda span: grouped.close.transform(lambda s: s.ewm(span=span, adjust=False).mean())
-    ema_fast, ema_slow = ema(config.macd_fast_window), ema(config.macd_slow_window)
-    macd = ((ema_fast - ema_slow) / ema_slow).clip(-0.05, 0.05).fillna(0.0)
-    data["macd"] = macd
-    data["macd_signal"] = macd.groupby(series, sort=False).transform(
-        lambda s: s.ewm(span=config.macd_signal_window, adjust=False).mean()).fillna(0.0)
-    data["macd_histogram"] = data["macd"] - data["macd_signal"]
+    # Grouped on series_id so every indicator warms up fresh at each session
+    # open -- the minute model must never carry state across the overnight gap.
+    data["rsi"] = compute_rsi(data["close"], series, config.rsi_window)
+    data["macd"], data["macd_signal"], data["macd_histogram"] = compute_macd(
+        data["close"], series, config.macd_fast_window, config.macd_slow_window,
+        config.macd_signal_window)
 
     # --- VWAP, expressed as the close's distance from it ---
     typical_price = (data.high + data.low + data.close) / 3.0
@@ -376,6 +648,12 @@ def prepare_minute_frame(frame: pd.DataFrame, config: DataConfig) -> pd.DataFram
     data = frame.copy()
     data["date"] = pd.to_datetime(data.date, errors="raise")
     data.sort_values(["company_id", "date"], inplace=True, kind="stable")
+    # Before anything derived is computed: a doubly-ingested session would
+    # otherwise reach the continuity check below as a repeated time_idx, raise,
+    # and cost the caller the whole chunk. Resolving here keeps the day.
+    data, _duplicate_report = resolve_duplicate_bars(data)
+    # Same rationale: a handful of artifact bars must not cost the whole chunk.
+    data, _ohlc_report = repair_ohlc_envelope(data, config.ohlc_repair_tolerance)
     for name in ("company_id", "symbol", "sector", "industry", "sub_industry", "exchange"):
         data[name] = _mlflow_safe_category(data[name])
     data["market_cap_bucket"] = _market_cap_bucket(data.market_cap)
@@ -386,8 +664,30 @@ def prepare_minute_frame(frame: pd.DataFrame, config: DataConfig) -> pd.DataFram
     data["minutes_to_close"] = config.session_close_minute - minute
     # allow_minutes_after_close lets the caller accept closing-auction bars (e.g.
     # a 15:30 bar when session_close_minute=15:29) without hard-failing ingestion.
-    if (data.minutes_since_open < 0).any() or (data.minutes_to_close < -(config.allow_minutes_after_close)).any():
-        raise DataValidationError("Rows outside configured session hours; configure boundaries rather than silently filtering")
+    #
+    # Out-of-session bars are DROPPED AND REPORTED rather than fatal. The
+    # original stance -- "configure boundaries rather than silently filtering"
+    # -- guards against a mis-set session window quietly discarding real data,
+    # and that guard is kept by the warning: nothing is silent. But raising
+    # here costs the CHUNK, not the row, and this corpus has 133,079 such bars
+    # (0.055%) spread over 489 of 529 stocks, clustered at 18:15-18:41 -- hours
+    # after the 15:30 close, so plainly not NSE equity session data. Aborting a
+    # 3.2M-row month over them means never training at all.
+    outside = ((data.minutes_since_open < 0) |
+               (data.minutes_to_close < -(config.allow_minutes_after_close)))
+    if outside.any():
+        offenders = data.loc[outside, "date"].dt.strftime("%H:%M")
+        warnings.warn(
+            f"Dropped {int(outside.sum()):,} of {len(data):,} rows outside the configured "
+            f"session {config.session_open_minute // 60:02d}:{config.session_open_minute % 60:02d}"
+            f"-{config.session_close_minute // 60:02d}:{config.session_close_minute % 60:02d} "
+            f"(times seen: {sorted(offenders.unique())[:6]}). If these are real trading hours, "
+            "widen session_open_minute/session_close_minute rather than accepting the loss.",
+            UserWarning, stacklevel=2,
+        )
+        data = data.loc[~outside].copy()
+        if data.empty:
+            raise DataValidationError("Every row fell outside the configured session hours")
     data["time_idx"] = data.minutes_since_open.astype(int)
     data["minute_of_day"] = data.minutes_since_open.astype(str)
     data["day_of_week"] = data.date.dt.dayofweek.astype(str)
@@ -407,6 +707,16 @@ def prepare_minute_frame(frame: pd.DataFrame, config: DataConfig) -> pd.DataFram
     )
     _attach_technical_indicators(data, config, grouped)
     _attach_cross_sectional(data, config)
+    # Intraday thresholds, an order of magnitude tighter than the daily model's:
+    # a 3% fast/slow SMA gap is a strong daily trend but never happens inside a
+    # single session, so reusing the daily defaults would collapse every minute
+    # bar into "sideways".
+    data["market_regime"] = classify_market_regime(
+        data["trend_strength"], data["rolling_volatility"], data["series_id"],
+        weak_trend=config.regime_trend_threshold,
+        strong_trend=config.regime_trend_threshold * 3.0,
+        volatility_window=config.regime_slow_window,
+    )
     # Vectorized continuity check: compute diff within each group simultaneously.
     # The first row of every group produces NaN (expected), so we only flag values
     # that are non-NaN and not equal to 1.  Much faster than a Python loop over groups
@@ -414,8 +724,34 @@ def prepare_minute_frame(frame: pd.DataFrame, config: DataConfig) -> pd.DataFram
     idx_diff = grouped["time_idx"].diff()
     bad = idx_diff.notna() & (idx_diff != 1)
     if bad.any():
-        bad_series = data.loc[bad, "series_id"].iloc[0]
-        raise DataValidationError(f"Missing/duplicate minute bar in {bad_series!r}; refusing to create false continuity")
+        # Drop the offending SESSIONS, not the whole frame.
+        #
+        # "Refusing to create false continuity" is the right instinct and is
+        # preserved exactly: a session with a hole is removed, never stitched.
+        # What changes is the blast radius. Raising here propagates to build(),
+        # which discards the entire month -- and since all 529 companies have
+        # gaps (6,278,519 of them corpus-wide), a single thinly-traded stock
+        # took out 3.2M rows of perfectly good data from every chunk. The first
+        # 35 chunks of a real run produced ZERO shards for exactly this reason.
+        #
+        # Dropping per session keeps the other ~528 companies' data for that
+        # month while discarding precisely the windows that cannot be trusted.
+        # filter_complete_sessions() already removes short sessions on the same
+        # principle, so this is consistent rather than novel.
+        broken_series = data.loc[bad, "series_id"].unique()
+        total_series = data["series_id"].nunique()
+        warnings.warn(
+            f"Dropped {len(broken_series):,} of {total_series:,} sessions with a missing or "
+            f"duplicate minute bar (e.g. {broken_series[0]!r}); the remaining sessions are "
+            "unaffected. Gaps are counted per company by validate() as minute_gaps_by_company.",
+            UserWarning, stacklevel=2,
+        )
+        data = data[~data["series_id"].isin(broken_series)].copy()
+        if data.empty:
+            raise DataValidationError(
+                f"Every one of the {total_series:,} sessions in this period has a missing or "
+                "duplicate minute bar; nothing is left to build from"
+            )
     return data
 
 
