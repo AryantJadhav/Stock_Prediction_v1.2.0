@@ -1,4 +1,4 @@
-# Branch A image -- self-contained, portable to a second machine.
+﻿# Branch A image -- self-contained, portable to a second machine.
 #
 # Pinned to a TensorFlow GPU image rather than installing CUDA by hand: the
 # image ships TF, CUDA and cuDNN as a tested set, which removes the class of
@@ -51,8 +51,8 @@ ENV DEBIAN_FRONTEND=noninteractive \
 # THE PASSWORD IS IN THE IMAGE. `docker history` and `docker inspect` show every
 # ENV to anyone who can pull, so this repository must stay PRIVATE on Docker
 # Hub, and the password must be rotated if it is ever made public.
-ENV BRANCH_A_MYSQL_HOST=host.docker.internal \
-    BRANCH_A_MYSQL_PORT=3307 \
+ENV BRANCH_A_MYSQL_HOST=127.0.0.1 \
+    BRANCH_A_MYSQL_PORT=3306 \
     BRANCH_A_MYSQL_DATABASE=stock_data \
     BRANCH_A_MYSQL_USER=root \
     BRANCH_A_MYSQL_PASSWORD=Madhura@2105
@@ -177,3 +177,5 @@ CMD ["python", "-m", "app.train_all", \
      "--cache", "memory", \
      "--cache-limit-gb", "20", \
      "--models-remote", "gdrive:branch-a/models"]
+
+

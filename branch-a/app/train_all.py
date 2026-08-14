@@ -70,6 +70,7 @@ import subprocess
 import sys
 import threading
 import time
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -77,6 +78,7 @@ from .artifacts import artifacts_root, ensure_directory
 from .env_config import apply_env_file
 
 DEFAULT_TIMEFRAMES = "3m,5m,15m,45m,1h,1d"
+COMPLETION_SCHEMA = "branch-a-model-completion-v1"
 
 # Set by the signal handler. Checked between models rather than acted on
 # immediately: killing a training subprocess mid-epoch would discard that
@@ -599,6 +601,79 @@ def run_stage(arguments: list[str], log: Log, timeout: int | None = None) -> boo
         return False
 
 
+def _remote_completion(remote: str, symbol: str, experiment: str,
+                       timeframes: list[str], epochs: int, max_rows: int) -> tuple[bool, str]:
+    """Return whether Drive proves this exact company run is complete."""
+    target = f"{remote.rstrip('/')}/{symbol}/complete.json"
+    result = subprocess.run(["rclone", "cat", target], capture_output=True,
+                            text=True, check=False)
+    if result.returncode != 0:
+        return False, "no verified completion record"
+    try:
+        record = json.loads(result.stdout)
+    except ValueError:
+        return False, "invalid completion record"
+    if record.get("schema") != COMPLETION_SCHEMA or record.get("status") != "complete":
+        return False, "completion record is not final"
+    if record.get("symbol") != symbol or record.get("experiment") != experiment:
+        return False, "completion record belongs to a different run"
+    try:
+        completed_epochs = int(record.get("epochs", 0))
+        completed_max_rows = int(record.get("max_rows", -1))
+    except (TypeError, ValueError):
+        return False, "completion record has invalid run settings"
+    if completed_epochs < epochs:
+        return False, "completion record has fewer epochs"
+    if completed_max_rows != max_rows:
+        return False, "completion record uses a different source-row limit"
+    outcomes = record.get("timeframes")
+    if not isinstance(outcomes, dict) or not all(frame in outcomes for frame in timeframes):
+        return False, "completion record does not cover all requested timeframes"
+    return True, "verified on Drive"
+
+
+def publish_completion(models_dir: Path, symbol: str, remote: str,
+                       experiment: str, timeframes: list[str], epochs: int,
+                       log: Log) -> bool:
+    """Publish the final marker only after every model has reached an outcome."""
+    outcomes: dict[str, dict] = {}
+    for frame in timeframes:
+        model_path = models_dir / f"{symbol}_{frame}.keras"
+        progress_path = model_path.with_name(model_path.stem + ".progress.json")
+        if not is_complete(model_path, epochs) or not progress_path.exists():
+            log(f"    [{symbol}] cannot publish completion: {frame} is not complete")
+            return False
+        try:
+            state = json.loads(progress_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            log(f"    [{symbol}] cannot publish completion: unreadable {progress_path.name}")
+            return False
+        outcomes[frame] = {"status": state.get("status"),
+                           "model": model_path.name if model_path.exists() else None,
+                           "progress": progress_path.name}
+
+    record = {"schema": COMPLETION_SCHEMA, "status": "complete",
+              "run_id": str(uuid.uuid4()),
+              "created_at": datetime.now(timezone.utc).isoformat(),
+              "symbol": symbol, "experiment": experiment, "epochs": epochs,
+              "timeframes": outcomes}
+    marker = models_dir / f"{symbol}_complete.json"
+    marker.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    target = f"{remote.rstrip('/')}/{symbol}/complete.json"
+    copied = subprocess.run(["rclone", "copyto", str(marker), target,
+                             "--retries", "3"], capture_output=True,
+                            text=True, check=False)
+    if copied.returncode != 0:
+        log(f"    [{symbol}] completion marker upload failed: "
+            f"{(copied.stderr or copied.stdout).strip()[-220:]}")
+        return False
+    verified, reason = _remote_completion(remote, symbol, experiment, timeframes, epochs, max_rows)
+    if not verified:
+        log(f"    [{symbol}] completion marker verification failed: {reason}")
+        return False
+    log(f"    [{symbol}] Drive completion verified")
+    return True
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -903,6 +978,10 @@ def main() -> int:
         uploaded = False
         if arguments.models_remote and complete and not _stopping:
             uploaded = upload_models(models_dir, symbol, arguments.models_remote, log)
+            if uploaded:
+                uploaded = publish_completion(models_dir, symbol, arguments.models_remote,
+                                              arguments.experiment, timeframes, arguments.epochs,
+                                              arguments.max_rows, log)
             if not uploaded:
                 log(f"    [{symbol}] keeping TFRecords - models are not safely off "
                     f"this machine yet")
@@ -940,6 +1019,18 @@ def main() -> int:
             return
 
         symbol = safe_name(company["symbol"])
+
+        # This runs before data_dir and before the builder. A valid completion
+        # marker means every requested timeframe was uploaded and verified.
+        # Missing, stale, or malformed markers never cause a skip.
+        if arguments.models_remote and not arguments.build_only:
+            remote_done, remote_reason = _remote_completion(
+                arguments.models_remote, symbol, arguments.experiment, timeframes,
+                arguments.epochs, arguments.max_rows)
+            if remote_done:
+                bump(skipped=len(timeframes))
+                log(f"[{index}/{len(companies)}] {symbol}: {remote_reason} - skip before TFRecords")
+                return
 
         # Present on the remote means done, even with nothing on this disk --
         # the resume path after upload-then-delete.
@@ -1172,3 +1263,7 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+
+
