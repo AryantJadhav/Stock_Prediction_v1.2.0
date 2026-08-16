@@ -38,6 +38,110 @@ def select_categorical_encoders(model: TemporalFusionTransformer, reader: "Parqu
     )
     return make_categorical_encoders(reader.categorical_manifest(symbols=symbols))
 
+
+def quantile_crossing_metrics(pred: np.ndarray, quantile_levels) -> dict:
+    """Measure quantile disorder BEFORE any sorting.
+
+    Nothing in the pinball loss forbids the 0.75 head from printing below the
+    0.5 head, so a TFT can emit unordered quantiles. The exporter sorts before
+    use, which is sound -- rearrangement cannot increase pinball loss
+    (Chernozhukov, Fernandez-Val & Galichon, 2010), so sorted estimates are
+    weakly better. But sorting also HIDES the disorder, and the disorder is the
+    honest signal about whether the model's uncertainty structure means
+    anything. So this is measured pre-sort, always.
+
+    ``median_forecast_change_rate`` is the one to watch: if sorting rewrites the
+    central forecast often, the sort is not a cosmetic repair.
+    """
+    pred = np.asarray(pred, dtype="float64")
+    if pred.ndim != 3:
+        raise ValueError(f"expected (samples, horizon, quantiles), got shape {pred.shape}")
+    if pred.shape[-1] != len(quantile_levels):
+        raise ValueError(f"{pred.shape[-1]} quantiles predicted, {len(quantile_levels)} configured")
+
+    diffs = np.diff(pred, axis=-1)
+    crossed = diffs < 0
+    forecasts_with_crossing = crossed.any(axis=-1)
+    scale = np.abs(pred[..., pred.shape[-1] // 2]) + 1e-9
+    relative = (np.abs(diffs) / scale[..., None])[crossed]
+
+    ordered = np.sort(pred, axis=-1)
+    shift = np.abs(ordered - pred)
+    median_index = pred.shape[-1] // 2
+
+    pairs = {}
+    for i in range(pred.shape[-1] - 1):
+        low, high = quantile_levels[i], quantile_levels[i + 1]
+        pairs[f"q{int(round(low*100)):02d}_to_q{int(round(high*100)):02d}"] = float(crossed[..., i].mean())
+
+    return {
+        "crossing_rate": float(crossed.mean()),
+        "forecasts_with_any_crossing": float(forecasts_with_crossing.mean()),
+        "median_crossing_magnitude_pct_of_median": float(np.median(relative) * 100) if relative.size else 0.0,
+        "median_forecast_change_rate": float(np.mean(shift[..., median_index] > 0)),
+        "mean_median_forecast_shift": float(shift[..., median_index].mean()),
+        "crossing_rate_by_quantile_pair": pairs,
+        "crossing_rate_by_horizon": [float(crossed[:, step, :].mean()) for step in range(pred.shape[1])],
+    }
+
+
+def horizon_metrics(pred: np.ndarray, actual: np.ndarray, naive: np.ndarray,
+                    quantile_levels, neutral_band: float = 0.0) -> list[dict]:
+    """Per-horizon accuracy, calibration, naive comparison and direction split.
+
+    The naive comparison is the metric that carries weight: beating persistence
+    is what distinguishes a model that learned something from one that learned
+    to echo the last price back.
+    """
+    pred = np.asarray(pred, dtype="float64")
+    levels = np.asarray(quantile_levels, dtype="float64")
+    locate = lambda q: int(np.argmin(np.abs(levels - q)))
+    median_i, low_i, high_i = locate(0.5), locate(0.1), locate(0.9)
+
+    rows = []
+    for step in range(pred.shape[1]):
+        median = pred[:, step, median_i]
+        lower, upper = pred[:, step, low_i], pred[:, step, high_i]
+        truth, base = actual[:, step], naive[:, step]
+        coverage = float(np.mean((truth >= lower) & (truth <= upper)))
+
+        mae = float(np.mean(np.abs(median - truth)))
+        naive_mae = float(np.mean(np.abs(base - truth)))
+        rmse = float(np.sqrt(np.mean((median - truth) ** 2)))
+        naive_rmse = float(np.sqrt(np.mean((base - truth) ** 2)))
+
+        # Direction is measured against the last observed price (the naive
+        # anchor), so "up" means up relative to where the series actually was.
+        predicted_move, true_move = median - base, truth - base
+        if neutral_band > 0:
+            threshold = neutral_band * np.abs(base)
+            predicted_side = np.sign(np.where(np.abs(predicted_move) <= threshold, 0.0, predicted_move))
+            true_side = np.sign(np.where(np.abs(true_move) <= threshold, 0.0, true_move))
+        else:
+            predicted_side, true_side = np.sign(predicted_move), np.sign(true_move)
+
+        direction = {}
+        for name, side in (("bullish", 1.0), ("bearish", -1.0), ("neutral", 0.0)):
+            selected = predicted_side == side
+            direction[f"{name}_predicted"] = int(selected.sum())
+            direction[f"{name}_precision"] = (float(np.mean(true_side[selected] == side))
+                                              if selected.any() else None)
+
+        rows.append({
+            "horizon": step + 1,
+            "mae": mae, "rmse": rmse,
+            "naive_mae": naive_mae, "naive_rmse": naive_rmse,
+            "mae_improvement_vs_naive": float((naive_mae - mae) / naive_mae) if naive_mae else None,
+            "rmse_improvement_vs_naive": float((naive_rmse - rmse) / naive_rmse) if naive_rmse else None,
+            "beats_naive": bool(mae < naive_mae),
+            "interval_80_coverage": coverage,
+            "interval_80_calibration_error": abs(coverage - 0.80),
+            "directional_accuracy": float(np.mean(predicted_side == true_side)),
+            **direction,
+        })
+    return rows
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", required=True); parser.add_argument("--as-of", required=True)
@@ -110,6 +214,11 @@ def main() -> None:
                "interval_80_coverage": coverage, "interval_80_calibration_error": abs(coverage - 0.80),
                "naive_mae": float(np.mean(np.abs(naive - actual))),
                "naive_rmse": float(np.sqrt(np.mean((naive - actual) ** 2))), "samples": int(actual.size)}
+    # Pre-sort quantile behaviour and the per-horizon breakdown. Measured on the
+    # raw prediction, before any monotonicity repair, so sorting downstream
+    # cannot disguise what the model actually emitted.
+    metrics["quantile_diagnostics"] = quantile_crossing_metrics(pred, quantiles)
+    metrics["by_horizon"] = horizon_metrics(pred, actual, naive, quantiles)
     (output / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     # Interpretability is saved as an artifact, not merely displayed in a notebook.
     raw, _ = model.predict(loader, mode="raw", return_x=True)

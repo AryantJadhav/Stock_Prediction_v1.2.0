@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/neulandlab.parquet",
+  "rows": 468688,
+  "rows_by_table": {
+    "neulandlab": 468688
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

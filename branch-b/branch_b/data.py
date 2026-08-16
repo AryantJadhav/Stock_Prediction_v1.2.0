@@ -44,7 +44,13 @@ OBSERVED_REALS = [
     # Cross-sectional context: how the market and this stock's sector are
     # moving at the same minute. See _attach_cross_sectional() for why these
     # are equal-weighted and what makes them frame-dependent.
-    "market_return", "sector_return", "relative_return",
+    "market_proxy_return", "sector_return", "relative_return",
+    # How many companies actually formed that context. Without these, a
+    # neutralised 0.0 proxy is indistinguishable from a genuinely flat market,
+    # and the model would learn "the market did not move" with full confidence
+    # on timestamps where there simply was no market to measure. Stocks legitimately
+    # have different end dates, so breadth varies over time by design.
+    "cross_section_breadth", "sector_breadth",
 ]
 RAW_COLUMNS = ["date", "open", "high", "low", "close", "volume", "company_id", "symbol", "exchange", "sector", "industry", "sub_industry", "market_cap"]
 
@@ -611,7 +617,10 @@ def _attach_cross_sectional(data: pd.DataFrame, config: DataConfig) -> None:
 
     * They are equal-weighted, not cap-weighted, because `company.market_cap`
       is entirely NULL in the source database. An equal-weighted mean of the
-      exported universe is a proxy for "the market", not the Nifty.
+      exported universe is a proxy for "the market", not the Nifty. The feature
+      is named ``market_proxy_return`` rather than ``market_return`` so that
+      nothing downstream can mistake it for a real index: no index data is
+      fetched, fabricated or implied anywhere in this pipeline.
     * They depend on WHICH companies are in the frame. Training on the full
       corpus and then evaluating on a handful of symbols would compute a
       different "market" from the same code -- a real train/serve skew. Rather
@@ -621,24 +630,30 @@ def _attach_cross_sectional(data: pd.DataFrame, config: DataConfig) -> None:
     """
     minute_groups = data.groupby("date", sort=False)["close_return"]
     breadth = minute_groups.transform("size")
-    market_return = minute_groups.transform("mean")
+    market_proxy_return = minute_groups.transform("mean")
     thin = breadth < config.min_companies_for_cross_section
     if thin.any():
         warnings.warn(
             f"{int(thin.sum()):,} of {len(data):,} rows have fewer than "
             f"{config.min_companies_for_cross_section} companies at their timestamp; "
-            "market_return/sector_return are neutralised to 0.0 there. This is expected "
+            "market_proxy_return/sector_return are neutralised to 0.0 there. This is expected "
             "for single-symbol runs and means these features carry no signal for them.",
             UserWarning, stacklevel=3,
         )
-    data["market_return"] = market_return.where(~thin, 0.0).fillna(0.0)
+    data["market_proxy_return"] = market_proxy_return.where(~thin, 0.0).fillna(0.0)
     # Sector membership is only ~82% populated (the rest are literally
     # "Unknown"), so the Unknown bucket behaves as its own pseudo-sector here.
     sector_groups = data.groupby(["sector", "date"], sort=False, observed=True)["close_return"]
     data["sector_return"] = sector_groups.transform("mean").where(~thin, 0.0).fillna(0.0)
+    # Breadth is recorded as a feature, not just used for the threshold test, so
+    # the model can tell a neutralised proxy from a real flat market. These are
+    # the TRUE counts, kept unneutralised: on a thin timestamp the proxy is 0.0
+    # and the breadth is small, which is exactly the pairing that disambiguates.
+    data["cross_section_breadth"] = breadth.astype("float32")
+    data["sector_breadth"] = sector_groups.transform("size").astype("float32")
     # How this stock is moving relative to the market -- the part of its return
     # that is not simply everything moving together.
-    data["relative_return"] = data["close_return"] - data["market_return"]
+    data["relative_return"] = data["close_return"] - data["market_proxy_return"]
 
 
 def prepare_minute_frame(frame: pd.DataFrame, config: DataConfig) -> pd.DataFrame:

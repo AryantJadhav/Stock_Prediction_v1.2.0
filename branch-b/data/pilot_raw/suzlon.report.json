@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/suzlon.parquet",
+  "rows": 555422,
+  "rows_by_table": {
+    "suzlon": 555422
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

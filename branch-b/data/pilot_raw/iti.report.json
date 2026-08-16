@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/iti.parquet",
+  "rows": 510224,
+  "rows_by_table": {
+    "iti": 510224
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

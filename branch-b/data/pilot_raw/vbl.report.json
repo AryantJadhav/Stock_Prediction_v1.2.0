@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/vbl.parquet",
+  "rows": 554403,
+  "rows_by_table": {
+    "vbl": 554403
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

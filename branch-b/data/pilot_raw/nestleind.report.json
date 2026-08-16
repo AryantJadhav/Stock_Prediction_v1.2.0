@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/nestleind.parquet",
+  "rows": 553578,
+  "rows_by_table": {
+    "nestleind": 553578
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

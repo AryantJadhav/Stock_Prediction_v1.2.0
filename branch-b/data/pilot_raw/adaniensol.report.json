@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/adaniensol.parquet",
+  "rows": 549586,
+  "rows_by_table": {
+    "adaniensol": 549586
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

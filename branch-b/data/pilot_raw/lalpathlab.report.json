@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/lalpathlab.parquet",
+  "rows": 554788,
+  "rows_by_table": {
+    "lalpathlab": 554788
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

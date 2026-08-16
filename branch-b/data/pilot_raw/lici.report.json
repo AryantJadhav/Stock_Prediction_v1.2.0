@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/lici.parquet",
+  "rows": 360612,
+  "rows_by_table": {
+    "lici": 360612
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

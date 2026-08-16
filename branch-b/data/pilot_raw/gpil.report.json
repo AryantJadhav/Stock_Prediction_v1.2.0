@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/gpil.parquet",
+  "rows": 506485,
+  "rows_by_table": {
+    "gpil": 506485
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

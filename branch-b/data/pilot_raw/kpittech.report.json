@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/kpittech.parquet",
+  "rows": 548450,
+  "rows_by_table": {
+    "kpittech": 548450
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

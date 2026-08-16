@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/adanigreen.parquet",
+  "rows": 556012,
+  "rows_by_table": {
+    "adanigreen": 556012
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/pcbl.parquet",
+  "rows": 550258,
+  "rows_by_table": {
+    "pcbl": 550258
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

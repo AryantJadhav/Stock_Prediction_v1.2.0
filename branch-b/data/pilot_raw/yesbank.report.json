@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/yesbank.parquet",
+  "rows": 557175,
+  "rows_by_table": {
+    "yesbank": 557175
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

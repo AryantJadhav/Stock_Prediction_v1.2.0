@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/360one_minute.parquet",
+  "rows": 468332,
+  "rows_by_table": {
+    "360one_minute": 468332
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

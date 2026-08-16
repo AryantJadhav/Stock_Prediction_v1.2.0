@@ -66,7 +66,12 @@ DAILY_OBSERVED_REALS = [
     "rsi", "macd", "macd_signal", "macd_histogram",
     # Only meaningful on daily bars -- see module docstring.
     "gap_return", "true_range",
-    "market_return", "sector_return", "relative_return",
+    "market_proxy_return", "sector_return", "relative_return",
+    # See data.py's OBSERVED_REALS: breadth disambiguates a neutralised 0.0
+    # proxy from a genuinely flat market. It matters more here than intraday,
+    # because stocks have different last dates by design, so the number of
+    # constituents on a trading day changes materially over the corpus.
+    "cross_section_breadth", "sector_breadth",
 ]
 
 # Aggregations that turn minute bars into one daily bar.
@@ -227,12 +232,17 @@ def _attach_daily_cross_sectional(data: pd.DataFrame, config: DailyConfig) -> No
         warnings.warn(
             f"{int(thin.sum()):,} of {len(data):,} daily rows have fewer than "
             f"{config.min_companies_for_cross_section} companies on their trading day; "
-            "market_return/sector_return are neutralised to 0.0 there.",
+            "market_proxy_return/sector_return are neutralised to 0.0 there.",
             UserWarning, stacklevel=3)
-    data["market_return"] = per_day.transform("mean").where(~thin, 0.0).fillna(0.0)
+    data["market_proxy_return"] = per_day.transform("mean").where(~thin, 0.0).fillna(0.0)
     sector_daily = data.groupby(["sector", "time_idx"], sort=False, observed=True)["close_return"]
     data["sector_return"] = sector_daily.transform("mean").where(~thin, 0.0).fillna(0.0)
-    data["relative_return"] = data["close_return"] - data["market_return"]
+    # True constituent counts, deliberately NOT neutralised -- pairing a 0.0
+    # proxy with a small breadth is what lets the model tell "no market data"
+    # from "market was flat".
+    data["cross_section_breadth"] = breadth.astype("float32")
+    data["sector_breadth"] = sector_daily.transform("size").astype("float32")
+    data["relative_return"] = data["close_return"] - data["market_proxy_return"]
 
 
 def daily_categorical_manifest(data: pd.DataFrame) -> dict[str, list[str]]:

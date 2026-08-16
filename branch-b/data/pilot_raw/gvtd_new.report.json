@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/gvtd_new.parquet",
+  "rows": 405098,
+  "rows_by_table": {
+    "gvtd_new": 405098
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

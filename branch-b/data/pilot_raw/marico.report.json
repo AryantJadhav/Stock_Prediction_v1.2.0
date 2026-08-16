@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/marico.parquet",
+  "rows": 557028,
+  "rows_by_table": {
+    "marico": 557028
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

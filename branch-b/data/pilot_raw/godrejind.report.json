@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/godrejind.parquet",
+  "rows": 507397,
+  "rows_by_table": {
+    "godrejind": 507397
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

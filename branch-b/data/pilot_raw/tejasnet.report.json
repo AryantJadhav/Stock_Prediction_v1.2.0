@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/tejasnet.parquet",
+  "rows": 520719,
+  "rows_by_table": {
+    "tejasnet": 520719
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

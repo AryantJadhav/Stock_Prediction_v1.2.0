@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/rpower.parquet",
+  "rows": 553967,
+  "rows_by_table": {
+    "rpower": 553967
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/arem_new.parquet",
+  "rows": 553000,
+  "rows_by_table": {
+    "arem_new": 553000
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

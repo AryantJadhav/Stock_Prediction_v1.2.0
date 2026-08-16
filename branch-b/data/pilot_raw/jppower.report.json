@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/jppower.parquet",
+  "rows": 536615,
+  "rows_by_table": {
+    "jppower": 536615
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

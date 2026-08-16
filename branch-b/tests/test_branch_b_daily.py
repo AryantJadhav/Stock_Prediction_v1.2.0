@@ -198,10 +198,10 @@ def test_cross_sectional_uses_the_shared_day_index(tmp_path: Path) -> None:
     result = prepare_daily_frame(pd.concat(frames, ignore_index=True), _config(tmp_path))
 
     expected = result.groupby("time_idx")["close_return"].mean()
-    np.testing.assert_allclose(result.groupby("time_idx")["market_return"].first(), expected)
+    np.testing.assert_allclose(result.groupby("time_idx")["market_proxy_return"].first(), expected)
     np.testing.assert_allclose(result["relative_return"],
-                               result["close_return"] - result["market_return"])
-    assert result.groupby("time_idx")["market_return"].nunique().eq(1).all()
+                               result["close_return"] - result["market_proxy_return"])
+    assert result.groupby("time_idx")["market_proxy_return"].nunique().eq(1).all()
 
 
 def test_thin_universe_neutralises_daily_cross_section(tmp_path: Path) -> None:
@@ -210,7 +210,7 @@ def test_thin_universe_neutralises_daily_cross_section(tmp_path: Path) -> None:
     frames = [_daily_history(f"co{i:02d}", 20, seed=i) for i in range(3)]
     with pytest.warns(UserWarning, match="fewer than"):
         result = prepare_daily_frame(pd.concat(frames, ignore_index=True), _config(tmp_path))
-    assert (result["market_return"] == 0.0).all()
+    assert (result["market_proxy_return"] == 0.0).all()
     assert (result["sector_return"] == 0.0).all()
 
 

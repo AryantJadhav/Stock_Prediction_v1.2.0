@@ -184,7 +184,8 @@ def safe_name(symbol: str) -> str:
     return "".join(character if character.isalnum() else "_" for character in symbol.upper())
 
 
-def is_complete(model_path: Path, epochs: int) -> bool:
+def is_complete(model_path: Path, epochs: int,
+                remote_files: set[str] | None = None) -> bool:
     """True when there is nothing left to do for this model.
 
     Two ways that can be true.
@@ -211,7 +212,8 @@ def is_complete(model_path: Path, epochs: int) -> bool:
         return False
     if state.get("status") == "skipped-insufficient-data":
         return True
-    if not model_path.exists():
+    model_exists = model_path.exists() or (remote_files is not None and model_path.name in remote_files)
+    if not model_exists:
         return False
     return state.get("status") == "complete" and int(state.get("completed_epochs", 0)) >= epochs
 
@@ -632,15 +634,37 @@ def _remote_completion(remote: str, symbol: str, experiment: str,
     return True, "verified on Drive"
 
 
+def get_remote_company_files(remote: str, symbol: str) -> set[str]:
+    """Return filenames present in remote/<symbol>/ directory."""
+    target = f"{remote.rstrip('/')}/{symbol}"
+    result = subprocess.run(["rclone", "lsf", target, "--files-only"],
+                            capture_output=True, text=True, check=False)
+    if result.returncode != 0:
+        return set()
+    return {line.strip() for line in result.stdout.splitlines() if line.strip()}
+
+
+def sync_remote_progress_files(remote: str, symbol: str, models_dir: Path) -> bool:
+    """Copy remote .progress.json files for symbol to local models_dir."""
+    target = f"{remote.rstrip('/')}/{symbol}"
+    models_dir.mkdir(parents=True, exist_ok=True)
+    result = subprocess.run(
+        ["rclone", "copy", target, str(models_dir),
+         "--include", f"{symbol}_*.progress.json", "--retries", "2"],
+        capture_output=True, text=True, check=False)
+    return result.returncode == 0
+
+
 def publish_completion(models_dir: Path, symbol: str, remote: str,
                        experiment: str, timeframes: list[str], epochs: int,
-                       log: Log) -> bool:
+                       max_rows: int, log: Log,
+                       remote_files: set[str] | None = None) -> bool:
     """Publish the final marker only after every model has reached an outcome."""
     outcomes: dict[str, dict] = {}
     for frame in timeframes:
         model_path = models_dir / f"{symbol}_{frame}.keras"
         progress_path = model_path.with_name(model_path.stem + ".progress.json")
-        if not is_complete(model_path, epochs) or not progress_path.exists():
+        if not is_complete(model_path, epochs, remote_files) or not progress_path.exists():
             log(f"    [{symbol}] cannot publish completion: {frame} is not complete")
             return False
         try:
@@ -648,14 +672,16 @@ def publish_completion(models_dir: Path, symbol: str, remote: str,
         except (OSError, ValueError):
             log(f"    [{symbol}] cannot publish completion: unreadable {progress_path.name}")
             return False
+        has_model = model_path.exists() or (remote_files is not None and model_path.name in remote_files)
         outcomes[frame] = {"status": state.get("status"),
-                           "model": model_path.name if model_path.exists() else None,
+                           "model": model_path.name if has_model else None,
                            "progress": progress_path.name}
 
     record = {"schema": COMPLETION_SCHEMA, "status": "complete",
               "run_id": str(uuid.uuid4()),
               "created_at": datetime.now(timezone.utc).isoformat(),
               "symbol": symbol, "experiment": experiment, "epochs": epochs,
+              "max_rows": max_rows,
               "timeframes": outcomes}
     marker = models_dir / f"{symbol}_complete.json"
     marker.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -910,7 +936,8 @@ def main() -> int:
             f"~{remaining / 3600:.1f}h remaining at this rate")
 
     def train_company(index: int, company: dict, symbol: str,
-                      data_dir: Path, outstanding: list[str]) -> None:
+                      data_dir: Path, outstanding: list[str],
+                      remote_files: set[str] | None = None) -> None:
         """Train one company's models, then release its dataset.
 
         Shared by both paths -- data built locally, and data pulled from a
@@ -960,7 +987,7 @@ def main() -> int:
         # genuinely nothing left to do for this company. `reclaim` re-checks the
         # same condition independently -- deliberate duplication, because the
         # cost of being wrong is deleting data a resume needed.
-        complete = all(is_complete(models_dir / f"{symbol}_{frame}.keras", arguments.epochs)
+        complete = all(is_complete(models_dir / f"{symbol}_{frame}.keras", arguments.epochs, remote_files)
                        or not list(data_dir.glob(f"timeframe={frame}/**/split=train/*.tfrecord.gz"))
                        for frame in timeframes)
 
@@ -981,7 +1008,7 @@ def main() -> int:
             if uploaded:
                 uploaded = publish_completion(models_dir, symbol, arguments.models_remote,
                                               arguments.experiment, timeframes, arguments.epochs,
-                                              arguments.max_rows, log)
+                                              arguments.max_rows, log, remote_files)
             if not uploaded:
                 log(f"    [{symbol}] keeping TFRecords - models are not safely off "
                     f"this machine yet")
@@ -1023,6 +1050,7 @@ def main() -> int:
         # This runs before data_dir and before the builder. A valid completion
         # marker means every requested timeframe was uploaded and verified.
         # Missing, stale, or malformed markers never cause a skip.
+        remote_files = set()
         if arguments.models_remote and not arguments.build_only:
             remote_done, remote_reason = _remote_completion(
                 arguments.models_remote, symbol, arguments.experiment, timeframes,
@@ -1031,6 +1059,13 @@ def main() -> int:
                 bump(skipped=len(timeframes))
                 log(f"[{index}/{len(companies)}] {symbol}: {remote_reason} - skip before TFRecords")
                 return
+
+            # Company-level completion marker is missing or incomplete.
+            # Inspect per-timeframe remote artifacts to avoid rebuilding/retraining
+            # already finished timeframes.
+            remote_files = get_remote_company_files(arguments.models_remote, symbol)
+            if remote_files:
+                sync_remote_progress_files(arguments.models_remote, symbol, models_dir)
 
         # Present on the remote means done, even with nothing on this disk --
         # the resume path after upload-then-delete.
@@ -1076,10 +1111,14 @@ def main() -> int:
         else:
             outstanding = [frame for frame in timeframes
                            if not is_complete(models_dir / f"{symbol}_{frame}.keras",
-                                              arguments.epochs)]
+                                              arguments.epochs, remote_files)]
         if not outstanding:
             bump(skipped=len(timeframes))
             log(f"[{index}/{len(companies)}] {symbol}: all {len(timeframes)} models complete - skip")
+            if arguments.models_remote and not _stopping:
+                publish_completion(models_dir, symbol, arguments.models_remote,
+                                   arguments.experiment, timeframes, arguments.epochs,
+                                   arguments.max_rows, log, remote_files)
             # Also catches companies finished before --cleanup was in use, so
             # adding the flag to an in-progress run reclaims the earlier ones too.
             if arguments.cleanup:
@@ -1112,7 +1151,7 @@ def main() -> int:
                     bump(failed=len(outstanding))
                     return
 
-            train_company(index, company, symbol, data_dir, outstanding)
+            train_company(index, company, symbol, data_dir, outstanding, remote_files)
             return
 
         # In build-only mode each timeframe is built by its own invocation and
@@ -1188,7 +1227,7 @@ def main() -> int:
             bump(failed=len(outstanding))
             return
 
-        train_company(index, company, symbol, data_dir, outstanding)
+        train_company(index, company, symbol, data_dir, outstanding, remote_files)
 
     # --- drive the companies ------------------------------------------------
     #

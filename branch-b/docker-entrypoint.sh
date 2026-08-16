@@ -16,6 +16,9 @@ set -euo pipefail
 DATA_DIR="/branch-b/data/parquet_stocks"
 SHARDS_DIR="/branch-b/artifacts/shards"
 MODEL_OUTPUT="/branch-b/artifacts/models/tft.ckpt"
+# The daily (multi-day) half of Branch B -- see stages 3/4 at the end.
+DAILY_CORPUS="/branch-b/data/daily_bars.parquet"
+DAILY_MODEL_OUTPUT="/branch-b/artifacts/models/tft_daily.ckpt"
 TODAY="$(date -u +%F)"
 
 echo "======================================================================"
@@ -81,6 +84,34 @@ python -m branch_b.train_sharded \
     --output "${MODEL_OUTPUT}" \
     --epochs "${BRANCH_B_EPOCHS:-10}" \
     --batch-size "${BRANCH_B_BATCH_SIZE:-128}"
+
+# --- Stages 3 and 4: the DAILY model ------------------------------------------
+#
+# Branch B is two models, not one. The intraday model above cannot cross a
+# session close by construction (its series is company+trading-date), so
+# multi-day trend, momentum, volatility change and regime transition are
+# unreachable for it. The daily model covers exactly that span. Both are
+# trained here so neither can drift into being unused library code.
+#
+# Set BRANCH_B_SKIP_DAILY=1 to train only the intraday model.
+if [ "${BRANCH_B_SKIP_DAILY:-0}" = "1" ]; then
+    echo "[daily] BRANCH_B_SKIP_DAILY=1 - skipping the multi-day model"
+else
+    echo "[daily] building daily corpus -> ${DAILY_CORPUS}"
+    python -m branch_b.build_daily \
+        --data "${DATA_DIR}" \
+        --output "${DAILY_CORPUS}"
+
+    echo "[daily] training -> ${DAILY_MODEL_OUTPUT}"
+    python -m branch_b.train_daily \
+        --data "${DAILY_CORPUS}" \
+        --output "${DAILY_MODEL_OUTPUT}" \
+        --encoder-days "${BRANCH_B_DAILY_ENCODER_DAYS:-90}" \
+        --horizon-days "${BRANCH_B_DAILY_HORIZON_DAYS:-10}" \
+        --embargo-days "${BRANCH_B_DAILY_EMBARGO_DAYS:-5}" \
+        --epochs "${BRANCH_B_DAILY_EPOCHS:-20}" \
+        --batch-size "${BRANCH_B_DAILY_BATCH_SIZE:-64}"
+fi
 
 echo "======================================================================"
 echo "branch-b pipeline finished"

@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/eternal.parquet",
+  "rows": 435803,
+  "rows_by_table": {
+    "eternal": 435803
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

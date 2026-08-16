@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/dcmshriram.parquet",
+  "rows": 472391,
+  "rows_by_table": {
+    "dcmshriram": 472391
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

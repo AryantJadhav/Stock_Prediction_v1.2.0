@@ -110,6 +110,11 @@ def main() -> None:
     parser.add_argument("--mlflow-uri", default=None)
     parser.add_argument("--experiment", default="branch-b-strategic-tft-sharded")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--precision", default=None,
+                        help="Lightning precision. Defaults to ModelConfig.precision (32-true). "
+                             "Do NOT use 16-mixed: fp16 overflows on raw NSE prices and "
+                             "pytorch-forecasting then hands Lightning a constant loss with no "
+                             "gradient. 'bf16-mixed' is the safe fast option.")
     args = parser.parse_args()
 
     if torch.cuda.is_available():
@@ -136,6 +141,7 @@ def main() -> None:
         batch_size=args.batch_size, gradient_accumulation=args.accumulate_grad_batches,
         max_epochs=1, num_workers=args.num_workers, output_dir=args.output.parent,
         **({"learning_rate": args.learning_rate} if args.learning_rate is not None else {}),
+        **({"precision": args.precision} if args.precision else {}),
     )
 
     vocabulary_path = args.shards / "categorical_manifest.json"
@@ -193,7 +199,7 @@ def main() -> None:
             trainer = Trainer(
                 accelerator="auto", devices=1, max_epochs=1,
                 accumulate_grad_batches=model_config.gradient_accumulation, gradient_clip_val=0.1,
-                precision="16-mixed" if torch.cuda.is_available() else "32-true",
+                precision=model_config.precision if torch.cuda.is_available() else "32-true",
                 logger=MLFlowLogger(experiment_name=args.experiment, tracking_uri=tracking_uri,
                                     run_name=f"epoch{epoch}_{shard.stem}"),
                 callbacks=[saver], log_every_n_steps=model_config.log_every_n_steps,

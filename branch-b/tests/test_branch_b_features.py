@@ -175,13 +175,13 @@ def test_cross_sectional_returns_match_independent_means(tmp_path: Path) -> None
     result = prepare_minute_frame(_wide_universe(30, 40), _make_config(tmp_path))
 
     expected_market = result.groupby("date")["close_return"].mean()
-    np.testing.assert_allclose(result.groupby("date")["market_return"].first(), expected_market)
+    np.testing.assert_allclose(result.groupby("date")["market_proxy_return"].first(), expected_market)
     expected_sector = result.groupby(["sector", "date"])["close_return"].mean()
     np.testing.assert_allclose(result.groupby(["sector", "date"])["sector_return"].first(), expected_sector)
     np.testing.assert_allclose(result["relative_return"],
-                               result["close_return"] - result["market_return"])
+                               result["close_return"] - result["market_proxy_return"])
     # Every company in a given minute sees the same market.
-    assert result.groupby("date")["market_return"].nunique().eq(1).all()
+    assert result.groupby("date")["market_proxy_return"].nunique().eq(1).all()
     # After the opening bar (where every close_return is 0) sectors must diverge.
     after_open = result[result["time_idx"] > 0]
     assert after_open.groupby("date")["sector_return"].nunique().eq(3).all()
@@ -195,7 +195,7 @@ def test_thin_universe_neutralises_cross_section_with_warning(tmp_path: Path) ->
 
     with pytest.warns(UserWarning, match="fewer than"):
         result = prepare_minute_frame(_wide_universe(3, 40), _make_config(tmp_path))
-    assert (result["market_return"] == 0.0).all()
+    assert (result["market_proxy_return"] == 0.0).all()
     assert (result["sector_return"] == 0.0).all()
 
 
@@ -228,7 +228,7 @@ def test_new_features_are_registered_for_the_model() -> None:
     from branch_b import data as data_module
 
     for feature in ("rsi", "macd", "macd_signal", "macd_histogram", "vwap_distance",
-                    "market_return", "sector_return", "relative_return"):
+                    "market_proxy_return", "sector_return", "relative_return"):
         assert feature in data_module.OBSERVED_REALS, f"{feature} not registered"
     assert "days_to_monthly_expiry" in data_module.KNOWN_REALS
     assert "is_monthly_expiry_day" in data_module.KNOWN_CATEGORICALS

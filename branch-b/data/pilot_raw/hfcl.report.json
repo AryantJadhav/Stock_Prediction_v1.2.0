@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/hfcl.parquet",
+  "rows": 547730,
+  "rows_by_table": {
+    "hfcl": 547730
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

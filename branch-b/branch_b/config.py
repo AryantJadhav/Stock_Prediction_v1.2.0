@@ -4,6 +4,46 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 
+# Which reporting horizons are valid for each timeframe Branch B trains on.
+#
+# A horizon is only meaningful in the UNITS of the model that produced it, and
+# only if it falls inside that model's forecast length. "60" means 60 minutes to
+# the intraday model and 60 TRADING DAYS to the daily one -- roughly three
+# months -- which is why these are not interchangeable and must never be
+# hardcoded in a shared place.
+#
+#   minute : one step = one minute, forecast length 60  -> 15/30/45/60 minutes
+#   daily  : one step = one trading day, forecast length 10 -> 1/2/5/10 days
+#
+# validate_horizons() is the single gate; both the feature export and any future
+# timeframe must go through it rather than trusting a literal.
+TIMEFRAMES: dict[str, dict] = {
+    "minute": {"unit": "minutes", "forecast_length": 60, "horizons": (15, 30, 45, 60)},
+    "daily": {"unit": "trading days", "forecast_length": 10, "horizons": (1, 2, 5, 10)},
+}
+
+
+def validate_horizons(timeframe: str, horizons, forecast_length: int | None = None) -> list[int]:
+    """Reject horizons that are meaningless for the model that produced them.
+
+    Asking for minute 90 of a 60-minute forecast, or day 30 of a 10-day one, is
+    a silent nonsense otherwise: the caller gets whatever the last step happened
+    to be, labelled with a horizon that never existed.
+    """
+    if timeframe not in TIMEFRAMES:
+        raise ValueError(f"unknown timeframe {timeframe!r}; expected one of {sorted(TIMEFRAMES)}")
+    spec = TIMEFRAMES[timeframe]
+    limit = forecast_length if forecast_length is not None else spec["forecast_length"]
+    horizons = [int(h) for h in horizons]
+    invalid = [h for h in horizons if h < 1 or h > limit]
+    if invalid:
+        raise ValueError(
+            f"horizons {invalid} are outside the {timeframe} model's {limit}-step forecast "
+            f"(unit: {spec['unit']}). Valid range is 1..{limit}."
+        )
+    return sorted(set(horizons))
+
+
 @dataclass(frozen=True)
 class DataConfig:
     """Window settings are in NSE trading minutes, never calendar days."""
@@ -125,5 +165,16 @@ class ModelConfig:
     max_epochs: int = 20
     num_workers: int = 4
     early_stopping_patience: int = 5
+    # NOT "16-mixed". fp16 tops out at 65504, and this model regresses raw NSE
+    # prices reaching ~Rs.100000, so intermediate activations overflow to inf.
+    # pytorch-forecasting then replaces the non-finite loss with the CONSTANT
+    # 1e9 ("Loss is not finite. Resetting it to 1e9"), which carries no grad_fn,
+    # and Lightning dies on backward with "element 0 of tensors does not require
+    # grad". Measured on shard chunk-00030: fp16 detaches at batch 1 regardless
+    # of mask_bias, while 32-true runs clean and the loss descends 870 -> 652
+    # over 25 steps. "bf16-mixed" also avoids the overflow (same exponent range
+    # as fp32, ~1.5 GB peak) and is the faster option if throughput matters more
+    # than the last bit of mantissa precision.
+    precision: str = "32-true"
     log_every_n_steps: int = 25
     output_dir: Path = field(default_factory=lambda: Path("artifacts"))

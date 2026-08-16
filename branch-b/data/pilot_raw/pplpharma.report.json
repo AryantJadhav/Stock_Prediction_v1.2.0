@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/pplpharma.parquet",
+  "rows": 320428,
+  "rows_by_table": {
+    "pplpharma": 320428
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

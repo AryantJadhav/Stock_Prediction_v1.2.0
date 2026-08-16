@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/nmdc.parquet",
+  "rows": 557114,
+  "rows_by_table": {
+    "nmdc": 557114
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

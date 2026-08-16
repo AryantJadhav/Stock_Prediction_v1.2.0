@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/tatachem.parquet",
+  "rows": 556787,
+  "rows_by_table": {
+    "tatachem": 556787
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

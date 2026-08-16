@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/akzoindia.parquet",
+  "rows": 378662,
+  "rows_by_table": {
+    "akzoindia": 378662
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

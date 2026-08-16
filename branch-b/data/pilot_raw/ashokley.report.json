@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/ashokley.parquet",
+  "rows": 557186,
+  "rows_by_table": {
+    "ashokley": 557186
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

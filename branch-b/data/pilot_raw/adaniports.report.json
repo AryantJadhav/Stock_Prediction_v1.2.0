@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/adaniports.parquet",
+  "rows": 557104,
+  "rows_by_table": {
+    "adaniports": 557104
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}

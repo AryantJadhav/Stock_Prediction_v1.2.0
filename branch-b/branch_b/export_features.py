@@ -112,6 +112,46 @@ def direction_probabilities(quantile_values: np.ndarray, quantile_levels: np.nda
     return {"bear": probability_bear, "neutral": probability_neutral, "bull": probability_bull}
 
 
+class StrategicEmbedding:
+    """Capture the TFT's final hidden representation as a dense vector.
+
+    ``pre_output_gate_norm`` is the last layer before the quantile head, so its
+    output is everything the model has concluded about the sequence, just before
+    that conclusion is collapsed into five numbers. Mean-pooling over the
+    forecast steps gives one fixed-width vector per forecast origin.
+
+    This is the "strategic latent embedding" an assembler can consume alongside
+    the explicit forecasts: it carries the structure the quantiles cannot
+    express -- which variables mattered, what regime the encoder inferred --
+    without committing to an interpretation of it here.
+
+    Attached by hook rather than by editing the model so a checkpoint trained
+    before this existed still works unchanged.
+    """
+
+    def __init__(self, model):
+        self.captured: list = []
+        target = getattr(model, "pre_output_gate_norm", None)
+        if target is None:
+            raise AttributeError(
+                "checkpoint has no pre_output_gate_norm layer; the embedding hook "
+                "targets pytorch-forecasting's TFT and this model is a different shape"
+            )
+        self._handle = target.register_forward_hook(self._capture)
+
+    def _capture(self, _module, _inputs, output):
+        tensor = output[0] if isinstance(output, tuple) else output
+        # (batch, decoder_steps, hidden) -> (batch, hidden)
+        self.captured.append(tensor.detach().float().mean(dim=1).cpu())
+
+    def stack(self):
+        import torch
+        return torch.cat(self.captured, dim=0).numpy() if self.captured else None
+
+    def close(self):
+        self._handle.remove()
+
+
 def _resolve_prediction(result):
     """Read (output, x, index) from predict() across pytorch-forecasting shapes.
 
@@ -185,6 +225,13 @@ def build_feature_rows(quantiles_array: np.ndarray, reference: np.ndarray, index
             # Rs.20 stock and a Rs.20000 one.
             "expected_return": median / reference - 1.0,
             "interval_80_width": (high - low) / reference,
+            # Explicit VOLATILITY FORECAST, not just an interval width. The
+            # 10th-90th span of a normal covers 2 * 1.2816 sigma, so dividing by
+            # that recovers an implied per-horizon sigma of RETURNS. Stated as a
+            # normal approximation on purpose: the model's predictive
+            # distribution is only known at five points, so this is a summary of
+            # its own uncertainty, not a realised-volatility measurement.
+            "forecast_volatility": (high - low) / (2 * 1.2816) / reference,
             "probability_bear": probabilities["bear"],
             "probability_neutral": probabilities["neutral"],
             "probability_bull": probabilities["bull"],
@@ -257,7 +304,7 @@ def main() -> None:
     parser.add_argument("--num-workers", type=int, default=4)
     parser.add_argument("--max-rows", type=int, default=2_000_000)
     parser.add_argument("--symbols", default=None,
-                        help="Comma-separated tickers. NOTE: market_return/sector_return are "
+                        help="Comma-separated tickers. NOTE: market_proxy_return/sector_return are "
                              "cross-sectional, so restricting the universe here changes those "
                              "features relative to training -- prefer the full universe.")
     parser.add_argument("--macro-vix-csv", default=None)

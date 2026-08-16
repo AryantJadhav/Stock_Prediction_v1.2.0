@@ -1,0 +1,9 @@
+{
+  "output": "/branch-b/data/parquet_stocks/mm.parquet",
+  "rows": 537959,
+  "rows_by_table": {
+    "mm": 537959
+  },
+  "source_timezone": "Asia/Kolkata",
+  "metadata_source": "company table"
+}
