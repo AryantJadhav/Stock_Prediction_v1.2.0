@@ -34,6 +34,9 @@ KNOWN_CATEGORICALS = ["minute_of_day", "day_of_week", "is_session_open", *covari
 # replaced: existing checkpoints carry an encoder fitted on its vocabulary, and
 # silently changing the values under that name would remap embedding rows.
 UNKNOWN_CATEGORICALS = ["price_regime", "market_regime"]
+# Categoricals that are ALSO GroupNormalizer groups. These must not carry a nan
+# slot -- see make_categorical_encoders() for what happens when they do.
+GROUP_ID_CATEGORICALS = frozenset({"company_id"})
 KNOWN_REALS = ["time_idx", "minutes_since_open", "minutes_to_close", *covariates.CALENDAR_KNOWN_REALS]
 OBSERVED_REALS = [
     "open", "high", "low", "close", "volume", "close_return", "rolling_volatility", "trend_strength",
@@ -771,9 +774,18 @@ def prepare_minute_frame(frame: pd.DataFrame, config: DataConfig) -> pd.DataFram
 
 
 def make_categorical_encoders(manifest: dict[str, list[str]]) -> dict[str, NaNLabelEncoder]:
+    """Vocabulary encoders, with NO nan slot on the GroupNormalizer's group id.
+
+    company_id is the group the target is normalised by. A reserved nan slot at
+    code 0 shifts every real company up by one, while GroupNormalizer looks its
+    scale table up by the unshifted position -- so each company gets the
+    PRECEDING company's centre and scale, and the model trains against a target
+    normalised by an unrelated stock. See make_daily_encoders() for the measured
+    effect (correlation -0.01 with the slot, 0.99 without).
+    """
     encoders: dict[str, NaNLabelEncoder] = {}
     for feature in STATIC_CATEGORICALS + KNOWN_CATEGORICALS + UNKNOWN_CATEGORICALS:
-        encoder = NaNLabelEncoder(add_nan=True)
+        encoder = NaNLabelEncoder(add_nan=feature not in GROUP_ID_CATEGORICALS)
         encoder.fit(pd.Series(manifest[feature], dtype="string"))
         encoders[feature] = encoder
     return encoders

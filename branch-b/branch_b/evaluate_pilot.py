@@ -50,7 +50,13 @@ def main() -> None:
     model = TemporalFusionTransformer.load_from_checkpoint(args.checkpoint, map_location="cpu").eval()
     quantiles = list(getattr(model.loss, "quantiles", None) or ModelConfig().quantiles)
     with torch.no_grad():
-        prediction, x = model.predict(loader, mode="quantiles", return_x=True)
+        # predict(return_x=True) returns a Prediction NAMEDTUPLE (output, x, index,
+        # decoder_lengths, y) in pytorch-forecasting 1.x -- unpacking it into two
+        # names raises "too many values to unpack". Read the fields by name, and
+        # keep the 2-tuple path so an older release still works.
+        result = model.predict(loader, mode="quantiles", return_x=True)
+    prediction = result.output if hasattr(result, "output") else result[0]
+    x = result.x if hasattr(result, "x") else result[1]
 
     to_numpy = lambda v: v.detach().cpu().numpy() if hasattr(v, "detach") else np.asarray(v)
     pred = to_numpy(prediction).astype("float64")

@@ -58,6 +58,9 @@ DAILY_TARGET = "close"
 DAILY_STATIC_CATEGORICALS = ["company_id", "symbol", "sector", "industry",
                              "sub_industry", "exchange", "market_cap_bucket"]
 DAILY_KNOWN_CATEGORICALS = ["day_of_week", "month", "is_rbi_policy_day", "is_monthly_expiry_day"]
+# Categoricals that are ALSO GroupNormalizer groups. These must not carry a nan
+# slot -- see make_daily_encoders() for what happens when they do.
+DAILY_GROUP_IDS = frozenset({"company_id"})
 DAILY_UNKNOWN_CATEGORICALS = ["price_regime", "market_regime"]
 DAILY_KNOWN_REALS = ["time_idx", "days_to_next_rbi_policy", "days_to_monthly_expiry"]
 DAILY_OBSERVED_REALS = [
@@ -261,9 +264,24 @@ def daily_categorical_manifest(data: pd.DataFrame) -> dict[str, list[str]]:
 
 
 def make_daily_encoders(manifest: dict[str, list[str]]) -> dict[str, NaNLabelEncoder]:
+    """Vocabulary encoders, with NO nan slot on the GroupNormalizer's group id.
+
+    company_id is both a categorical and the group the target is normalised by.
+    add_nan=True reserves code 0 for "unknown", shifting every real company up by
+    one -- but GroupNormalizer indexes its scale table by the unshifted position,
+    so every company silently receives the PRECEDING company's centre and scale.
+    Measured on the pilot corpus: corr(scale centre, the series' own price) was
+    -0.01 with the nan slot and 0.99 without it. The model then trains against a
+    target normalised by an unrelated stock's price level, which is fatal and
+    completely silent.
+
+    A group id can never legitimately be NaN -- every window belongs to a known
+    company -- so the slot buys nothing. An unseen company now raises instead of
+    being mapped to a meaningless scale, which is the better failure.
+    """
     encoders: dict[str, NaNLabelEncoder] = {}
     for feature in DAILY_STATIC_CATEGORICALS + DAILY_KNOWN_CATEGORICALS + DAILY_UNKNOWN_CATEGORICALS:
-        encoder = NaNLabelEncoder(add_nan=True)
+        encoder = NaNLabelEncoder(add_nan=feature not in DAILY_GROUP_IDS)
         encoder.fit(pd.Series(manifest[feature], dtype="string"))
         encoders[feature] = encoder
     return encoders

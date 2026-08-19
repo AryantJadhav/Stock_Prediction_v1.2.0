@@ -100,6 +100,9 @@ def main() -> None:
                              "strongly autocorrelated, so a validation window starting the "
                              "morning after training ends is not really out-of-sample.")
     parser.add_argument("--epochs", type=int, default=20)
+    parser.add_argument("--patience", type=int, default=None,
+                        help="Early-stopping patience. Defaults to ModelConfig's value, so "
+                             "omitting it reproduces the previous behaviour exactly.")
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--num-workers", type=int, default=4)
     parser.add_argument("--learning-rate", type=float, default=None)
@@ -153,9 +156,14 @@ def main() -> None:
     model = make_tft(training, model_config)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     tracking_uri = args.mlflow_uri or f"sqlite:///{(args.output.parent / 'mlflow.db').resolve().as_posix()}"
+    # save_last writes an extra "last.ckpt" alongside the best one. The best
+    # checkpoint is what you deploy; the last one is what you RESUME from, and
+    # they are rarely the same epoch. A multi-hour run on a laptop gets
+    # interrupted -- a sleep/standby suspends WSL2 and the container is
+    # SIGKILLed -- so without this an interruption costs the whole run.
     saver = ModelCheckpoint(dirpath=args.output.parent, filename=args.output.stem,
                             save_top_k=1, monitor="val_loss", mode="min",
-                            enable_version_counter=False)
+                            save_last=True, enable_version_counter=False)
     trainer = Trainer(
         accelerator="auto", devices=1, max_epochs=args.epochs, max_steps=args.max_steps,
         accumulate_grad_batches=model_config.gradient_accumulation, gradient_clip_val=0.1,
@@ -165,8 +173,10 @@ def main() -> None:
         # run, leaving val_loss unlogged. Without this the callback raises and
         # kills the run at epoch end, which makes short smoke tests impossible.
         # Full runs always log val_loss, so this changes nothing in production.
-        callbacks=[saver, EarlyStopping(monitor="val_loss", mode="min", strict=False,
-                                        patience=model_config.early_stopping_patience)],
+        callbacks=[saver, EarlyStopping(
+            monitor="val_loss", mode="min", strict=False,
+            patience=args.patience if args.patience is not None
+            else model_config.early_stopping_patience)],
         log_every_n_steps=model_config.log_every_n_steps, enable_model_summary=False,
     )
     trainer.fit(model, train_dataloaders=train_loader, val_dataloaders=val_loader)
@@ -176,6 +186,9 @@ def main() -> None:
         "encoder_days": args.encoder_days, "horizon_days": args.horizon_days,
         "precision": model_config.precision,
         "quantiles": list(model_config.quantiles),
+        "early_stopping_patience": (args.patience if args.patience is not None
+                                    else model_config.early_stopping_patience),
+        "max_epochs": args.epochs,
         "split": split_report,
         "windows": {"train": len(training), "validation": len(validation)},
         "val_loss": float(trainer.callback_metrics["val_loss"])

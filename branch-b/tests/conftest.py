@@ -7,9 +7,18 @@ never hit the real packages.
 """
 from __future__ import annotations
 
+import importlib.util
 import sys
 import types
 from unittest.mock import MagicMock
+
+# Prefer the REAL library wherever it is installed (the Docker image has it).
+# Stubs let the data-layer tests run on a bare host, but some behaviour can only
+# be verified against the real thing -- notably that GroupNormalizer scales each
+# series by its own price level, which a stub cannot model. Without this check
+# the setdefault() calls below would shadow a perfectly good installation and
+# those tests could never run anywhere.
+HAS_REAL_PYTORCH_FORECASTING = importlib.util.find_spec("pytorch_forecasting") is not None
 
 
 def _make_stub(name: str) -> types.ModuleType:
@@ -56,16 +65,17 @@ pf_data.GroupNormalizer = _FakeGroupNormalizer
 pf.TemporalFusionTransformer = _FakeTFT
 pf.data = pf_data
 
-sys.modules.setdefault("pytorch_forecasting", pf)
-sys.modules.setdefault("pytorch_forecasting.data", pf_data)
-sys.modules.setdefault("pytorch_forecasting.models", pf_models)
-sys.modules.setdefault(
-    "pytorch_forecasting.models.temporal_fusion_transformer", pf_models_tft
-)
-sys.modules.setdefault(
-    "pytorch_forecasting.models.temporal_fusion_transformer.tuning",
-    pf_models_tft_tuning,
-)
+if not HAS_REAL_PYTORCH_FORECASTING:
+    sys.modules.setdefault("pytorch_forecasting", pf)
+    sys.modules.setdefault("pytorch_forecasting.data", pf_data)
+    sys.modules.setdefault("pytorch_forecasting.models", pf_models)
+    sys.modules.setdefault(
+        "pytorch_forecasting.models.temporal_fusion_transformer", pf_models_tft
+    )
+    sys.modules.setdefault(
+        "pytorch_forecasting.models.temporal_fusion_transformer.tuning",
+        pf_models_tft_tuning,
+    )
 
 # ---------------------------------------------------------------------------
 # torch / lightning stubs (imported transitively by some branch_b modules)
@@ -76,4 +86,12 @@ for _name in ("torch", "lightning", "lightning.pytorch",
               "optuna_integration.pytorch_lightning",
               "matplotlib", "matplotlib.pyplot",
               "sklearn", "sklearn.preprocessing"):
-    sys.modules.setdefault(_name, _make_stub(_name))
+    # Stub only what is genuinely absent. setdefault() alone would insert a stub
+    # ahead of a real, installed package that simply had not been imported yet,
+    # which would break every test that needs real tensors.
+    try:
+        _present = importlib.util.find_spec(_name) is not None
+    except (ImportError, ValueError):
+        _present = False
+    if not _present:
+        sys.modules.setdefault(_name, _make_stub(_name))

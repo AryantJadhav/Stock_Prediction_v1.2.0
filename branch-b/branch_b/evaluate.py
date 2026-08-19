@@ -189,7 +189,12 @@ def main() -> None:
     # returning (samples, horizon) -- so the [..., i] indexing below would have been
     # selecting a HORIZON STEP while calling it a quantile. mode="quantiles" keeps
     # the axis these metrics are actually about.
-    prediction, x = model.predict(loader, mode="quantiles", return_x=True)
+    # Returns a Prediction NAMEDTUPLE (output, x, index, decoder_lengths, y) in
+    # pytorch-forecasting 1.x, so a two-name unpack raises "too many values to
+    # unpack". The getattr path keeps an older 2-tuple release working.
+    result = model.predict(loader, mode="quantiles", return_x=True)
+    prediction = result.output if hasattr(result, "output") else result[0]
+    x = result.x if hasattr(result, "x") else result[1]
     pred, actual = _array(prediction), _array(x["decoder_target"])
     # Quantile positions are read from the CHECKPOINT's own loss, not assumed.
     # These used to be hardcoded as [0]/[1]/[2], which silently pointed at the
