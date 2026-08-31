@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/concor.parquet",
-  "rows": 556780,
-  "rows_by_table": {
-    "concor": 556780
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

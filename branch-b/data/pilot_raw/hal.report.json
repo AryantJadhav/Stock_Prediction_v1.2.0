@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/hal.parquet",
-  "rows": 551442,
-  "rows_by_table": {
-    "hal": 551442
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

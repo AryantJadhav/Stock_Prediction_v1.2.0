@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/emamiltd.parquet",
-  "rows": 545186,
-  "rows_by_table": {
-    "emamiltd": 545186
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

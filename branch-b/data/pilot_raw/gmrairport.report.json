@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/gmrairport.parquet",
-  "rows": 556265,
-  "rows_by_table": {
-    "gmrairport": 556265
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

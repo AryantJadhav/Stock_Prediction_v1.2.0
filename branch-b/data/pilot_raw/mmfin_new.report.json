@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/mmfin_new.parquet",
-  "rows": 552617,
-  "rows_by_table": {
-    "mmfin_new": 552617
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

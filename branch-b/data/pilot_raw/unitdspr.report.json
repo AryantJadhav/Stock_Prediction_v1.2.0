@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/unitdspr.parquet",
-  "rows": 557124,
-  "rows_by_table": {
-    "unitdspr": 557124
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

@@ -1,0 +1,10 @@
+{
+  "test_rows": 380756,
+  "selected_features": [
+    "cross_sectional_percentile"
+  ],
+  "buy_signals": 22044,
+  "sell_signals": 349380,
+  "hold_signals": 9332,
+  "mean_lot_scale": 0.04069035276567596
+}

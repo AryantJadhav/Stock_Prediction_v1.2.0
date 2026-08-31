@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/cgpower.parquet",
-  "rows": 540100,
-  "rows_by_table": {
-    "cgpower": 540100
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

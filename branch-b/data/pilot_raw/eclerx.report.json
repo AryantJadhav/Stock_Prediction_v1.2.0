@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/eclerx.parquet",
-  "rows": 506711,
-  "rows_by_table": {
-    "eclerx": 506711
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

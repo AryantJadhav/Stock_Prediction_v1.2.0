@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  branch-c-train:
+    image: aryant050/branch-c:tlstm-v1
+    build:
+      context: .
+      dockerfile: Dockerfile
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts:rw
+      - ./configs:/app/configs:ro
+    command: ["train", "--config", "/app/configs/tlstm.yaml", "--data-root", "/app/data", "--output-dir", "/app/artifacts"]
+
+  branch-c-eval:
+    image: aryant050/branch-c:tlstm-v1
+    volumes:
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts:rw
+    command: ["evaluate", "--checkpoint", "/app/artifacts/tlstm_prod_v1/model.ckpt", "--output-dir", "/app/artifacts/evaluation"]

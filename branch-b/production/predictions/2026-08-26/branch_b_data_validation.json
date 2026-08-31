@@ -1,0 +1,14 @@
+{
+  "status": "PASSED",
+  "validation_timestamp": "2026-08-27T14:28:53.632719+00:00",
+  "total_input_rows": 679676,
+  "total_input_companies": 529,
+  "date_range": [
+    "2020-01-06 00:00:00",
+    "2026-08-04 00:00:00"
+  ],
+  "issues": [],
+  "warnings": [
+    "11 companies have < 100 days of history and will be excluded"
+  ]
+}

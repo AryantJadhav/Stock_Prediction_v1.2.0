@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/castrolind.parquet",
-  "rows": 552841,
-  "rows_by_table": {
-    "castrolind": 552841
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

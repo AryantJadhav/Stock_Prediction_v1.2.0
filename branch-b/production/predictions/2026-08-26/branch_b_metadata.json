@@ -1,0 +1,75 @@
+{
+  "model_version": "518-relative-v1",
+  "feature_version": "v1.2.0",
+  "model_path": "/app/artifacts_518_relative_return/model_518_relative.ckpt",
+  "data_path": "/app/data/full_daily_corpus.parquet",
+  "output_path": "/app/production/predictions/2026-08-26/branch_b_predictions.parquet",
+  "model_checksum": "313729366140844fbdc6fd02ab113527393878171acb752e88d7a0cb8a43ff10",
+  "dataset_checksum": "c94348d8aefdc7d7e6eeb770230e57e7b8a7b039fc32ffbd8be939cee6d3145c",
+  "inference_timestamp": "2026-08-27T14:36:13.864543+00:00",
+  "inference_duration_seconds": 440.4237823486328,
+  "device_used": "cuda",
+  "eligible_stocks_count": 518,
+  "excluded_stocks_count": 11,
+  "total_stocks_reported": 529,
+  "coverage": {
+    "served": 518,
+    "insufficient_history": 11,
+    "reasons": {
+      "alkylamine": "INSUFFICIENT_HISTORY: 12 daily bars available, 100 required (encoder 90 + horizon 10)",
+      "emmvee": "INSUFFICIENT_HISTORY: 86 daily bars available, 100 required (encoder 90 + horizon 10)",
+      "groww": "INSUFFICIENT_HISTORY: 90 daily bars available, 100 required (encoder 90 + horizon 10)",
+      "iciciamc": "INSUFFICIENT_HISTORY: 63 daily bars available, 100 required (encoder 90 + horizon 10)",
+      "lenskart": "INSUFFICIENT_HISTORY: 92 daily bars available, 100 required (encoder 90 + horizon 10)",
+      "meesho": "INSUFFICIENT_HISTORY: 70 daily bars available, 100 required (encoder 90 + horizon 10)",
+      "pinelabs": "INSUFFICIENT_HISTORY: 88 daily bars available, 100 required (encoder 90 + horizon 10)",
+      "piramalfin": "INSUFFICIENT_HISTORY: 93 daily bars available, 100 required (encoder 90 + horizon 10)",
+      "pwl": "INSUFFICIENT_HISTORY: 86 daily bars available, 100 required (encoder 90 + horizon 10)",
+      "tennind": "INSUFFICIENT_HISTORY: 85 daily bars available, 100 required (encoder 90 + horizon 10)",
+      "tmcv": "INSUFFICIENT_HISTORY: 90 daily bars available, 100 required (encoder 90 + horizon 10)"
+    }
+  },
+  "total_prediction_rows": 2249560,
+  "horizons": [
+    "h1",
+    "h2",
+    "h5",
+    "h10"
+  ],
+  "quantiles": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "data_validation": {
+    "status": "PASSED",
+    "validation_timestamp": "2026-08-27T14:28:53.632719+00:00",
+    "total_input_rows": 679676,
+    "total_input_companies": 529,
+    "date_range": [
+      "2020-01-06 00:00:00",
+      "2026-08-04 00:00:00"
+    ],
+    "issues": [],
+    "warnings": [
+      "11 companies have < 100 days of history and will be excluded"
+    ]
+  },
+  "quantile_validation": {
+    "total_prediction_points": 5623790,
+    "nan_count": 0,
+    "inf_count": 0,
+    "quantile_crossing_count": 5445,
+    "quantile_crossing_pct": 0.024205206808931342,
+    "quantiles_evaluated": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "is_valid": true
+  }
+}

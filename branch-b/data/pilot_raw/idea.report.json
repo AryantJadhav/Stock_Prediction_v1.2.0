@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/idea.parquet",
-  "rows": 556707,
-  "rows_by_table": {
-    "idea": 556707
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/zyduslife.parquet",
-  "rows": 557031,
-  "rows_by_table": {
-    "zyduslife": 557031
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

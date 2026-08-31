@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/ntpc.parquet",
-  "rows": 557176,
-  "rows_by_table": {
-    "ntpc": 557176
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

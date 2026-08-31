@@ -1,0 +1,26 @@
+# .dockerignore for Branch C
+data/
+artifacts/
+*.parquet
+*.csv
+*.ckpt
+*.pt
+*.pth
+*.log
+*.tmp
+*.meta.json
+.git/
+.github/
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+secrets.*
+*.ps1

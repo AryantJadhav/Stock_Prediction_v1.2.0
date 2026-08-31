@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/ioc.parquet",
-  "rows": 557179,
-  "rows_by_table": {
-    "ioc": 557179
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

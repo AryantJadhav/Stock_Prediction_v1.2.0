@@ -1,0 +1,16 @@
+{
+  "mean_10d_spread_pct": 0.2465069692013147,
+  "t_stat_overlapping": 1.4620945113465997,
+  "t_stat_adjusted": 0.4623548810286155,
+  "n_dates": 418,
+  "annual_gross_pct": 6.211975623873131,
+  "turnover_per_rebalance": 0.33305617147080563,
+  "annual_net_10bps_pct": 4.53337251966027,
+  "sharpe_10bps": 0.26198669795275026,
+  "annual_net_25bps_pct": 2.01546786334098,
+  "sharpe_25bps": 0.11647526605339688,
+  "annual_net_50bps_pct": -2.1810398971911704,
+  "sharpe_50bps": -0.12604378711219205,
+  "annual_net_75bps_pct": -6.37754765772332,
+  "sharpe_75bps": -0.368562840277781
+}

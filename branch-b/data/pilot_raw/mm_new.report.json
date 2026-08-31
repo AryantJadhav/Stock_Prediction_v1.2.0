@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/mm_new.parquet",
-  "rows": 553330,
-  "rows_by_table": {
-    "mm_new": 553330
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

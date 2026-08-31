@@ -1,0 +1,52 @@
+experiment_name: single_lstm_baseline
+data:
+  data_root: ./data
+  output_root: ./artifacts
+  min_bars_per_stock: 50000
+features:
+  use_ohlcv: true
+  use_log_return: true
+  use_range_pct: true
+  use_volume_change: true
+  use_close_to_vwap: true
+  use_rsi: true
+  rsi_period: 14
+  use_macd: true
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+sequences:
+  seq_1d: 120
+splits:
+  train_start: '2020-04-01'
+  train_end: '2024-06-30'
+  embargo_days: 10
+  val_start: '2024-07-15'
+  val_end: '2025-06-30'
+  test_start: '2025-07-15'
+  test_end: '2026-04-08'
+model:
+  encoder_input_dim: 12
+  encoder_hidden_dim: 128
+  encoder_num_layers: 2
+  encoder_dropout: 0.2
+  encoder_bidirectional: false
+  head_hidden_dims:
+  - 128
+  - 64
+  head_dropout: 0.3
+  output_dim: 1
+training:
+  seed: 42
+  batch_size: 256
+  learning_rate: 0.001
+  weight_decay: 1.0e-05
+  max_epochs: 50
+  patience: 10
+  gradient_clip: 1.0
+  num_workers: 4
+  pin_memory: true
+  mixed_precision: true
+  forecast_horizon_days: 5
+  checkpoint_metric: val_ic
+  checkpoint_mode: max

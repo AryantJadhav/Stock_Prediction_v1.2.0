@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/latentview.parquet",
-  "rows": 394070,
-  "rows_by_table": {
-    "latentview": 394070
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

@@ -1,9 +1,0 @@
-{
-  "output": "data/branch_b_adanient.parquet",
-  "rows": 557068,
-  "rows_by_table": {
-    "adanient": 557068
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_defaults": "NSE and Unknown"
-}

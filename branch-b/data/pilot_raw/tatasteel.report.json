@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/tatasteel.parquet",
-  "rows": 557180,
-  "rows_by_table": {
-    "tatasteel": 557180
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

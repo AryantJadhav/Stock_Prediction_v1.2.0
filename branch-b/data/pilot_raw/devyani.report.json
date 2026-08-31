@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/devyani.parquet",
-  "rows": 428121,
-  "rows_by_table": {
-    "devyani": 428121
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

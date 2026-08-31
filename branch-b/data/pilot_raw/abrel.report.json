@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/abrel.parquet",
-  "rows": 539766,
-  "rows_by_table": {
-    "abrel": 539766
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

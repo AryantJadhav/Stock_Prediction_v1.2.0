@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/canbk.parquet",
-  "rows": 557035,
-  "rows_by_table": {
-    "canbk": 557035
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}

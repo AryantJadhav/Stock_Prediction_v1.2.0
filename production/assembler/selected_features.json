@@ -1,0 +1,9 @@
+{
+  "selected_features": [
+    "cross_sectional_percentile"
+  ],
+  "feature_count": 1,
+  "random_seed": 42,
+  "generations": 25,
+  "population_size": 50
+}

@@ -1,9 +1,0 @@
-{
-  "output": "/branch-b/data/parquet_stocks/tmpv.parquet",
-  "rows": 557134,
-  "rows_by_table": {
-    "tmpv": 557134
-  },
-  "source_timezone": "Asia/Kolkata",
-  "metadata_source": "company table"
-}
