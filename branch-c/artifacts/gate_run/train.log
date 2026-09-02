@@ -1,0 +1,54 @@
+2026-09-02 05:47:19,196 [INFO] branch_c: Loading and indexing 529 stocks from data...
+2026-09-02 05:47:19,196 [INFO] branch_c: Using memmapped feature cache: cache/features/6bc1d508b01427af
+Indexing multi-timeframe stocks:   0%|          | 0/529 [00:00<?, ?it/s]Indexing multi-timeframe stocks:   4%|▍         | 22/529 [00:00<00:02, 219.87it/s]Indexing multi-timeframe stocks:  10%|▉         | 51/529 [00:00<00:01, 255.28it/s]Indexing multi-timeframe stocks:  15%|█▍        | 77/529 [00:00<00:02, 209.69it/s]Indexing multi-timeframe stocks:  20%|█▉        | 104/529 [00:00<00:01, 227.99it/s]Indexing multi-timeframe stocks:  24%|██▍       | 129/529 [00:00<00:01, 233.96it/s]Indexing multi-timeframe stocks:  29%|██▉       | 155/529 [00:00<00:01, 241.40it/s]Indexing multi-timeframe stocks:  35%|███▍      | 183/529 [00:00<00:01, 250.87it/s]Indexing multi-timeframe stocks:  40%|███▉      | 209/529 [00:00<00:01, 252.94it/s]Indexing multi-timeframe stocks:  44%|████▍     | 235/529 [00:01<00:01, 222.65it/s]Indexing multi-timeframe stocks:  49%|████▉     | 261/529 [00:01<00:01, 232.55it/s]Indexing multi-timeframe stocks:  55%|█████▍    | 289/529 [00:01<00:00, 245.63it/s]Indexing multi-timeframe stocks:  60%|█████▉    | 317/529 [00:01<00:00, 253.18it/s]Indexing multi-timeframe stocks:  65%|██████▌   | 344/529 [00:01<00:00, 255.49it/s]Indexing multi-timeframe stocks:  70%|██████▉   | 370/529 [00:01<00:00, 220.82it/s]Indexing multi-timeframe stocks:  75%|███████▌  | 399/529 [00:01<00:00, 236.96it/s]Indexing multi-timeframe stocks:  81%|████████  | 427/529 [00:01<00:00, 246.14it/s]Indexing multi-timeframe stocks:  86%|████████▌ | 454/529 [00:01<00:00, 252.57it/s]Indexing multi-timeframe stocks:  91%|█████████ | 482/529 [00:01<00:00, 260.30it/s]Indexing multi-timeframe stocks:  96%|█████████▌| 509/529 [00:02<00:00, 226.03it/s]Indexing multi-timeframe stocks: 100%|██████████| 529/529 [00:02<00:00, 238.68it/s]
+2026-09-02 05:47:21,413 [INFO] branch_c: Indexed samples: Train=459842 | Val=117996 | Test=89340 (Total: 667178)
+2026-09-02 05:47:21,483 [INFO] branch_c: Initializing model: tlstm_prod_v1 (type=tlstm)
+/home/Aryant050/Stock_Predictor/branch-c/branch_c/training/trainer.py:63: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  self.scaler = torch.cuda.amp.GradScaler(enabled=self.use_amp)
+Model parameters: 2,525,636
+Trainer configured on cuda. Starting GPU training loop...
+2026-09-02 05:47:22,210 [INFO] branch_c.training.trainer: Starting Branch C training on cuda (epochs=50, batch_size=256)
+/home/Aryant050/Stock_Predictor/branch-c/branch_c/training/trainer.py:81: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=self.use_amp):
+/home/Aryant050/Stock_Predictor/branch-c/branch_c/training/trainer.py:135: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=self.use_amp):
+2026-09-02 05:48:28,929 [INFO] branch_c.training.trainer: Epoch 01 | Loss: 0.2380 | Val MAE: 0.0446 | Val IC: 0.0764 | Val DirAcc: 45.37%
+2026-09-02 05:49:35,427 [INFO] branch_c.training.trainer: Epoch 02 | Loss: 0.2339 | Val MAE: 0.0446 | Val IC: 0.0559 | Val DirAcc: 46.86%
+2026-09-02 05:50:42,009 [INFO] branch_c.training.trainer: Epoch 03 | Loss: 0.2307 | Val MAE: 0.0453 | Val IC: 0.0718 | Val DirAcc: 47.84%
+2026-09-02 05:51:48,744 [INFO] branch_c.training.trainer: Epoch 04 | Loss: 0.2283 | Val MAE: 0.0451 | Val IC: 0.0632 | Val DirAcc: 47.16%
+2026-09-02 05:52:55,408 [INFO] branch_c.training.trainer: Epoch 05 | Loss: 0.2266 | Val MAE: 0.0454 | Val IC: 0.0430 | Val DirAcc: 47.54%
+2026-09-02 05:54:02,055 [INFO] branch_c.training.trainer: Epoch 06 | Loss: 0.2241 | Val MAE: 0.0463 | Val IC: 0.0847 | Val DirAcc: 48.48%
+2026-09-02 05:55:09,093 [INFO] branch_c.training.trainer: Epoch 07 | Loss: 0.2224 | Val MAE: 0.0468 | Val IC: 0.0709 | Val DirAcc: 47.94%
+2026-09-02 05:56:16,756 [INFO] branch_c.training.trainer: Epoch 08 | Loss: 0.2206 | Val MAE: 0.0463 | Val IC: 0.0787 | Val DirAcc: 48.16%
+2026-09-02 05:57:23,648 [INFO] branch_c.training.trainer: Epoch 09 | Loss: 0.2188 | Val MAE: 0.0470 | Val IC: 0.0732 | Val DirAcc: 48.02%
+2026-09-02 05:58:30,491 [INFO] branch_c.training.trainer: Epoch 10 | Loss: 0.2167 | Val MAE: 0.0462 | Val IC: 0.0764 | Val DirAcc: 48.15%
+2026-09-02 05:59:37,115 [INFO] branch_c.training.trainer: Epoch 11 | Loss: 0.2129 | Val MAE: 0.0492 | Val IC: 0.0577 | Val DirAcc: 47.37%
+2026-09-02 06:00:43,759 [INFO] branch_c.training.trainer: Epoch 12 | Loss: 0.2104 | Val MAE: 0.0500 | Val IC: 0.0631 | Val DirAcc: 47.86%
+2026-09-02 06:01:50,433 [INFO] branch_c.training.trainer: Epoch 13 | Loss: 0.2081 | Val MAE: 0.0491 | Val IC: 0.0513 | Val DirAcc: 47.46%
+2026-09-02 06:02:56,943 [INFO] branch_c.training.trainer: Epoch 14 | Loss: 0.2059 | Val MAE: 0.0504 | Val IC: 0.0469 | Val DirAcc: 47.40%
+2026-09-02 06:04:03,685 [INFO] branch_c.training.trainer: Epoch 15 | Loss: 0.2020 | Val MAE: 0.0503 | Val IC: 0.0498 | Val DirAcc: 47.52%
+2026-09-02 06:05:10,289 [INFO] branch_c.training.trainer: Epoch 16 | Loss: 0.1999 | Val MAE: 0.0512 | Val IC: 0.0482 | Val DirAcc: 47.34%
+2026-09-02 06:05:10,289 [INFO] branch_c.training.trainer: Early stopping triggered at epoch 16
+
+============================================================
+Branch C Training Complete!
+Epochs trained: 16
+Best Validation Metric (val_ic): 0.0847
+Saved Checkpoint: artifacts/gate_run/tlstm_prod_v1/model.ckpt
+Model SHA256: a4b3327110fae8be184a8c20c9f878c9174db64060c03991caea077e27aa6a31
+============================================================
+
+2026-09-02 06:05:10,289 [INFO] branch_c: Evaluating best checkpoint on untouched TEST set...
+
+Test Evaluation Results:
+  mae: 0.042213209045265786
+  rmse: 0.0669341175701666
+  directional_accuracy_pct: 49.64741437206179
+  pearson_r: 0.020040599867860838
+  rank_ic: -0.02141719147284121
+  ic_ir: 0.007807534302040712
+  ic_t_stat: 0.10930548022856998
+  pct_positive_ic_days: 44.38775510204081
+  top_bottom_quintile_spread: 0.0022610651904673004
+  sample_count: 89340
+  mean_memory_similarity: 0.14517025649547577

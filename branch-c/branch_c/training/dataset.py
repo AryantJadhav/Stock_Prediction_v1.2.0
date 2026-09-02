@@ -10,12 +10,37 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional, Tuple
 
 import bisect
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
 from torch.utils.data import Dataset, DataLoader
 
 from branch_c.config import TIMEFRAMES, SequenceConfig
+
+
+def _raise_fd_limit(headroom: int = 4096) -> None:
+    """Raise the open-file soft limit to cover one memmap pair per timeframe.
+
+    The cache holds 2 arrays x 7 timeframes per stock, so a 528-stock corpus
+    needs ~7,400 descriptors -- well past the usual 1024 soft limit, and the
+    failure (OSError 24) lands mid-epoch inside a DataLoader worker rather than
+    at startup. Raising it here means callers cannot forget to; the soft limit
+    moves up to the hard limit without privileges, and workers inherit it.
+
+    No-op on Windows, which has no RLIMIT_NOFILE.
+    """
+    try:
+        import resource
+    except ImportError:  # Windows
+        return
+    soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+    want = min(hard, max(soft, 65536 + headroom))
+    if want > soft:
+        try:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (want, hard))
+        except (ValueError, OSError):
+            pass  # best effort: a low limit surfaces as OSError 24 with context
 
 
 class LazyMultiTimeframeDataset(Dataset):
@@ -37,16 +62,48 @@ class LazyMultiTimeframeDataset(Dataset):
             sample_indices: List of (stock_id, prediction_timestamp, target, direction_target)
             seq_cfg: Sequence length configuration per timeframe
         """
+        _raise_fd_limit()
         self.stock_data = stock_data
         self.sample_indices = sample_indices
         self.seq_lens = seq_cfg.as_dict()
+        # Opened memmaps are per-process state, never pickled. See __getstate__.
+        self._opened: Dict[str, Dict[str, Tuple[np.ndarray, np.ndarray]]] = {}
+
+    def _arrays(self, stock: str) -> Dict[str, Tuple[np.ndarray, np.ndarray]]:
+        """Return {tf: (timestamps, features)}, opening memmaps on first use.
+
+        Entries may be either arrays (in-memory path) or (ts_path, feat_path)
+        string pairs (cache path). Paths are opened lazily and per process:
+        Windows spawns DataLoader workers, so the dataset is pickled to each
+        one, and pickling open memmaps pushes the whole 22 GB corpus through a
+        pipe -- which fails with OSError 22. Holding paths keeps the pickle
+        tiny and lets every worker map the files itself.
+        """
+        cached = self._opened.get(stock)
+        if cached is not None:
+            return cached
+        entry = self.stock_data[stock]
+        first = next(iter(entry.values()))
+        if isinstance(first[0], (str, Path)):
+            entry = {tf: (np.load(ts, mmap_mode="r"), np.load(ft, mmap_mode="r"))
+                     for tf, (ts, ft) in entry.items()}
+        self._opened[stock] = entry
+        return entry
+
+    def __getstate__(self) -> Dict[str, Any]:
+        state = self.__dict__.copy()
+        state["_opened"] = {}  # handles do not survive the pipe; reopen per worker
+        return state
+
+    def __setstate__(self, state: Dict[str, Any]) -> None:
+        self.__dict__.update(state)
 
     def __len__(self) -> int:
         return len(self.sample_indices)
 
     def __getitem__(self, idx: int) -> Dict[str, torch.Tensor]:
         stock, pred_ts, target_val, dir_class = self.sample_indices[idx]
-        stock_tfs = self.stock_data[stock]
+        stock_tfs = self._arrays(stock)
 
         item: Dict[str, torch.Tensor] = {}
         assessment_parts: List[np.ndarray] = []

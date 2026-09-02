@@ -39,6 +39,7 @@ logger = logging.getLogger("branch_c")
 def prepare_lazy_multi_timeframe_datasets(
     cfg: BranchCConfig,
     limit_stocks: int | None = None,
+    feature_cache: str | None = None,
 ) -> Tuple[LazyMultiTimeframeDataset, LazyMultiTimeframeDataset, LazyMultiTimeframeDataset]:
     """Memory-efficient dataset builder with zero-copy on-the-fly lookback slicing."""
     data_root = Path(cfg.data.data_root)
@@ -66,33 +67,64 @@ def prepare_lazy_multi_timeframe_datasets(
     val_indices: List[Tuple[str, np.datetime64, float, int]] = []
     test_indices: List[Tuple[str, np.datetime64, float, int]] = []
 
+    # Feature cache: the in-memory path needs 22.7 GB for the full corpus
+    # (405.8M rows x 12 float32 + int64 timestamps), which does not fit in
+    # 17 GB. Memmapped .npy moves those arrays into the OS page cache, which
+    # is elastic and evicts under pressure instead of raising MemoryError.
+    # Values are byte-identical to the computed path -- storage change only.
+    cache_root = None
+    if feature_cache:
+        from data_pipeline.build_feature_cache import cache_key
+        cache_root = Path(feature_cache) / cache_key(cfg)
+        if not (cache_root / 'manifest.json').exists():
+            raise FileNotFoundError(
+                f'No feature cache at {cache_root}. Build it first with '
+                f'data_pipeline/build_feature_cache.py, or omit --feature-cache.')
+        logger.info('Using memmapped feature cache: %s', cache_root)
+
     for stock in tqdm(stocks, desc="Indexing multi-timeframe stocks"):
-        tf_data = load_all_timeframes(data_root, stock, clean=True)
-        if len(tf_data) < required_tfs:
-            continue
-        if "1d" not in tf_data or len(tf_data["1d"]) < (horizon_days + 10):
-            continue
+        if cache_root is not None:
+            if not (cache_root / f'{stock}.done').exists():
+                continue
+            # Store PATHS, not opened memmaps: the dataset is pickled to each
+            # DataLoader worker on Windows, and open memmaps do not survive that.
+            # LazyMultiTimeframeDataset opens them per process on first use.
+            stock_data[stock] = {
+                tf: (str(cache_root / tf / f'{stock}.ts.npy'),
+                     str(cache_root / tf / f'{stock}.feat.npy'))
+                for tf in TIMEFRAMES
+            }
+            # Targets need RAW closes; the cache holds normalized features, so
+            # the daily bars are read from source rather than reconstructed.
+            df_1d = pd.read_parquet(data_root / '1d' / f'{stock}.parquet')
+            if len(df_1d) < (horizon_days + 10):
+                stock_data.pop(stock, None)
+                continue
+            df_1d = df_1d.sort_values('timestamp').reset_index(drop=True)
+        else:
+            tf_data = load_all_timeframes(data_root, stock, clean=True)
+            if len(tf_data) < required_tfs:
+                continue
+            if "1d" not in tf_data or len(tf_data["1d"]) < (horizon_days + 10):
+                continue
 
-        # 1. Compute features per timeframe
-        tf_arrays: Dict[str, Tuple[np.ndarray, np.ndarray]] = {}
-        for tf in TIMEFRAMES:
-            df = tf_data[tf]
-            df_feat = compute_features(df, cfg.features)
+            tf_arrays: Dict[str, Tuple[np.ndarray, np.ndarray]] = {}
+            for tf in TIMEFRAMES:
+                df_feat = compute_features(tf_data[tf], cfg.features)
 
-            # Fit normalization on train dates only
-            mask_train = df_feat["timestamp"] <= train_end
-            if mask_train.sum() > 20:
-                stats = fit_normalization(df_feat[mask_train], feature_cols)
-                df_feat = apply_normalization(df_feat, feature_cols, stats)
+                # Fit normalization on train dates only
+                mask_train = df_feat["timestamp"] <= train_end
+                if mask_train.sum() > 20:
+                    stats = fit_normalization(df_feat[mask_train], feature_cols)
+                    df_feat = apply_normalization(df_feat, feature_cols, stats)
 
-            ts_arr = df_feat["timestamp"].values.astype("datetime64[ns]")
-            feat_arr = df_feat[feature_cols].values.astype(np.float32)
-            tf_arrays[tf] = (ts_arr, feat_arr)
+                tf_arrays[tf] = (
+                    df_feat["timestamp"].values.astype("datetime64[ns]"),
+                    df_feat[feature_cols].values.astype(np.float32),
+                )
 
-        stock_data[stock] = tf_arrays
-
-        # 2. Build target sample indices from daily data
-        df_1d = tf_data["1d"].sort_values("timestamp").reset_index(drop=True)
+            stock_data[stock] = tf_arrays
+            df_1d = tf_data["1d"].sort_values("timestamp").reset_index(drop=True)
         timestamps = df_1d["timestamp"].tolist()
         closes = df_1d["close"].values
 
@@ -190,7 +222,8 @@ def cmd_train(args):
 
     # Prepare lazy datasets
     train_ds, val_ds, test_ds = prepare_lazy_multi_timeframe_datasets(
-        cfg, limit_stocks=args.limit_stocks
+        cfg, limit_stocks=args.limit_stocks,
+        feature_cache=getattr(args, 'feature_cache', None)
     )
 
     num_workers = args.num_workers if args.num_workers is not None else (2 if torch.cuda.is_available() else 0)
@@ -257,7 +290,9 @@ def cmd_evaluate(args):
     model = MultiTimeframeTLSTM(cfg.model)
     load_checkpoint(args.checkpoint, model, device=device)
 
-    _, _, test_ds = prepare_lazy_multi_timeframe_datasets(cfg, limit_stocks=args.limit_stocks)
+    _, _, test_ds = prepare_lazy_multi_timeframe_datasets(
+        cfg, limit_stocks=args.limit_stocks,
+        feature_cache=getattr(args, 'feature_cache', None))
     _, _, test_loader = create_dataloaders(
         train_samples=[],
         val_samples=[],
@@ -284,7 +319,9 @@ def cmd_predict(args):
     device = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
     out_dir = Path(args.output_dir)
 
-    _, _, test_ds = prepare_lazy_multi_timeframe_datasets(cfg, limit_stocks=args.limit_stocks)
+    _, _, test_ds = prepare_lazy_multi_timeframe_datasets(
+        cfg, limit_stocks=args.limit_stocks,
+        feature_cache=getattr(args, 'feature_cache', None))
     run_production_inference(
         model_checkpoint_path=args.checkpoint,
         dataset=test_ds,
@@ -365,6 +402,9 @@ def main():
     p_train.add_argument("--lr", "--learning-rate", dest="learning_rate", type=float, default=None, help="Learning rate override")
     p_train.add_argument("--num-workers", type=int, default=None, help="Number of DataLoader worker processes")
     p_train.add_argument("--limit-stocks", type=int, default=None, help="Limit number of stocks for fast testing")
+    p_train.add_argument("--feature-cache", default=None,
+                          help="Directory of a prebuilt memmap feature cache "
+                               "(see data_pipeline/build_feature_cache.py)")
     p_train.add_argument("--cpu", action="store_true", help="Force CPU execution")
     p_train.set_defaults(func=cmd_train)
 
@@ -375,6 +415,9 @@ def main():
     p_eval.add_argument("--data-root", default=None, help="Data root override")
     p_eval.add_argument("--output-dir", default="./artifacts/evaluation", help="Output directory")
     p_eval.add_argument("--limit-stocks", type=int, default=None)
+    p_eval.add_argument("--feature-cache", default=None,
+                          help="Directory of a prebuilt memmap feature cache "
+                               "(see data_pipeline/build_feature_cache.py)")
     p_eval.add_argument("--cpu", action="store_true", help="Force CPU execution")
     p_eval.set_defaults(func=cmd_evaluate)
 
@@ -385,6 +428,9 @@ def main():
     p_pred.add_argument("--data-root", default=None, help="Data root override")
     p_pred.add_argument("--output-dir", default="./artifacts/predictions", help="Output directory")
     p_pred.add_argument("--limit-stocks", type=int, default=None)
+    p_pred.add_argument("--feature-cache", default=None,
+                          help="Directory of a prebuilt memmap feature cache "
+                               "(see data_pipeline/build_feature_cache.py)")
     p_pred.add_argument("--cpu", action="store_true", help="Force CPU execution")
     p_pred.set_defaults(func=cmd_predict)
 

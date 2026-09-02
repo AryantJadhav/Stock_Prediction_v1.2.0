@@ -154,7 +154,9 @@ def main():
     print(f"Target checkpoint: {args.checkpoint}")
     print(f"Output directory: {args.output_dir}")
 
-    _, _, test_ds = prepare_lazy_multi_timeframe_datasets(cfg, limit_stocks=args.limit_stocks)
+    _, _, test_ds = prepare_lazy_multi_timeframe_datasets(
+        cfg, limit_stocks=args.limit_stocks,
+        feature_cache=getattr(args, 'feature_cache', None))
     run_production_inference(
         model_checkpoint_path=args.checkpoint,
         dataset=test_ds,

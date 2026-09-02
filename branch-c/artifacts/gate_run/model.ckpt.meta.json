@@ -1,0 +1,12 @@
+{
+  "filename": "model.ckpt",
+  "sha256": "a4b3327110fae8be184a8c20c9f878c9174db64060c03991caea077e27aa6a31",
+  "epoch": 6,
+  "metrics": {
+    "val_loss": NaN,
+    "val_mae": 0.04633639738821213,
+    "val_rmse": 0.07257273218627966,
+    "val_ic": 0.08474843037475113,
+    "val_direction_acc": 0.4847621953286552
+  }
+}

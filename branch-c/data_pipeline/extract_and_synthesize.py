@@ -29,6 +29,28 @@ import pandas as pd
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("extract_and_synthesize")
 
+# Reuse Branch B's OHLC repair rather than a second copy that could drift; the
+# two branches must agree bar-for-bar or Branch C's cross-check is meaningless.
+# branch_b.data pulls in pytorch_forecasting at import time, so stub the heavy
+# deps -- the function needed here is pure pandas.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "branch-b"))
+import types  # noqa: E402
+for _name in ("pytorch_forecasting", "pytorch_forecasting.data", "torch",
+              "lightning", "lightning.pytorch", "sklearn", "sklearn.preprocessing"):
+    if _name not in sys.modules:
+        _stub = types.ModuleType(_name)
+        _stub.__spec__ = None
+        for _attr in ("TimeSeriesDataSet", "GroupNormalizer", "NaNLabelEncoder",
+                      "TemporalFusionTransformer"):
+            setattr(_stub, _attr, type(_attr, (), {}))
+        sys.modules[_name] = _stub
+
+from branch_b.data import repair_ohlc_envelope  # noqa: E402
+
+# Matches branch_b's DataConfig default. Above this, a bar is treated as
+# corruption and raises rather than being quietly clamped.
+OHLC_TOLERANCE = 0.02
+
 try:
     import mysql.connector
 except ImportError:
@@ -142,7 +164,17 @@ def export_stock(
 
     # Drop nulls / invalid
     df = df.dropna()
-    df = df[(df["high"] >= df["low"]) & (df["open"] >= df["low"]) & (df["close"] >= df["low"])]
+
+    # A bar whose high/low envelope misses its own open or close is REPAIRED,
+    # not deleted. On 2024-06-25 the 09:15 bar of 72 stocks carries a pre-open
+    # auction `open` a paisa or two below the continuous-session `low`; dropping
+    # it discarded 1-5% of that day's real volume and made Branch C disagree
+    # with Branch B. repair_ohlc_envelope widens low/high just enough to contain
+    # the body, and still RAISES on errors beyond its tolerance, so genuine
+    # corruption is not silently smoothed into a plausible-looking bar.
+    df = df.rename(columns={"timestamp": "date"})
+    df, _ohlc = repair_ohlc_envelope(df, OHLC_TOLERANCE)
+    df = df.rename(columns={"date": "timestamp"})
 
     # Synthesize timeframes
     timeframe_dfs = synthesize_all_timeframes(df)
