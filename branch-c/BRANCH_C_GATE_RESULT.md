@@ -69,11 +69,40 @@ never emits NO_TRADE, despite 11.2% of truth being NO_TRADE. Balanced accuracy a
 follows directly. The old evaluator hid this by reporting regression *sign* accuracy under
 the name "directional accuracy"; measured properly, the head has no discriminative ability.
 
-**S4 (rank correlation with Branch B) was not computed.** It required regenerating Branch B
-predictions over the same window, which this run did not do. Per the frozen gate, the
-additivity argument "may not be asserted from a failing primary result" — so this does not
-change the verdict, and I am not claiming Branch C is additive on the strength of a missing
-number.
+**S4 (additivity with Branch B) — measured 2026-09-03. NOT ADDITIVE.**
+
+This was left uncomputed in the original report and has since been closed. Branch B's h5
+predictions were compared against Branch C's on the overlapping universe: **72,090 rows,
+185 dates, 518 companies, 2025-07-15 → 2026-05-01**, with 153 dates usable for per-date IC.
+
+| | mean IC | t (overlap-adj) | positive dates |
+|---|---|---|---|
+| Branch C alone | −0.025083 | −1.154 | 36.6% |
+| Branch B alone | **+0.031243** | **+1.834** | **65.4%** |
+| 50/50 rank blend | −0.001650 | −0.082 | 39.2% |
+
+Rank agreement between the two models: mean **+0.0229**, median +0.0029.
+
+**Branch C's rankings are indeed nearly independent of Branch B's — and that turns out not
+to help.** Independence was the one property that could have rescued a weak signal: a
+diversifying input can earn its place beside a stronger one. But low correlation is not
+value, because noise is uncorrelated with everything too. The test that decides it is
+whether the combination improves, and blending the two **destroys** Branch B's signal:
+IC falls +0.031 → −0.002 (**−0.0329**), positive dates 65.4% → 39.2%.
+
+Branch C is not independent information. It is independent noise, and mixing it in dilutes
+a signal that was working.
+
+Note this is a like-for-like comparison: identical rows and dates for both models. On that
+shared universe Branch B posts IC +0.031 at 65.4% positive dates against Branch C's −0.025
+at 36.6%.
+
+Per the frozen gate this could never have overturned the FAIL, and it does not. It closes
+the verdict from the one angle that remained open — the "use it as an assembler input
+anyway" fallback is unavailable.
+
+Artifacts: `artifacts/gate_run/additivity/additivity.json`, `per_date.csv`;
+script `measure_additivity.py`.
 
 ---
 
@@ -111,13 +140,20 @@ the assembler as a ranking input, and no further architecture, feature, or hyper
 attempts are authorised under this gate. A new attempt would be a new experiment requiring
 its own pre-registration.
 
+The S4 measurement added on 2026-09-03 closes the last route to a softer reading. The
+fallback for a failing signal is normally "keep it as a diversifying input" — but blending
+Branch C into Branch B costs **−0.0329 IC** and drops positive dates from 65.4% to 39.2%.
+Including it is actively worse than excluding it, so there is no version of this model that
+belongs in the assembler.
+
 This is a real result, not a setback. The pre-registration is what makes it one: the
 criteria were fixed and committed before the numbers existed, so nothing here was chosen
 after seeing the outcome. The alternative — tuning until something looked positive — is how
 this project previously produced an experiment report that overstated IC by 17.5%.
 
 **Project status:** Branch B complete (real but economically sub-marginal). Branch C
-concluded (no signal). Branch A remains unaudited.
+concluded (no signal, and not additive). Branch A audited 2026-09-03 — see
+`../BRANCH_A_AUDIT.md`.
 
 ---
 
@@ -129,6 +165,9 @@ artifacts/gate_run/train.log                             16 epochs, full validat
 artifacts/gate_run/gate_evaluation/gate_metrics.json     every primary and secondary number
 artifacts/gate_run/gate_evaluation/test_predictions.parquet   89,340 rows
 artifacts/gate_run/gate_evaluation/per_date_ic.csv       190 per-date IC values
+artifacts/gate_run/additivity/additivity.json            S4: agreement, per-model IC, blend
+artifacts/gate_run/additivity/per_date.csv               153 per-date agreement + IC values
+measure_additivity.py                                    the S4 script
 BRANCH_C_PREREGISTERED_GATE.md                           frozen criteria, commit 3799ef44
 evaluate_gate.py                                         the scoring script
 ```

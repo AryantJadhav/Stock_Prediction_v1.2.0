@@ -1,0 +1,47 @@
+{
+  "overlap_rows": 72090,
+  "overlap_dates": 185,
+  "overlap_companies": 518,
+  "window": [
+    "2025-07-15",
+    "2026-05-01"
+  ],
+  "rank_agreement": {
+    "mean": 0.022944070541049917,
+    "median": 0.002924424320668628,
+    "std": 0.11783655706061817,
+    "n_dates": 153
+  },
+  "branch_c_alone": {
+    "label": "Branch C",
+    "mean_ic": -0.025082524492911425,
+    "median_ic": -0.027120946511522814,
+    "ic_std": 0.1202735331484739,
+    "t_raw": -2.5795674692723054,
+    "t_overlap_adjusted": -1.153617642767995,
+    "pct_positive_dates": 36.60130718954248,
+    "n_dates": 153
+  },
+  "branch_b_alone": {
+    "label": "Branch B",
+    "mean_ic": 0.03124300318820531,
+    "median_ic": 0.02177947223944412,
+    "ic_std": 0.09423937663896438,
+    "t_raw": 4.100776346388259,
+    "t_overlap_adjusted": 1.8339229342094743,
+    "pct_positive_dates": 65.359477124183,
+    "n_dates": 153
+  },
+  "equal_weight_blend": {
+    "label": "50/50 blend",
+    "mean_ic": -0.0016499998424091276,
+    "median_ic": -0.018570423019700112,
+    "ic_std": 0.1111191783349816,
+    "t_raw": -0.18367100264177236,
+    "t_overlap_adjusted": -0.08214016948050928,
+    "pct_positive_dates": 39.21568627450981,
+    "n_dates": 153
+  },
+  "blend_minus_branch_b": -0.03289300303061444,
+  "verdict": "not additive"
+}
