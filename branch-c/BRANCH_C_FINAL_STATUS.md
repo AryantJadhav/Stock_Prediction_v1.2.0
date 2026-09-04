@@ -79,6 +79,26 @@ Each of these was the obvious suspect, and each was eliminated with evidence:
 Validation IC peaked at 0.0847; test IC came in at −0.0109. Ordinary overfitting
 to the validation window.
 
+### Corroborating evidence from the V1 run
+
+V1 was a separate model — different checkpoint, trained on the *uncorrected*
+data — so it is independent of the run above. Three of its diagnostics pointed
+the same way, and are recorded here because the V1 reports have since been
+removed as superseded:
+
+- **Sector-neutral IC −0.0243, t −3.472 (n = 180).** Once sector exposure is
+  removed the ranking is *significantly inverted*. Whatever positive structure
+  the raw long/short showed was a sector bet, not stock selection. This was the
+  single most adverse V1 result.
+- **IC is most negative in the most liquid names** (high-liquidity tercile
+  −0.0369 vs low −0.0034). A real signal degraded by microstructure noise would
+  show the opposite.
+- **No regime shows consistent skill.** Across six volatility and trend regimes
+  the sign of IC flips with no coherent pattern.
+
+The underlying numbers remain in `artifacts/evaluation_repair/`
+(`breakdowns.json`, `daily_ic.csv`, `corrected_metrics.json`).
+
 ---
 
 ## 5. Errors found and corrected during development
