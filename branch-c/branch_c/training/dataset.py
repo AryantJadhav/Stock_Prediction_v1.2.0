@@ -43,6 +43,21 @@ def _raise_fd_limit(headroom: int = 4096) -> None:
             pass  # best effort: a low limit surfaces as OSError 24 with context
 
 
+# Bar durations in nanoseconds. A bar is only usable once start + span has
+# elapsed, because its timestamp marks the START of the period it covers.
+# "1d" spans the whole session, so the current day's daily bar is never
+# admissible at an intraday moment.
+TIMEFRAME_SPAN_NS = {
+    "1m": np.timedelta64(1, "m").astype("timedelta64[ns]"),
+    "3m": np.timedelta64(3, "m").astype("timedelta64[ns]"),
+    "5m": np.timedelta64(5, "m").astype("timedelta64[ns]"),
+    "15m": np.timedelta64(15, "m").astype("timedelta64[ns]"),
+    "45m": np.timedelta64(45, "m").astype("timedelta64[ns]"),
+    "1h": np.timedelta64(60, "m").astype("timedelta64[ns]"),
+    "1d": np.timedelta64(1, "D").astype("timedelta64[ns]"),
+}
+
+
 class LazyMultiTimeframeDataset(Dataset):
     """Memory-efficient, zero-copy PyTorch Dataset for large multi-timeframe corpora.
 
@@ -112,9 +127,22 @@ class LazyMultiTimeframeDataset(Dataset):
             target_seq_len = self.seq_lens[tf]
             tf_ts_arr, tf_feats = stock_tfs[tf]
 
-            # Binary search for the latest bar at or before pred_ts
-            # bisect_right returns insertion point
-            end_pos = bisect.bisect_right(tf_ts_arr, pred_ts)
+            # A bar's timestamp is its START (resampled with label="left"), so
+            # a bar stamped 10:00 on the 1h series contains data through 11:00.
+            # Selecting bars stamped <= pred_ts therefore hands the model data
+            # from AFTER the prediction moment -- and for the 1d series that is
+            # the entire current session including its close.
+            #
+            # With daily anchors this was harmless: knowing today's close to
+            # predict five days out is information you genuinely have. With
+            # INTRADAY anchors it is lookahead, and it showed up as a per-date
+            # IC of 0.67 with 100% positive dates -- the model reading the
+            # answer rather than forecasting it.
+            #
+            # So a bar is admissible only once it has CLOSED: start + period
+            # must be <= pred_ts.
+            cutoff = pred_ts - TIMEFRAME_SPAN_NS.get(tf, 0)
+            end_pos = bisect.bisect_right(tf_ts_arr, cutoff)
 
             if end_pos <= 0:
                 # No data available before timestamp, return zeros
@@ -138,9 +166,17 @@ class LazyMultiTimeframeDataset(Dataset):
             np.nan_to_num(np.concatenate(assessment_parts), nan=0.0, posinf=0.0, neginf=0.0)
         ).float()
 
-        clean_target = 0.0 if (np.isnan(target_val) or np.isinf(target_val)) else float(np.clip(target_val, -0.9, 2.0))
-        item["target"] = torch.tensor([clean_target], dtype=torch.float32)
-        item["direction_target"] = torch.tensor(dir_class, dtype=torch.long)
+        # Targets are now a VECTOR -- one forward return per horizon -- with a
+        # mask marking horizons that could not be measured (e.g. a 60-minute
+        # move that would have crossed the session close). The mask is what
+        # stops an unmeasurable horizon being trained on as if it were zero.
+        target_arr = np.atleast_1d(np.asarray(target_val, dtype=np.float32))
+        dir_arr = np.atleast_1d(np.asarray(dir_class)).astype(np.int64)
+        valid = np.isfinite(target_arr) & (dir_arr >= 0)
+        clean = np.where(valid, np.clip(np.nan_to_num(target_arr), -0.9, 2.0), 0.0)
+        item["target"] = torch.from_numpy(clean.astype(np.float32))
+        item["direction_target"] = torch.from_numpy(np.where(valid, dir_arr, 0))
+        item["target_mask"] = torch.from_numpy(valid.astype(np.float32))
         item["timestamp"] = str(pred_ts)
         item["stock_id"] = str(stock)
 

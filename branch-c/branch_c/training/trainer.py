@@ -4,7 +4,7 @@ from __future__ import annotations
 import logging
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import torch
@@ -27,6 +27,7 @@ class BranchCTrainer:
         model: nn.Module,
         cfg: BranchCConfig,
         device: Optional[torch.device] = None,
+        direction_class_weights: Optional[Sequence[float]] = None,
     ):
         self.model = model
         self.cfg = cfg
@@ -36,8 +37,31 @@ class BranchCTrainer:
         # Loss functions
         # Huber loss for returns (robust against fat-tailed financial returns)
         self.criterion_return = nn.SmoothL1Loss(beta=0.01)
-        # Cross entropy for 3-class direction
+        # Cross entropy for 3-class direction, class-WEIGHTED.
+        #
+        # Unweighted, this head collapsed to two classes: NO_TRADE is only 9.5%
+        # of the training split and sits BETWEEN the two majority classes, so
+        # its feature distribution overlaps both. Plain cross-entropy therefore
+        # minimises loss by never making it the argmax -- the model predicted
+        # NO_TRADE zero times in 89,340 test samples despite 10,033 true cases,
+        # and balanced accuracy sat below three-class chance.
+        #
+        # Inverse-frequency weights make a missed NO_TRADE cost proportionally
+        # more than a missed UP or DOWN, which is what lets the minority class
+        # win an argmax at all. Weights are computed from the TRAIN split only
+        # and passed in; nothing here is fitted on validation or test.
+        # Weights may be flat (one vector, single-horizon) or nested (one row
+        # per horizon). _multi_horizon_loss selects the right row per horizon,
+        # so they are stored rather than baked into one criterion.
         self.criterion_direction = nn.CrossEntropyLoss()
+        if direction_class_weights is None:
+            self.direction_class_weights = None
+        else:
+            rows = list(direction_class_weights)
+            if rows and isinstance(rows[0], (list, tuple)):
+                self.direction_class_weights = [[float(x) for x in row] for row in rows]
+            else:
+                self.direction_class_weights = [float(x) for x in rows]
 
         # Optimizer & Scheduler
         self.optimizer = torch.optim.AdamW(
@@ -61,6 +85,55 @@ class BranchCTrainer:
         # Mixed precision
         self.use_amp = cfg.training.mixed_precision and self.device.type == "cuda"
         self.scaler = torch.cuda.amp.GradScaler(enabled=self.use_amp)
+
+    def _multi_horizon_loss(self, pred_ret, pred_dir, targets, dir_targets, mask):
+        """Masked losses summed over horizons.
+
+        `mask` is 1 where a horizon was actually measurable for that sample and
+        0 where it was not -- a 60-minute move that would have crossed the
+        session close, say. Multiplying by the mask and dividing by its sum
+        means an unmeasurable horizon contributes nothing, rather than being
+        trained toward zero as an unmasked loss would silently do.
+
+        Class weights are PER HORIZON: at 3 minutes almost nothing moves more
+        than 0.5% so NO_TRADE dominates, while at 1 day the classes are far more
+        even. One shared weight vector would over-correct the short horizons and
+        under-correct the long ones.
+        """
+        # Accept both contracts: (batch, 3) from a single-horizon head and
+        # (batch, n_horizons, 3) from a multi-horizon one.
+        if pred_dir.dim() == 2:
+            pred_dir = pred_dir.unsqueeze(1)
+        if pred_ret.dim() == 1:
+            pred_ret = pred_ret.unsqueeze(1)
+        if targets.dim() == 1:
+            targets = targets.unsqueeze(1)
+        if dir_targets.dim() == 1:
+            dir_targets = dir_targets.unsqueeze(1)
+        if mask.dim() == 1:
+            mask = mask.unsqueeze(1)
+
+        denom = mask.sum().clamp(min=1.0)
+        ret_elem = torch.nn.functional.smooth_l1_loss(
+            pred_ret, targets, beta=0.01, reduction="none")
+        loss_ret = (ret_elem * mask).sum() / denom
+
+        n_h = pred_dir.shape[1]
+        loss_dir = pred_dir.new_zeros(())
+        for h in range(n_h):
+            w = None
+            if self.direction_class_weights is not None:
+                w = self._weight_tensor(h, pred_dir.device)
+            elem = torch.nn.functional.cross_entropy(
+                pred_dir[:, h, :], dir_targets[:, h], weight=w, reduction="none")
+            loss_dir = loss_dir + (elem * mask[:, h]).sum() / mask[:, h].sum().clamp(min=1.0)
+        loss_dir = loss_dir / max(n_h, 1)
+        return loss_ret, loss_dir
+
+    def _weight_tensor(self, horizon_index: int, device):
+        w = self.direction_class_weights
+        row = w[horizon_index] if isinstance(w[0], (list, tuple)) else w
+        return torch.tensor(list(row), dtype=torch.float32, device=device)
 
     def train_epoch(self, dataloader: DataLoader) -> Dict[str, float]:
         """Train for one epoch."""
@@ -86,8 +159,11 @@ class BranchCTrainer:
                 pred_ret = torch.nan_to_num(pred_ret, nan=0.0, posinf=0.0, neginf=0.0)
                 pred_dir = torch.nan_to_num(pred_dir, nan=0.0, posinf=0.0, neginf=0.0)
 
-                loss_ret = self.criterion_return(pred_ret, targets)
-                loss_dir = self.criterion_direction(pred_dir, dir_targets)
+                mask = batch_dev.get("target_mask")
+                if mask is None:
+                    mask = torch.ones_like(targets)
+                loss_ret, loss_dir = self._multi_horizon_loss(
+                    pred_ret, pred_dir, targets, dir_targets, mask)
                 loss = loss_ret + 0.2 * loss_dir
 
             if self.use_amp:
@@ -125,6 +201,8 @@ class BranchCTrainer:
         all_targets = []
         correct_directions = 0
         total_samples = 0
+        horizon_correct = np.zeros(64, dtype=np.int64)
+        horizon_total = np.zeros(64, dtype=np.int64)
 
         with torch.no_grad():
             for batch in dataloader:
@@ -137,17 +215,34 @@ class BranchCTrainer:
                     pred_ret = outputs["return_pred"]
                     pred_dir = outputs["direction_logits"]
 
-                    loss_ret = self.criterion_return(pred_ret, targets)
-                    loss_dir = self.criterion_direction(pred_dir, dir_targets)
+                    mask = batch_dev.get("target_mask")
+                    if mask is None:
+                        mask = torch.ones_like(targets)
+                    loss_ret, loss_dir = self._multi_horizon_loss(
+                        pred_ret, pred_dir, targets, dir_targets, mask)
                     loss = loss_ret + 0.2 * loss_dir
 
                 total_loss += loss.item() * targets.size(0)
-                all_preds.extend(pred_ret.squeeze(-1).cpu().numpy())
-                all_targets.extend(targets.squeeze(-1).cpu().numpy())
+
+                # Checkpoint selection reads val_ic, and IC only means something
+                # within a single horizon -- pooling all six would mix a 3-minute
+                # move with a 1-day one. The LAST horizon (1d) is the reference,
+                # matching what the previous single-horizon runs measured, and
+                # per-horizon metrics are reported separately below.
+                m = mask.bool()
+                ref = -1
+                sel = m[:, ref]
+                if sel.any():
+                    all_preds.extend(pred_ret[sel, ref].float().cpu().numpy())
+                    all_targets.extend(targets[sel, ref].float().cpu().numpy())
 
                 pred_classes = pred_dir.argmax(dim=-1)
-                correct_directions += (pred_classes == dir_targets).sum().item()
+                correct_directions += ((pred_classes == dir_targets) & m).sum().item()
                 total_samples += targets.size(0)
+                hc = ((pred_classes == dir_targets) & m).sum(dim=0).cpu().numpy()
+                ht = m.sum(dim=0).cpu().numpy()
+                horizon_correct[:len(hc)] += hc
+                horizon_total[:len(ht)] += ht
 
         all_preds_arr = np.nan_to_num(np.array(all_preds, dtype=np.float64), nan=0.0, posinf=0.0, neginf=0.0)
         all_targets_arr = np.nan_to_num(np.array(all_targets, dtype=np.float64), nan=0.0, posinf=0.0, neginf=0.0)
@@ -169,15 +264,22 @@ class BranchCTrainer:
         else:
             ic = 0.0
 
-        dir_acc = float(correct_directions / max(1, total_samples))
+        n_h = int((horizon_total > 0).sum())
+        dir_acc = float(horizon_correct[:n_h].sum() / max(1, horizon_total[:n_h].sum()))
 
-        return {
+        metrics = {
             "val_loss": total_loss / max(1, total_samples),
             "val_mae": mae,
             "val_rmse": rmse,
             "val_ic": ic,
             "val_direction_acc": dir_acc,
         }
+        # Per-horizon accuracy, so a head that works at 1d but not at 3m is
+        # visible rather than averaged away.
+        for h in range(n_h):
+            metrics[f"val_dir_acc_h{h}"] = float(
+                horizon_correct[h] / max(1, horizon_total[h]))
+        return metrics
 
     def fit(
         self,

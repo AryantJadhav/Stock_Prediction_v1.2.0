@@ -36,6 +36,67 @@ logging.basicConfig(
 logger = logging.getLogger("branch_c")
 
 
+# Anchor times: minutes after the 09:15 NSE open at which a prediction is made.
+# Four per session, the last at 14:30 so a 60-minute horizon still closes inside
+# the session. Every 5m bar would give ~33M training samples; four gives ~2.3M.
+ANCHOR_MINUTES = (45, 120, 195, 315)   # 10:00, 11:15, 12:30, 14:30
+
+
+def _anchor_positions(minute_ts, anchor_minutes):
+    """Yield (timestamp, index) for each anchor that exists in the minute data.
+
+    Anchors are matched to the LAST bar at or before the target time, so a
+    missing tick shifts the anchor slightly earlier rather than dropping the
+    sample. Anchors are resolved per session; nothing is carried across days.
+    """
+    days = minute_ts.astype("datetime64[D]")
+    boundaries = np.searchsorted(days, np.unique(days))
+    for d_i, start in enumerate(boundaries):
+        end = boundaries[d_i + 1] if d_i + 1 < len(boundaries) else len(minute_ts)
+        if end - start < 30:
+            continue
+        session_open = minute_ts[start]
+        for offset in anchor_minutes:
+            want = session_open + np.timedelta64(offset, "m")
+            pos = np.searchsorted(minute_ts[start:end], want, side="right") - 1
+            if pos < 0:
+                continue
+            yield minute_ts[start + pos], start + pos
+
+
+def _forward_close_same_session(minute_ts, minute_px, pos, minutes):
+    """Close `minutes` ahead, or None if that crosses the session boundary.
+
+    Returning None rather than the nearest available bar is the point: a
+    3-minute return measured across an overnight gap is not a 3-minute return,
+    and silently substituting one would corrupt the shortest horizons most.
+    """
+    target = minute_ts[pos] + np.timedelta64(minutes, "m")
+    if target.astype("datetime64[D]") != minute_ts[pos].astype("datetime64[D]"):
+        return None
+    j = np.searchsorted(minute_ts, target, side="left")
+    if j >= len(minute_ts):
+        return None
+    if minute_ts[j].astype("datetime64[D]") != minute_ts[pos].astype("datetime64[D]"):
+        return None
+    # Tolerate a small gap; beyond that the bar is not the one we asked for.
+    if (minute_ts[j] - target) > np.timedelta64(5, "m"):
+        return None
+    return float(minute_px[j])
+
+
+def _forward_day_close(day_ts, day_close, ts_np, days_ahead):
+    """Close `days_ahead` TRADING days after the anchor's day, or None.
+
+    Counted in trading days from the daily series rather than calendar days, so
+    weekends and holidays do not silently shorten or lengthen the horizon.
+    """
+    j = np.searchsorted(day_ts, ts_np.astype("datetime64[D]").astype("datetime64[ns]"),
+                        side="right")
+    j = j + int(days_ahead) - 1
+    return float(day_close[j]) if 0 <= j < len(day_close) else None
+
+
 def prepare_lazy_multi_timeframe_datasets(
     cfg: BranchCConfig,
     limit_stocks: int | None = None,
@@ -57,6 +118,10 @@ def prepare_lazy_multi_timeframe_datasets(
     horizon_days = cfg.training.forecast_horizon_days
     required_tfs = cfg.model.num_timeframes if hasattr(cfg.model, "num_timeframes") else 7
 
+    horizons = list(getattr(cfg.training, "horizons", None)
+                    or [(f"{cfg.training.forecast_horizon_days}d", 0)])
+    n_horizons = len(horizons)
+    daily_days = int(getattr(cfg.training, "daily_horizon_days", 1) or 1)
     train_end = pd.Timestamp(cfg.splits.train_end)
     val_start = pd.Timestamp(cfg.splits.val_start)
     val_end = pd.Timestamp(cfg.splits.val_end)
@@ -125,33 +190,58 @@ def prepare_lazy_multi_timeframe_datasets(
 
             stock_data[stock] = tf_arrays
             df_1d = tf_data["1d"].sort_values("timestamp").reset_index(drop=True)
-        timestamps = df_1d["timestamp"].tolist()
-        closes = df_1d["close"].values
+        # ---- multi-horizon intraday targets ----------------------------
+        # One sample per ANCHOR time per session, each carrying a forward
+        # return for every configured horizon. Anchors stop at 14:30 so the
+        # longest intraday horizon (60 min) still lands inside the session --
+        # a "1-hour move" measured across the close would really be an
+        # overnight gap, which is a different quantity entirely.
+        # RAW closes, not the cached features -- the cache holds normalised
+        # values and a return computed from those is meaningless.
+        try:
+            minute = pd.read_parquet(data_root / "1m" / f"{stock}.parquet",
+                                     columns=["timestamp", "close"])
+        except Exception:
+            stock_data.pop(stock, None)
+            continue
+        minute = minute.sort_values("timestamp")
+        minute_ts = pd.to_datetime(minute["timestamp"]).values.astype("datetime64[ns]")
+        minute_px = minute["close"].values.astype(np.float64)
+        if len(minute_ts) < 100:
+            stock_data.pop(stock, None)
+            continue
 
-        for i in range(len(timestamps) - horizon_days):
-            ts = timestamps[i]
-            c_now = closes[i]
-            c_future = closes[i + horizon_days]
+        day_ts = pd.to_datetime(df_1d["timestamp"]).values.astype("datetime64[ns]")
+        day_close = df_1d["close"].values.astype(np.float64)
 
+        for ts_np, anchor_pos in _anchor_positions(minute_ts, ANCHOR_MINUTES):
+            c_now = float(minute_px[anchor_pos])
             if c_now <= 0:
                 continue
 
-            target_val = float((c_future - c_now) / c_now)
+            targets = np.full(n_horizons, np.nan, dtype=np.float32)
+            dirs = np.full(n_horizons, -1, dtype=np.int64)   # -1 = unavailable
+            for h_i, (_label, minutes) in enumerate(horizons):
+                if minutes > 0:
+                    c_fut = _forward_close_same_session(
+                        minute_ts, minute_px, anchor_pos, minutes)
+                else:
+                    c_fut = _forward_day_close(day_ts, day_close, ts_np, daily_days)
+                if c_fut is None or c_now <= 0:
+                    continue
+                r = float((c_fut - c_now) / c_now)
+                targets[h_i] = r
+                dirs[h_i] = 2 if r > 0.005 else (0 if r < -0.005 else 1)
 
-            # Direction class: 0: Down (< -0.5%), 1: Neutral, 2: Up (> +0.5%)
-            if target_val > 0.005:
-                dir_class = 2
-            elif target_val < -0.005:
-                dir_class = 0
-            else:
-                dir_class = 1
+            # A sample with no usable horizon teaches nothing.
+            if not np.isfinite(targets).any():
+                continue
 
-            ts_np = np.datetime64(ts, "ns")
-            sample_entry = (stock, ts_np, target_val, dir_class)
-
+            sample_entry = (stock, ts_np, targets, dirs)
+            ts = pd.Timestamp(ts_np)
             if ts <= train_end:
                 train_indices.append(sample_entry)
-            elif ts >= val_start and ts <= val_end:
+            elif val_start <= ts <= val_end:
                 val_indices.append(sample_entry)
             elif ts >= test_start:
                 test_indices.append(sample_entry)
@@ -237,7 +327,12 @@ def cmd_train(args):
         pin_memory=cfg.training.pin_memory if torch.cuda.is_available() else False,
     )
 
-    logger.info("Initializing model: %s (type=%s)", cfg.experiment_name, args.model_type)
+    # The head's width must match the number of horizons BEFORE the model is
+    # constructed -- setting it afterwards would build a 1-horizon head and then
+    # feed it 6-horizon targets.
+    cfg.model.output_dim = len(getattr(cfg.training, "horizons", [("1d", 0)]))
+    logger.info("Initializing model: %s (type=%s, horizons=%d)",
+                cfg.experiment_name, args.model_type, cfg.model.output_dim)
 
     if args.model_type == "tlstm":
         model = MultiTimeframeTLSTM(cfg.model)
@@ -251,7 +346,43 @@ def cmd_train(args):
         raise ValueError(f"Unknown model type: {args.model_type}")
 
     device = torch.device("cuda" if torch.cuda.is_available() and not args.cpu else "cpu")
-    trainer = BranchCTrainer(model=model, cfg=cfg, device=device)
+    # Direction-head class weights, PER HORIZON, from the TRAIN split only.
+    #
+    # The balance differs enormously across horizons: at 3 minutes almost
+    # nothing moves more than 0.5% so NO_TRADE dominates, while at 1 day the
+    # three classes are far more even. A single shared weight vector would
+    # over-correct the short horizons and under-correct the long ones.
+    import collections
+    horizon_labels = [h[0] for h in getattr(cfg.training, "horizons", [("1d", 0)])]
+    n_h = len(horizon_labels)
+    per_h = [collections.Counter() for _ in range(n_h)]
+    for entry in train_ds.sample_indices:
+        dirs = entry[3]
+        for h in range(n_h):
+            c = int(dirs[h]) if hasattr(dirs, "__len__") else int(dirs)
+            if c >= 0:
+                per_h[h][c] += 1
+
+    class_weights = []
+    for h, label in enumerate(horizon_labels):
+        counts = per_h[h]
+        total = sum(counts.values())
+        if total and all(counts.get(c, 0) > 0 for c in range(3)):
+            raw = [total / (3 * counts[c]) for c in range(3)]
+            mean_w = sum(raw) / 3
+            w = [x / mean_w for x in raw]
+        else:
+            # A class absent at this horizon is a data fact, not something to
+            # paper over with a weight -- say so and leave it unweighted.
+            w = [1.0, 1.0, 1.0]
+            logger.warning("horizon %s: incomplete classes %s; unweighted",
+                           label, dict(counts))
+        class_weights.append(w)
+        logger.info("horizon %-4s counts D/N/U = %7d/%7d/%7d   weights %.3f/%.3f/%.3f",
+                    label, counts.get(0, 0), counts.get(1, 0), counts.get(2, 0), *w)
+
+    trainer = BranchCTrainer(model=model, cfg=cfg, device=device,
+                             direction_class_weights=class_weights)
 
     print(f"Model parameters: {sum(p.numel() for p in model.parameters() if p.requires_grad):,}")
     print(f"Trainer configured on {device}. Starting GPU training loop...")

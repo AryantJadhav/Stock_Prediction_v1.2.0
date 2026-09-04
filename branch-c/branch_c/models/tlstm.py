@@ -77,10 +77,14 @@ class MultiTimeframeTLSTM(nn.Module):
         )
 
         # ── 4. Prediction Head ─────────────────────────────────────────
+        # n_horizons comes from ModelConfig.output_dim so a checkpoint's head
+        # shape is recorded alongside its weights; the TrainingConfig horizon
+        # list is what sets it at build time.
         self.head = PredictionHead(
             input_dim=cfg.fusion_hidden_dim,
             hidden_dims=cfg.head_hidden_dims,
             dropout=cfg.head_dropout,
+            n_horizons=int(getattr(cfg, "output_dim", 1) or 1),
         )
 
     def forward(

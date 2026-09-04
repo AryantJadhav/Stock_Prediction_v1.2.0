@@ -130,7 +130,41 @@ class TrainingConfig:
     num_workers: int = 4
     pin_memory: bool = True
     mixed_precision: bool = True
-    # Target
+    # Target horizons.
+    #
+    # Each entry is (label, minutes_ahead). A minutes value of 0 means "one
+    # trading DAY ahead", which cannot be expressed in intraday minutes because
+    # the gap between sessions varies with weekends and holidays -- it is
+    # resolved against the daily bar series instead.
+    #
+    # Intraday targets never cross the overnight gap: if the horizon runs past
+    # the session close the sample is dropped rather than silently measured
+    # across the break, which would blend an overnight jump into a 5-minute
+    # move.
+    # Matches Branch A's TIMEFRAMES exactly, so the branches are comparable
+    # horizon for horizon in the assembler. 30m was dropped deliberately:
+    # Branch A never defined it, and an extra horizon here would produce a
+    # column the other branches cannot fill.
+    # (label, minutes_ahead). Each horizon is 3x its candle period, not 1x.
+    #
+    # Why 3x: a prediction that only reaches one candle ahead has expired before
+    # it can be acted on -- ticks must be ingested, features computed, the model
+    # run and an order placed, and that takes minutes. Three candles of lead
+    # time makes the forecast usable when it arrives.
+    #
+    # It also helps the labels. At a 3-minute horizon 96.4% of moves fell inside
+    # +/-0.5%, so NO_TRADE swamped everything; a longer horizon produces larger
+    # moves and a more even class split.
+    #
+    # 0 minutes means "N trading DAYS ahead" -- resolved on the daily series,
+    # since the gap between sessions varies with weekends and holidays.
+    horizons: List[Tuple[str, int]] = field(default_factory=lambda: [
+        ("3m", 9), ("5m", 15), ("15m", 45),
+        ("45m", 135), ("1h", 180), ("1d", 0),
+    ])
+    # Trading days ahead for horizons whose minutes value is 0 (also 3x).
+    daily_horizon_days: int = 3
+    # Retained so single-horizon configs and the 5-day checkpoints still load.
     forecast_horizon_days: int = 5
     # Checkpointing
     save_top_k: int = 3
