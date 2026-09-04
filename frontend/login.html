@@ -40,6 +40,13 @@
   #clerk-mount{display:grid;place-items:center}
   .panel{background:rgba(17,27,49,.88);backdrop-filter:blur(9px);border:1px solid #223354;
          border-radius:16px;padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+  /* Amber, not red: being signed out by a restart is expected housekeeping, not
+     an error the user caused or has to fix. */
+  .notice{margin-bottom:14px;padding:11px 14px;border-radius:11px;font-size:12.5px;line-height:1.55;
+          background:rgba(120,86,20,.22);border:1px solid #6b4f16;color:#f0c674;text-align:center}
+  .notice b{color:#ffdf9a;font-weight:600}
+  .notice.bad{background:rgba(120,28,28,.22);border-color:#7a2c2c;color:#f6a9a9}
+  .notice.bad b{color:#ffc9c9}
   .status{margin-top:14px;text-align:center;font-size:12px;line-height:1.5;color:#8798bb;min-height:16px}
   .status.err{color:#f87171}
   .status.ok{color:#4ade80}
@@ -71,6 +78,11 @@
     </div>
     <div><b>StockPulse</b><small>Market intelligence</small></div>
   </div>
+
+  <!-- Why the user is looking at this page again, when they arrived by being
+       bounced out of the dashboard. Separate from #status because that line is
+       cleared when the Clerk widget mounts, and this has to outlive it. -->
+  <div class="notice" id="notice" hidden></div>
 
   <!-- Returning user with a live Clerk session: offer continue/switch instead
        of auto-signing them back in, otherwise "Sign out" in the dashboard
@@ -151,6 +163,43 @@ const $ = id => document.getElementById(id);
   const html = symbols.map(([symbol, value]) =>
     `<span class="tick"><b>${symbol}</b> ${value} · demo</span>`).join("");
   $("ticker").innerHTML = html + html;
+})();
+
+/* ---------- Why you are back here ----------
+   index.html sends a reason when it bounces someone out of the dashboard.
+   Without this the redirect was silent, and a backend restart was
+   indistinguishable from a rejected sign-in: same form, no message, and
+   signing in again produced the same bounce. Naming the cause is the whole
+   point -- each of these needs a different response from the user. */
+const REASONS = {
+  "session-expired": {
+    html: "<b>Your session ended.</b> The backend restarted, which signs everyone "
+        + "out — sessions are held in memory, not on disk. Signing in again is all "
+        + "that is needed."
+  },
+  "backend-unreachable": {
+    bad: true,
+    html: "<b>The backend is not responding.</b> It has probably stopped. Start it "
+        + "again with <code>start.ps1</code>, then sign in."
+  },
+  "server-error": {
+    bad: true,
+    html: "<b>The backend returned an error</b> while checking your session. Its "
+        + "console output will say why."
+  }
+};
+
+(function showReason() {
+  // Read and then strip it from the URL: the message describes one specific
+  // arrival, and leaving it in place would re-show it on every later reload.
+  const reason = new URLSearchParams(location.search).get("reason");
+  const found = REASONS[reason];
+  if (!found) return;
+  const el = $("notice");
+  el.innerHTML = found.html;
+  el.className = "notice" + (found.bad ? " bad" : "");
+  el.hidden = false;
+  history.replaceState(null, "", location.pathname);
 })();
 
 /* ---------- Clerk flow ---------- */

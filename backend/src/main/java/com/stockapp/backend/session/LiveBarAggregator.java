@@ -47,6 +47,8 @@ public class LiveBarAggregator {
 
     private volatile long barsWritten = 0;
     private volatile String lastError;
+    /** Whether the bar table has been confirmed to exist. See ensureTable(). */
+    private volatile boolean tableReady = false;
 
     public LiveBarAggregator(LiveFeedService feed, SharekhanService sharekhan,
                              MarketClock clock, JdbcTemplate jdbc) {
@@ -83,12 +85,26 @@ public class LiveBarAggregator {
 
     @PostConstruct
     public void start() {
-        ensureTable();
+        // Attempted, not required. This used to throw straight out of the
+        // @PostConstruct when MySQL was unreachable or the credentials were
+        // missing, which failed the whole Spring context -- the backend exited
+        // and every frontend page got ERR_CONNECTION_REFUSED, for want of a
+        // table that only this one service uses. application.properties already
+        // promises the opposite ("do not let a missing/unreachable database
+        // stop the whole app from starting"); this is what keeps that promise.
+        // write() retries, so a database that comes up later still records bars.
         scheduler = Executors.newSingleThreadScheduledExecutor(runnable -> {
             Thread thread = new Thread(runnable, "live-bar-aggregator");
             thread.setDaemon(true);
             return thread;
         });
+        // On the aggregator thread, not this one. An unreachable database makes
+        // the first connection attempt sit out Hikari's 30s timeout, and on the
+        // main thread that is 30s of boot -- longer than the readiness poll in
+        // start.ps1 allows, so the launcher would give up on a backend that was
+        // going to come up fine. The single-threaded executor runs this before
+        // the first sample, so a healthy setup still has its table immediately.
+        scheduler.execute(this::ensureTable);
         // Every second. Ticks arrive faster, but a 1-minute bar only needs
         // enough samples to capture its high and low; sampling at 1 Hz gives 60
         // observations per bar, which is ample and costs almost nothing.
@@ -103,7 +119,28 @@ public class LiveBarAggregator {
         if (scheduler != null) scheduler.shutdownNow();
     }
 
-    private void ensureTable() {
+    /**
+     * Create the bar table if it is not there yet; report whether it is usable.
+     *
+     * Never throws. Every other database call in this class already swallows its
+     * failure into `lastError` and carries on, and this one is no different --
+     * it is just the only one that ran early enough to take the process with it.
+     * A failure here is recorded and retried on the next write, so a database
+     * that is down at boot and up an hour later needs no restart.
+     */
+    private boolean ensureTable() {
+        if (tableReady) return true;
+        try {
+            createTable();
+            tableReady = true;
+            lastError = null;
+        } catch (Exception error) {
+            lastError = "live bar table unavailable: " + error.getMessage();
+        }
+        return tableReady;
+    }
+
+    private void createTable() {
         jdbc.execute("CREATE TABLE IF NOT EXISTS " + TABLE + " ("
                 + "symbol VARCHAR(32) NOT NULL,"
                 + "bar_time DATETIME NOT NULL,"
@@ -198,6 +235,10 @@ public class LiveBarAggregator {
     }
 
     private void write(String symbol, Bar bar) {
+        // Retry point for a table that could not be created at startup. Cheap
+        // once it succeeds -- a volatile read -- and the only way a backend that
+        // booted without a database ever starts recording.
+        if (!ensureTable()) return;
         try {
             // Upsert rather than insert: a restart mid-minute may re-emit a bar,
             // and the later version has seen more ticks so it wins.

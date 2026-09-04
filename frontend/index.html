@@ -31,18 +31,29 @@
   <script>
     (async () => {
       const token = sessionStorage.getItem("authToken");
+      // No token at all is the ordinary "not signed in yet" case -- it needs no
+      // explanation, so it goes to a clean sign-in page.
       if (!token) { location.replace("login.html"); return; }
       try {
         const response = await fetch("/api/auth/me", {
           headers: { Authorization: "Bearer " + token }
         });
-        if (!response.ok) throw new Error("session rejected");
-      } catch {
-        // Expired, unknown, or backend unreachable -- either way the dashboard
-        // would be useless, so send the user back to sign in.
+        // 401 means the backend does not know this token. Sessions are held in
+        // memory (see AuthService), so the overwhelmingly common cause is that
+        // the backend restarted since sign-in -- not anything the user did.
+        if (!response.ok) throw new Error(response.status === 401 ? "session-expired" : "server-error");
+      } catch (error) {
+        // Say WHY on the way out. This used to redirect silently, which made a
+        // backend restart look identical to a rejected password: the user was
+        // returned to the sign-in form with no message, signed in again, and
+        // was bounced again. An unreachable backend is a different problem from
+        // a dead session and gets its own message.
+        const reason = error && error.message === "session-expired" ? "session-expired"
+                     : error && error.message === "server-error"    ? "server-error"
+                     : "backend-unreachable";
         sessionStorage.removeItem("authToken");
         sessionStorage.removeItem("authUser");
-        location.replace("login.html");
+        location.replace("login.html?reason=" + reason);
         return;
       }
       const script = document.createElement("script");
