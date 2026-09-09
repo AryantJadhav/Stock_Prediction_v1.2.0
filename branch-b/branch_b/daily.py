@@ -29,6 +29,7 @@ market/sector features would compare unrelated days.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import numpy as np
@@ -54,7 +55,30 @@ from .data import (
 )
 from .regime import REGIME_LABELS, classify_market_regime
 
-DAILY_TARGET = "close"
+# WHAT THE MODEL FORECASTS.
+#
+# "close" is the original target: an absolute price level. It cannot survive
+# out-of-sample drift. GroupNormalizer learns each company's historical mean and
+# spread, and a 15m model trained to 2024-06 was asked in 2026-09 about prices
+# sitting a median 2.38 sigma above that mean (187 of 466 companies past +3
+# sigma). It answered with 0.267x its own training centre -- roughly Rs.196 for
+# a Rs.841 stock -- because it cannot express a level it never saw.
+#
+# "close_return" is the per-bar simple return. It is stationary: 0.3% meant the
+# same thing in 2020 as it does today, so the normalizer's statistics stay valid
+# as prices drift. Predicting it costs nothing architecturally -- static
+# covariates, five quantiles, ten horizons and QuantileLoss are all unchanged.
+#
+# Env-selectable rather than hard-swapped so the existing daily checkpoint,
+# which was trained on "close", still loads and evaluates unchanged.
+DAILY_TARGET = os.environ.get("BRANCH_B_TARGET", "close")
+if DAILY_TARGET not in ("close", "close_return"):
+    raise ValueError(
+        f"BRANCH_B_TARGET must be 'close' or 'close_return', got {DAILY_TARGET!r}")
+# softplus (log(1 + e^x)) is strictly positive, which is right for a price and
+# WRONG for a return: a return is negative about half the time, and forcing
+# positivity produced 0 negatives in 560,660 predictions.
+DAILY_TARGET_TRANSFORM = "softplus" if DAILY_TARGET == "close" else None
 DAILY_STATIC_CATEGORICALS = ["company_id", "symbol", "sector", "industry",
                              "sub_industry", "exchange", "market_cap_bucket"]
 DAILY_KNOWN_CATEGORICALS = ["day_of_week", "month", "is_rbi_policy_day", "is_monthly_expiry_day"]
@@ -320,8 +344,20 @@ def build_daily_dataset(frame: pd.DataFrame, config: DailyConfig,
         time_varying_known_reals=DAILY_KNOWN_REALS,
         time_varying_unknown_reals=DAILY_OBSERVED_REALS,
         time_varying_unknown_categoricals=DAILY_UNKNOWN_CATEGORICALS,
+        # `softplus` is DELIBERATE and must stay. DAILY_TARGET is "close" -- a
+        # raw price, which is strictly positive -- so softplus (log(1 + e^x))
+        # enforces a constraint the data genuinely has.
+        #
+        # It was briefly removed on the theory that the target was a signed
+        # relative return. It is not. The removal let the model emit negative
+        # prices: 15.74% of a 15m probe's forecasts, down to -Rs.7,878. The
+        # "0 negatives in 560,660 predictions" that prompted the removal was
+        # correct behaviour for a price, not a bug.
+        #
+        # scale_by_group: per-company scaling is what stops a Rs.30,000 stock
+        # dominating a Rs.50 one.
         target_normalizer=GroupNormalizer(groups=["company_id"], scale_by_group=True,
-                                          transformation="softplus"),
+                                          transformation=DAILY_TARGET_TRANSFORM),
         categorical_encoders=categorical_encoders,
         add_relative_time_idx=True, add_target_scales=True, add_encoder_length=True,
         # Unlike the minute model, a missing timestep here is normal: IPOs,

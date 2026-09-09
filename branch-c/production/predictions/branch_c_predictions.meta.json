@@ -1,0 +1,9 @@
+{
+  "model_name": "Multi-Timeframe Transductive LSTM",
+  "model_version": "tlstm_prod_v1",
+  "model_checksum": "a4b3327110fae8be184a8c20c9f878c9174db64060c03991caea077e27aa6a31",
+  "prediction_count": 89340,
+  "prediction_timestamp_min": "2025-07-15T00:00:00.000000000",
+  "prediction_timestamp_max": "2026-06-03T00:00:00.000000000",
+  "parquet_sha256": "685b90d2993fd2d94a56cb74a18343633d20709ecac120638985ac580df7a43b"
+}
