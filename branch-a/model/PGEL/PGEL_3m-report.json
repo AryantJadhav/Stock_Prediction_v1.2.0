@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "PGEL",
+  "model": "PGEL_3m",
+  "timeframe": "3m",
+  "train_windows": 73506,
+  "test_loss": 0.501232922077179,
+  "test_accuracy": 0.6005164980888367,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7960744037430105,
+    "NEUTRAL": 0.4413104951279696,
+    "BULLISH": 2.656907395358924
+  },
+  "confusion_matrix": [
+    [
+      487,
+      1109,
+      368
+    ],
+    [
+      2066,
+      7924,
+      661
+    ],
+    [
+      552,
+      1122,
+      425
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1964,
+      "predicted": 3105,
+      "precision": 0.1568,
+      "recall": 0.248,
+      "f1": 0.1921
+    },
+    "NEUTRAL": {
+      "support": 10651,
+      "predicted": 10155,
+      "precision": 0.7803,
+      "recall": 0.744,
+      "f1": 0.7617
+    },
+    "BULLISH": {
+      "support": 2099,
+      "predicted": 1454,
+      "precision": 0.2923,
+      "recall": 0.2025,
+      "f1": 0.2392
+    }
+  },
+  "balanced_accuracy": 0.3982,
+  "macro_f1": 0.3977,
+  "trivial_macro_f1": 0.2799,
+  "test_samples": 14714,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

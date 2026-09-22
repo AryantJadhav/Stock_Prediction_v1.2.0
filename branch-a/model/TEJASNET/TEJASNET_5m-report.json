@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "TEJASNET",
+  "model": "TEJASNET_5m",
+  "timeframe": "5m",
+  "train_windows": 65979,
+  "test_loss": 0.4461728632450104,
+  "test_accuracy": 0.5847842693328857,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.769201712415009,
+    "NEUTRAL": 0.4365162852549471,
+    "BULLISH": 2.8733995296576955
+  },
+  "confusion_matrix": [
+    [
+      1019,
+      511,
+      261
+    ],
+    [
+      3379,
+      6466,
+      135
+    ],
+    [
+      762,
+      437,
+      240
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1791,
+      "predicted": 5160,
+      "precision": 0.1975,
+      "recall": 0.569,
+      "f1": 0.2932
+    },
+    "NEUTRAL": {
+      "support": 9980,
+      "predicted": 7414,
+      "precision": 0.8721,
+      "recall": 0.6479,
+      "f1": 0.7435
+    },
+    "BULLISH": {
+      "support": 1439,
+      "predicted": 636,
+      "precision": 0.3774,
+      "recall": 0.1668,
+      "f1": 0.2313
+    }
+  },
+  "balanced_accuracy": 0.4612,
+  "macro_f1": 0.4227,
+  "trivial_macro_f1": 0.2869,
+  "test_samples": 13210,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

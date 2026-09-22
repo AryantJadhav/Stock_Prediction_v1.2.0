@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "HONASA",
+  "model": "HONASA_15m",
+  "timeframe": "15m",
+  "train_windows": 7510,
+  "test_loss": 0.4996272623538971,
+  "test_accuracy": 0.6369637250900269,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7845754542083796,
+    "NEUTRAL": 0.4394125563161898,
+    "BULLISH": 2.738876732312181
+  },
+  "confusion_matrix": [
+    [
+      55,
+      53,
+      82
+    ],
+    [
+      99,
+      842,
+      149
+    ],
+    [
+      42,
+      125,
+      68
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 190,
+      "predicted": 196,
+      "precision": 0.2806,
+      "recall": 0.2895,
+      "f1": 0.285
+    },
+    "NEUTRAL": {
+      "support": 1090,
+      "predicted": 1020,
+      "precision": 0.8255,
+      "recall": 0.7725,
+      "f1": 0.7981
+    },
+    "BULLISH": {
+      "support": 235,
+      "predicted": 299,
+      "precision": 0.2274,
+      "recall": 0.2894,
+      "f1": 0.2547
+    }
+  },
+  "balanced_accuracy": 0.4505,
+  "macro_f1": 0.4459,
+  "trivial_macro_f1": 0.279,
+  "test_samples": 1515,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

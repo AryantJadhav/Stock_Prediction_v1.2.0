@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BLS",
+  "model": "BLS_45m",
+  "timeframe": "45m",
+  "train_windows": 5103,
+  "test_loss": 0.5017368793487549,
+  "test_accuracy": 0.7050290107727051,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.927710843373494,
+    "NEUTRAL": 0.4423927178153446,
+    "BULLISH": 2.512555391432792
+  },
+  "confusion_matrix": [
+    [
+      7,
+      153,
+      2
+    ],
+    [
+      38,
+      722,
+      14
+    ],
+    [
+      4,
+      94,
+      0
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 162,
+      "predicted": 49,
+      "precision": 0.1429,
+      "recall": 0.0432,
+      "f1": 0.0664
+    },
+    "NEUTRAL": {
+      "support": 774,
+      "predicted": 969,
+      "precision": 0.7451,
+      "recall": 0.9328,
+      "f1": 0.8285
+    },
+    "BULLISH": {
+      "support": 98,
+      "predicted": 16,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "balanced_accuracy": 0.3253,
+  "macro_f1": 0.2983,
+  "trivial_macro_f1": 0.2854,
+  "test_samples": 1034,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

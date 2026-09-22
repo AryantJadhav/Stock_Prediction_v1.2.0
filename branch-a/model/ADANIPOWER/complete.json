@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-14T15:55:53.502314+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "2385e580-1791-4f4e-b6d2-05bcfad09c58",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "ADANIPOWER",
+  "timeframes": {
+    "15m": {
+      "model": "ADANIPOWER_15m.keras",
+      "progress": "ADANIPOWER_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "ADANIPOWER_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "ADANIPOWER_1h.keras",
+      "progress": "ADANIPOWER_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "ADANIPOWER_3m.keras",
+      "progress": "ADANIPOWER_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "ADANIPOWER_45m.keras",
+      "progress": "ADANIPOWER_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "ADANIPOWER_5m.keras",
+      "progress": "ADANIPOWER_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "DIVISLAB",
+  "model": "DIVISLAB_45m",
+  "timeframe": "45m",
+  "train_windows": 8165,
+  "test_loss": 0.4673645794391632,
+  "test_accuracy": 0.6184689998626709,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.780047667688117,
+    "NEUTRAL": 0.4448621553884712,
+    "BULLISH": 2.5483770287141074
+  },
+  "confusion_matrix": [
+    [
+      93,
+      74,
+      65
+    ],
+    [
+      243,
+      848,
+      119
+    ],
+    [
+      82,
+      45,
+      77
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 232,
+      "predicted": 418,
+      "precision": 0.2225,
+      "recall": 0.4009,
+      "f1": 0.2862
+    },
+    "NEUTRAL": {
+      "support": 1210,
+      "predicted": 967,
+      "precision": 0.8769,
+      "recall": 0.7008,
+      "f1": 0.7791
+    },
+    "BULLISH": {
+      "support": 204,
+      "predicted": 261,
+      "precision": 0.295,
+      "recall": 0.3775,
+      "f1": 0.3312
+    }
+  },
+  "balanced_accuracy": 0.4931,
+  "macro_f1": 0.4655,
+  "trivial_macro_f1": 0.2824,
+  "test_samples": 1646,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

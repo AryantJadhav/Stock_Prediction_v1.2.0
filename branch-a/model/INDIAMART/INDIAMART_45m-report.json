@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "INDIAMART",
+  "model": "INDIAMART_45m",
+  "timeframe": "45m",
+  "train_windows": 6595,
+  "test_loss": 0.46377530694007874,
+  "test_accuracy": 0.607357382774353,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7073070607553364,
+    "NEUTRAL": 0.44116663321961336,
+    "BULLISH": 2.747916666666667
+  },
+  "confusion_matrix": [
+    [
+      63,
+      52,
+      77
+    ],
+    [
+      87,
+      677,
+      241
+    ],
+    [
+      25,
+      41,
+      69
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 192,
+      "predicted": 175,
+      "precision": 0.36,
+      "recall": 0.3281,
+      "f1": 0.3433
+    },
+    "NEUTRAL": {
+      "support": 1005,
+      "predicted": 770,
+      "precision": 0.8792,
+      "recall": 0.6736,
+      "f1": 0.7628
+    },
+    "BULLISH": {
+      "support": 135,
+      "predicted": 387,
+      "precision": 0.1783,
+      "recall": 0.5111,
+      "f1": 0.2644
+    }
+  },
+  "balanced_accuracy": 0.5043,
+  "macro_f1": 0.4568,
+  "trivial_macro_f1": 0.2867,
+  "test_samples": 1332,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "WOCKPHARMA",
+  "model": "WOCKPHARMA_3m",
+  "timeframe": "3m",
+  "train_windows": 122968,
+  "test_loss": 0.514255940914154,
+  "test_accuracy": 0.6087450981140137,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.726260946679969,
+    "NEUTRAL": 0.4369212839590395,
+    "BULLISH": 2.9031328942087495
+  },
+  "confusion_matrix": [
+    [
+      1094,
+      1732,
+      526
+    ],
+    [
+      3806,
+      13398,
+      1023
+    ],
+    [
+      891,
+      1650,
+      488
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3352,
+      "predicted": 5791,
+      "precision": 0.1889,
+      "recall": 0.3264,
+      "f1": 0.2393
+    },
+    "NEUTRAL": {
+      "support": 18227,
+      "predicted": 16780,
+      "precision": 0.7985,
+      "recall": 0.7351,
+      "f1": 0.7654
+    },
+    "BULLISH": {
+      "support": 3029,
+      "predicted": 2037,
+      "precision": 0.2396,
+      "recall": 0.1611,
+      "f1": 0.1927
+    }
+  },
+  "balanced_accuracy": 0.4075,
+  "macro_f1": 0.3991,
+  "trivial_macro_f1": 0.2837,
+  "test_samples": 24608,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "AEGISLOG",
+  "model": "AEGISLOG_3m",
+  "timeframe": "3m",
+  "train_windows": 118322,
+  "test_loss": 0.4647925794124603,
+  "test_accuracy": 0.570529580116272,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5937568503660837,
+    "NEUTRAL": 0.44536537259950165,
+    "BULLISH": 2.7092091404496954
+  },
+  "confusion_matrix": [
+    [
+      319,
+      1514,
+      1143
+    ],
+    [
+      1792,
+      12162,
+      4062
+    ],
+    [
+      288,
+      1370,
+      1028
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2976,
+      "predicted": 2399,
+      "precision": 0.133,
+      "recall": 0.1072,
+      "f1": 0.1187
+    },
+    "NEUTRAL": {
+      "support": 18016,
+      "predicted": 15046,
+      "precision": 0.8083,
+      "recall": 0.6751,
+      "f1": 0.7357
+    },
+    "BULLISH": {
+      "support": 2686,
+      "predicted": 6233,
+      "precision": 0.1649,
+      "recall": 0.3827,
+      "f1": 0.2305
+    }
+  },
+  "balanced_accuracy": 0.3883,
+  "macro_f1": 0.3616,
+  "trivial_macro_f1": 0.2881,
+  "test_samples": 23678,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

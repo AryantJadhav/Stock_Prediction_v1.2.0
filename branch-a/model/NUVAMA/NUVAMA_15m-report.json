@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "NUVAMA",
+  "model": "NUVAMA_15m",
+  "timeframe": "15m",
+  "train_windows": 8646,
+  "test_loss": 0.5822959542274475,
+  "test_accuracy": 0.7487091422080994,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.095596133190118,
+    "NEUTRAL": 0.43567649281934995,
+    "BULLISH": 2.62
+  },
+  "confusion_matrix": [
+    [
+      44,
+      77,
+      103
+    ],
+    [
+      44,
+      1189,
+      99
+    ],
+    [
+      39,
+      76,
+      72
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 224,
+      "predicted": 127,
+      "precision": 0.3465,
+      "recall": 0.1964,
+      "f1": 0.2507
+    },
+    "NEUTRAL": {
+      "support": 1332,
+      "predicted": 1342,
+      "precision": 0.886,
+      "recall": 0.8926,
+      "f1": 0.8893
+    },
+    "BULLISH": {
+      "support": 187,
+      "predicted": 274,
+      "precision": 0.2628,
+      "recall": 0.385,
+      "f1": 0.3124
+    }
+  },
+  "balanced_accuracy": 0.4913,
+  "macro_f1": 0.4841,
+  "trivial_macro_f1": 0.2888,
+  "test_samples": 1743,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

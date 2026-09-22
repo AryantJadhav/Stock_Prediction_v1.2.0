@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CANHLIFE",
+  "model": "CANHLIFE_3m",
+  "timeframe": "3m",
+  "train_windows": 8925,
+  "test_loss": 0.4760247766971588,
+  "test_accuracy": 0.6642579436302185,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9899497487437188,
+    "NEUTRAL": 0.43551456594934856,
+    "BULLISH": 2.7070063694267517
+  },
+  "confusion_matrix": [
+    [
+      111,
+      97,
+      28
+    ],
+    [
+      216,
+      1066,
+      81
+    ],
+    [
+      42,
+      140,
+      18
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 236,
+      "predicted": 369,
+      "precision": 0.3008,
+      "recall": 0.4703,
+      "f1": 0.3669
+    },
+    "NEUTRAL": {
+      "support": 1363,
+      "predicted": 1303,
+      "precision": 0.8181,
+      "recall": 0.7821,
+      "f1": 0.7997
+    },
+    "BULLISH": {
+      "support": 200,
+      "predicted": 127,
+      "precision": 0.1417,
+      "recall": 0.09,
+      "f1": 0.1101
+    }
+  },
+  "balanced_accuracy": 0.4475,
+  "macro_f1": 0.4256,
+  "trivial_macro_f1": 0.2874,
+  "test_samples": 1799,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

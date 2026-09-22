@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-15T19:42:38.384335+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "262aed2a-feb5-493a-87ab-6816bac59eb7",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "BANKINDIA",
+  "timeframes": {
+    "15m": {
+      "model": "BANKINDIA_15m.keras",
+      "progress": "BANKINDIA_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "BANKINDIA_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "BANKINDIA_1h.keras",
+      "progress": "BANKINDIA_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "BANKINDIA_3m.keras",
+      "progress": "BANKINDIA_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "BANKINDIA_45m.keras",
+      "progress": "BANKINDIA_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "BANKINDIA_5m.keras",
+      "progress": "BANKINDIA_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

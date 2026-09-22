@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "SOLARINDS",
+  "model": "SOLARINDS_15m",
+  "timeframe": "15m",
+  "train_windows": 16957,
+  "test_loss": 0.4182906150817871,
+  "test_accuracy": 0.7356828451156616,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.179040119985002,
+    "NEUTRAL": 0.4346945576661796,
+    "BULLISH": 2.597579656862745
+  },
+  "confusion_matrix": [
+    [
+      168,
+      188,
+      75
+    ],
+    [
+      208,
+      2238,
+      135
+    ],
+    [
+      155,
+      139,
+      99
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 431,
+      "predicted": 531,
+      "precision": 0.3164,
+      "recall": 0.3898,
+      "f1": 0.3493
+    },
+    "NEUTRAL": {
+      "support": 2581,
+      "predicted": 2565,
+      "precision": 0.8725,
+      "recall": 0.8671,
+      "f1": 0.8698
+    },
+    "BULLISH": {
+      "support": 393,
+      "predicted": 309,
+      "precision": 0.3204,
+      "recall": 0.2519,
+      "f1": 0.2821
+    }
+  },
+  "balanced_accuracy": 0.5029,
+  "macro_f1": 0.5004,
+  "trivial_macro_f1": 0.2874,
+  "test_samples": 3405,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

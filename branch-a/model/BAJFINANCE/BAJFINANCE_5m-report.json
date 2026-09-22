@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BAJFINANCE",
+  "model": "BAJFINANCE_5m",
+  "timeframe": "5m",
+  "train_windows": 77890,
+  "test_loss": 0.4528294503688812,
+  "test_accuracy": 0.6906105875968933,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6708500497205363,
+    "NEUTRAL": 0.4451951050829632,
+    "BULLISH": 2.635871404399323
+  },
+  "confusion_matrix": [
+    [
+      586,
+      1322,
+      149
+    ],
+    [
+      1400,
+      10032,
+      119
+    ],
+    [
+      702,
+      1132,
+      150
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2057,
+      "predicted": 2688,
+      "precision": 0.218,
+      "recall": 0.2849,
+      "f1": 0.247
+    },
+    "NEUTRAL": {
+      "support": 11551,
+      "predicted": 12486,
+      "precision": 0.8035,
+      "recall": 0.8685,
+      "f1": 0.8347
+    },
+    "BULLISH": {
+      "support": 1984,
+      "predicted": 418,
+      "precision": 0.3589,
+      "recall": 0.0756,
+      "f1": 0.1249
+    }
+  },
+  "balanced_accuracy": 0.4097,
+  "macro_f1": 0.4022,
+  "trivial_macro_f1": 0.2837,
+  "test_samples": 15592,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

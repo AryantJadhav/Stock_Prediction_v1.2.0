@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "KPITTECH",
+  "model": "KPITTECH_45m",
+  "timeframe": "45m",
+  "train_windows": 7385,
+  "test_loss": 0.6017545461654663,
+  "test_accuracy": 0.6436241865158081,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.269145639663568,
+    "NEUTRAL": 0.43708570075757575,
+    "BULLISH": 2.4616666666666664
+  },
+  "confusion_matrix": [
+    [
+      32,
+      106,
+      99
+    ],
+    [
+      55,
+      860,
+      182
+    ],
+    [
+      25,
+      64,
+      67
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 237,
+      "predicted": 112,
+      "precision": 0.2857,
+      "recall": 0.135,
+      "f1": 0.1834
+    },
+    "NEUTRAL": {
+      "support": 1097,
+      "predicted": 1030,
+      "precision": 0.835,
+      "recall": 0.784,
+      "f1": 0.8087
+    },
+    "BULLISH": {
+      "support": 156,
+      "predicted": 348,
+      "precision": 0.1925,
+      "recall": 0.4295,
+      "f1": 0.2659
+    }
+  },
+  "balanced_accuracy": 0.4495,
+  "macro_f1": 0.4193,
+  "trivial_macro_f1": 0.2827,
+  "test_samples": 1490,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

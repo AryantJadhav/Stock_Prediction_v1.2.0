@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "RADICO",
+  "model": "RADICO_5m",
+  "timeframe": "5m",
+  "train_windows": 73090,
+  "test_loss": 0.4465443193912506,
+  "test_accuracy": 0.5827637910842896,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.714577530176416,
+    "NEUTRAL": 0.44416490434867156,
+    "BULLISH": 2.630177408327036
+  },
+  "confusion_matrix": [
+    [
+      757,
+      724,
+      420
+    ],
+    [
+      3130,
+      7310,
+      391
+    ],
+    [
+      799,
+      641,
+      460
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1901,
+      "predicted": 4686,
+      "precision": 0.1615,
+      "recall": 0.3982,
+      "f1": 0.2298
+    },
+    "NEUTRAL": {
+      "support": 10831,
+      "predicted": 8675,
+      "precision": 0.8427,
+      "recall": 0.6749,
+      "f1": 0.7495
+    },
+    "BULLISH": {
+      "support": 1900,
+      "predicted": 1271,
+      "precision": 0.3619,
+      "recall": 0.2421,
+      "f1": 0.2901
+    }
+  },
+  "balanced_accuracy": 0.4384,
+  "macro_f1": 0.4231,
+  "trivial_macro_f1": 0.2836,
+  "test_samples": 14632,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

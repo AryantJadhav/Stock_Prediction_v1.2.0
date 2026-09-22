@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "HONAUT",
+  "model": "HONAUT_5m",
+  "timeframe": "5m",
+  "train_windows": 31468,
+  "test_loss": 0.4434407949447632,
+  "test_accuracy": 0.6102743148803711,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5367190648931883,
+    "NEUTRAL": 0.4499349433077396,
+    "BULLISH": 2.609286898839138
+  },
+  "confusion_matrix": [
+    [
+      247,
+      270,
+      262
+    ],
+    [
+      726,
+      3256,
+      748
+    ],
+    [
+      228,
+      224,
+      346
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 779,
+      "predicted": 1201,
+      "precision": 0.2057,
+      "recall": 0.3171,
+      "f1": 0.2495
+    },
+    "NEUTRAL": {
+      "support": 4730,
+      "predicted": 3750,
+      "precision": 0.8683,
+      "recall": 0.6884,
+      "f1": 0.7679
+    },
+    "BULLISH": {
+      "support": 798,
+      "predicted": 1356,
+      "precision": 0.2552,
+      "recall": 0.4336,
+      "f1": 0.3213
+    }
+  },
+  "balanced_accuracy": 0.4797,
+  "macro_f1": 0.4462,
+  "trivial_macro_f1": 0.2857,
+  "test_samples": 6307,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

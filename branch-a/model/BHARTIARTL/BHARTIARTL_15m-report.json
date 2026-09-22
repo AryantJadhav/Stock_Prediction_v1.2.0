@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BHARTIARTL",
+  "model": "BHARTIARTL_15m",
+  "timeframe": "15m",
+  "train_windows": 25889,
+  "test_loss": 0.35124704241752625,
+  "test_accuracy": 0.7236132621765137,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.005805178218971,
+    "NEUTRAL": 0.4373659047522511,
+    "BULLISH": 2.625392962174222
+  },
+  "confusion_matrix": [
+    [
+      217,
+      122,
+      236
+    ],
+    [
+      613,
+      3257,
+      114
+    ],
+    [
+      177,
+      173,
+      283
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 575,
+      "predicted": 1007,
+      "precision": 0.2155,
+      "recall": 0.3774,
+      "f1": 0.2743
+    },
+    "NEUTRAL": {
+      "support": 3984,
+      "predicted": 3552,
+      "precision": 0.9169,
+      "recall": 0.8175,
+      "f1": 0.8644
+    },
+    "BULLISH": {
+      "support": 633,
+      "predicted": 633,
+      "precision": 0.4471,
+      "recall": 0.4471,
+      "f1": 0.4471
+    }
+  },
+  "balanced_accuracy": 0.5473,
+  "macro_f1": 0.5286,
+  "trivial_macro_f1": 0.2895,
+  "test_samples": 5192,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

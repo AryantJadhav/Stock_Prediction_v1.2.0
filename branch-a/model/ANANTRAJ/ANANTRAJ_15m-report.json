@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "ANANTRAJ",
+  "model": "ANANTRAJ_15m",
+  "timeframe": "15m",
+  "train_windows": 15152,
+  "test_loss": 0.4489632546901703,
+  "test_accuracy": 0.6162943243980408,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6237229437229437,
+    "NEUTRAL": 0.457487922705314,
+    "BULLISH": 2.309404054260021
+  },
+  "confusion_matrix": [
+    [
+      109,
+      140,
+      201
+    ],
+    [
+      295,
+      1632,
+      330
+    ],
+    [
+      93,
+      109,
+      135
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 450,
+      "predicted": 497,
+      "precision": 0.2193,
+      "recall": 0.2422,
+      "f1": 0.2302
+    },
+    "NEUTRAL": {
+      "support": 2257,
+      "predicted": 1881,
+      "precision": 0.8676,
+      "recall": 0.7231,
+      "f1": 0.7888
+    },
+    "BULLISH": {
+      "support": 337,
+      "predicted": 666,
+      "precision": 0.2027,
+      "recall": 0.4006,
+      "f1": 0.2692
+    }
+  },
+  "balanced_accuracy": 0.4553,
+  "macro_f1": 0.4294,
+  "trivial_macro_f1": 0.2838,
+  "test_samples": 3044,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

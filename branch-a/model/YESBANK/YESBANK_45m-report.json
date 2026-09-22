@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "YESBANK",
+  "model": "YESBANK_45m",
+  "timeframe": "45m",
+  "train_windows": 8206,
+  "test_loss": 0.7107921242713928,
+  "test_accuracy": 0.5834341049194336,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7028985507246377,
+    "NEUTRAL": 0.443112479075544,
+    "BULLISH": 2.6790728044400915
+  },
+  "confusion_matrix": [
+    [
+      95,
+      139,
+      24
+    ],
+    [
+      279,
+      834,
+      60
+    ],
+    [
+      80,
+      107,
+      36
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 258,
+      "predicted": 454,
+      "precision": 0.2093,
+      "recall": 0.3682,
+      "f1": 0.2669
+    },
+    "NEUTRAL": {
+      "support": 1173,
+      "predicted": 1080,
+      "precision": 0.7722,
+      "recall": 0.711,
+      "f1": 0.7403
+    },
+    "BULLISH": {
+      "support": 223,
+      "predicted": 120,
+      "precision": 0.3,
+      "recall": 0.1614,
+      "f1": 0.2099
+    }
+  },
+  "balanced_accuracy": 0.4135,
+  "macro_f1": 0.4057,
+  "trivial_macro_f1": 0.2766,
+  "test_samples": 1654,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

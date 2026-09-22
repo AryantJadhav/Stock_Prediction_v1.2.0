@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-16T05:53:59.926604+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "ad5f24c4-0a13-4fa6-a6dd-efba89c3bc72",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "BOSCHLTD",
+  "timeframes": {
+    "15m": {
+      "model": "BOSCHLTD_15m.keras",
+      "progress": "BOSCHLTD_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "BOSCHLTD_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "BOSCHLTD_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "BOSCHLTD_3m.keras",
+      "progress": "BOSCHLTD_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "BOSCHLTD_45m.keras",
+      "progress": "BOSCHLTD_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "BOSCHLTD_5m.keras",
+      "progress": "BOSCHLTD_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "AMBER",
+  "model": "AMBER_45m",
+  "timeframe": "45m",
+  "train_windows": 5688,
+  "test_loss": 0.7255577445030212,
+  "test_accuracy": 0.4813205897808075,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.555256064690027,
+    "NEUTRAL": 0.4606413994169096,
+    "BULLISH": 2.2843373493975903
+  },
+  "confusion_matrix": [
+    [
+      57,
+      86,
+      37
+    ],
+    [
+      212,
+      442,
+      147
+    ],
+    [
+      48,
+      67,
+      55
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 180,
+      "predicted": 317,
+      "precision": 0.1798,
+      "recall": 0.3167,
+      "f1": 0.2294
+    },
+    "NEUTRAL": {
+      "support": 801,
+      "predicted": 595,
+      "precision": 0.7429,
+      "recall": 0.5518,
+      "f1": 0.6332
+    },
+    "BULLISH": {
+      "support": 170,
+      "predicted": 239,
+      "precision": 0.2301,
+      "recall": 0.3235,
+      "f1": 0.2689
+    }
+  },
+  "balanced_accuracy": 0.3973,
+  "macro_f1": 0.3772,
+  "trivial_macro_f1": 0.2736,
+  "test_samples": 1151,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

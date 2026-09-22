@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BAYERCROP",
+  "model": "BAYERCROP_15m",
+  "timeframe": "15m",
+  "train_windows": 10686,
+  "test_loss": 0.7693185210227966,
+  "test_accuracy": 0.5550906658172607,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6229749631811488,
+    "NEUTRAL": 0.44867111726917747,
+    "BULLISH": 2.564434845212383
+  },
+  "confusion_matrix": [
+    [
+      72,
+      73,
+      143
+    ],
+    [
+      240,
+      1018,
+      335
+    ],
+    [
+      79,
+      87,
+      104
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 288,
+      "predicted": 391,
+      "precision": 0.1841,
+      "recall": 0.25,
+      "f1": 0.2121
+    },
+    "NEUTRAL": {
+      "support": 1593,
+      "predicted": 1178,
+      "precision": 0.8642,
+      "recall": 0.639,
+      "f1": 0.7348
+    },
+    "BULLISH": {
+      "support": 270,
+      "predicted": 582,
+      "precision": 0.1787,
+      "recall": 0.3852,
+      "f1": 0.2441
+    }
+  },
+  "balanced_accuracy": 0.4247,
+  "macro_f1": 0.397,
+  "trivial_macro_f1": 0.2837,
+  "test_samples": 2151,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

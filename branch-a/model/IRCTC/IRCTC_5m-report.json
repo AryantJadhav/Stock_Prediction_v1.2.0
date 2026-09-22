@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "IRCTC",
+  "model": "IRCTC_5m",
+  "timeframe": "5m",
+  "train_windows": 77874,
+  "test_loss": 0.4670417904853821,
+  "test_accuracy": 0.669253945350647,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7974997305744154,
+    "NEUTRAL": 0.4396531282815623,
+    "BULLISH": 2.7172615932167905
+  },
+  "confusion_matrix": [
+    [
+      326,
+      1274,
+      663
+    ],
+    [
+      953,
+      9530,
+      933
+    ],
+    [
+      273,
+      1060,
+      577
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2263,
+      "predicted": 1552,
+      "precision": 0.2101,
+      "recall": 0.1441,
+      "f1": 0.1709
+    },
+    "NEUTRAL": {
+      "support": 11416,
+      "predicted": 11864,
+      "precision": 0.8033,
+      "recall": 0.8348,
+      "f1": 0.8187
+    },
+    "BULLISH": {
+      "support": 1910,
+      "predicted": 2173,
+      "precision": 0.2655,
+      "recall": 0.3021,
+      "f1": 0.2826
+    }
+  },
+  "balanced_accuracy": 0.427,
+  "macro_f1": 0.4241,
+  "trivial_macro_f1": 0.2818,
+  "test_samples": 15589,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

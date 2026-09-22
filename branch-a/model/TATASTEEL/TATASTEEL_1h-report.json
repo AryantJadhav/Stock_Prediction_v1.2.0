@@ -1,0 +1,67 @@
+{
+  "experiment": "test_100k",
+  "symbol": "TATASTEEL",
+  "model": "TATASTEEL_1h",
+  "timeframe": "1h",
+  "train_windows": 6126,
+  "test_loss": 0.578172504901886,
+  "test_accuracy": 0.6672051548957825,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6657963446475197,
+    "NEUTRAL": 0.45067314058706687,
+    "BULLISH": 2.4632086851628467
+  },
+  "confusion_matrix": [
+    [
+      0,
+      128,
+      22
+    ],
+    [
+      0,
+      797,
+      98
+    ],
+    [
+      0,
+      164,
+      29
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 150,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "NEUTRAL": {
+      "support": 895,
+      "predicted": 1089,
+      "precision": 0.7319,
+      "recall": 0.8905,
+      "f1": 0.8034
+    },
+    "BULLISH": {
+      "support": 193,
+      "predicted": 149,
+      "precision": 0.1946,
+      "recall": 0.1503,
+      "f1": 0.1696
+    }
+  },
+  "balanced_accuracy": 0.3469,
+  "macro_f1": 0.3243,
+  "trivial_macro_f1": 0.2797,
+  "test_samples": 1238,
+  "head": "attention",
+  "degenerate": true,
+  "degenerate_reasons": [
+    "never predicts BEARISH"
+  ]
+}

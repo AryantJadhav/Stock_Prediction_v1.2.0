@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "JBCHEPHARM",
+  "model": "JBCHEPHARM_5m",
+  "timeframe": "5m",
+  "train_windows": 65558,
+  "test_loss": 0.47289496660232544,
+  "test_accuracy": 0.5185129046440125,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8376401333160195,
+    "NEUTRAL": 0.44000134232692373,
+    "BULLISH": 2.6675618489583335
+  },
+  "confusion_matrix": [
+    [
+      931,
+      343,
+      198
+    ],
+    [
+      4089,
+      5662,
+      203
+    ],
+    [
+      953,
+      534,
+      213
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1472,
+      "predicted": 5973,
+      "precision": 0.1559,
+      "recall": 0.6325,
+      "f1": 0.2501
+    },
+    "NEUTRAL": {
+      "support": 9954,
+      "predicted": 6539,
+      "precision": 0.8659,
+      "recall": 0.5688,
+      "f1": 0.6866
+    },
+    "BULLISH": {
+      "support": 1700,
+      "predicted": 614,
+      "precision": 0.3469,
+      "recall": 0.1253,
+      "f1": 0.1841
+    }
+  },
+  "balanced_accuracy": 0.4422,
+  "macro_f1": 0.3736,
+  "trivial_macro_f1": 0.2875,
+  "test_samples": 13126,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

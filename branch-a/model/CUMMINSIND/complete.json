@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-18T07:07:59.035417+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "4b611de6-ceee-477d-beb8-b304c550d30a",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "CUMMINSIND",
+  "timeframes": {
+    "15m": {
+      "model": "CUMMINSIND_15m.keras",
+      "progress": "CUMMINSIND_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "CUMMINSIND_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "CUMMINSIND_1h.keras",
+      "progress": "CUMMINSIND_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "CUMMINSIND_3m.keras",
+      "progress": "CUMMINSIND_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "CUMMINSIND_45m.keras",
+      "progress": "CUMMINSIND_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "CUMMINSIND_5m.keras",
+      "progress": "CUMMINSIND_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

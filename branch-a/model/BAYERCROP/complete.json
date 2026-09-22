@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-15T20:49:03.404551+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "79b38d2e-b90f-4660-a069-792f962bfa17",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "BAYERCROP",
+  "timeframes": {
+    "15m": {
+      "model": "BAYERCROP_15m.keras",
+      "progress": "BAYERCROP_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "BAYERCROP_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "BAYERCROP_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "BAYERCROP_3m.keras",
+      "progress": "BAYERCROP_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "BAYERCROP_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "BAYERCROP_5m.keras",
+      "progress": "BAYERCROP_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

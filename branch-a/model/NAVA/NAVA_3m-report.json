@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "NAVA",
+  "model": "NAVA_3m",
+  "timeframe": "3m",
+  "train_windows": 102341,
+  "test_loss": 0.4749331772327423,
+  "test_accuracy": 0.5958890914916992,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8232778835278216,
+    "NEUTRAL": 0.4358348664486236,
+    "BULLISH": 2.846126035930808
+  },
+  "confusion_matrix": [
+    [
+      772,
+      1177,
+      554
+    ],
+    [
+      3496,
+      10902,
+      928
+    ],
+    [
+      898,
+      1224,
+      531
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2503,
+      "predicted": 5166,
+      "precision": 0.1494,
+      "recall": 0.3084,
+      "f1": 0.2013
+    },
+    "NEUTRAL": {
+      "support": 15326,
+      "predicted": 13303,
+      "precision": 0.8195,
+      "recall": 0.7113,
+      "f1": 0.7616
+    },
+    "BULLISH": {
+      "support": 2653,
+      "predicted": 2013,
+      "precision": 0.2638,
+      "recall": 0.2002,
+      "f1": 0.2276
+    }
+  },
+  "balanced_accuracy": 0.4066,
+  "macro_f1": 0.3968,
+  "trivial_macro_f1": 0.2853,
+  "test_samples": 20482,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

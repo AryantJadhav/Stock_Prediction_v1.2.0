@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-31T19:06:50.808556+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "83a51ca8-7418-48ac-9e1b-61dbb99cf28a",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "TATACHEM",
+  "timeframes": {
+    "15m": {
+      "model": "TATACHEM_15m.keras",
+      "progress": "TATACHEM_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "TATACHEM_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "TATACHEM_1h.keras",
+      "progress": "TATACHEM_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "TATACHEM_3m.keras",
+      "progress": "TATACHEM_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "TATACHEM_45m.keras",
+      "progress": "TATACHEM_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "TATACHEM_5m.keras",
+      "progress": "TATACHEM_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

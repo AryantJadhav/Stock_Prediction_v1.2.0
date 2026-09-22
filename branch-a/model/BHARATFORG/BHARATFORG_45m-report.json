@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BHARATFORG",
+  "model": "BHARATFORG_45m",
+  "timeframe": "45m",
+  "train_windows": 8069,
+  "test_loss": 0.4534912109375,
+  "test_accuracy": 0.6041794419288635,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7361817565276363,
+    "NEUTRAL": 0.44768086995117623,
+    "BULLISH": 2.495052566481138
+  },
+  "confusion_matrix": [
+    [
+      103,
+      40,
+      70
+    ],
+    [
+      280,
+      807,
+      125
+    ],
+    [
+      95,
+      34,
+      73
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 213,
+      "predicted": 478,
+      "precision": 0.2155,
+      "recall": 0.4836,
+      "f1": 0.2981
+    },
+    "NEUTRAL": {
+      "support": 1212,
+      "predicted": 881,
+      "precision": 0.916,
+      "recall": 0.6658,
+      "f1": 0.7711
+    },
+    "BULLISH": {
+      "support": 202,
+      "predicted": 268,
+      "precision": 0.2724,
+      "recall": 0.3614,
+      "f1": 0.3106
+    }
+  },
+  "balanced_accuracy": 0.5036,
+  "macro_f1": 0.4599,
+  "trivial_macro_f1": 0.2846,
+  "test_samples": 1627,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

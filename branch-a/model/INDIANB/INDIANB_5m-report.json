@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "INDIANB",
+  "model": "INDIANB_5m",
+  "timeframe": "5m",
+  "train_windows": 76672,
+  "test_loss": 0.4726276993751526,
+  "test_accuracy": 0.5752540826797485,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.65723989741457,
+    "NEUTRAL": 0.44574670945537415,
+    "BULLISH": 2.6298964121561363
+  },
+  "confusion_matrix": [
+    [
+      709,
+      812,
+      415
+    ],
+    [
+      3174,
+      7492,
+      451
+    ],
+    [
+      843,
+      824,
+      628
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1936,
+      "predicted": 4726,
+      "precision": 0.15,
+      "recall": 0.3662,
+      "f1": 0.2128
+    },
+    "NEUTRAL": {
+      "support": 11117,
+      "predicted": 9128,
+      "precision": 0.8208,
+      "recall": 0.6739,
+      "f1": 0.7401
+    },
+    "BULLISH": {
+      "support": 2295,
+      "predicted": 1494,
+      "precision": 0.4203,
+      "recall": 0.2736,
+      "f1": 0.3315
+    }
+  },
+  "balanced_accuracy": 0.4379,
+  "macro_f1": 0.4281,
+  "trivial_macro_f1": 0.28,
+  "test_samples": 15348,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

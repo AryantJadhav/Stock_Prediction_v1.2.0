@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "AJANTPHARM",
+  "model": "AJANTPHARM_45m",
+  "timeframe": "45m",
+  "train_windows": 5813,
+  "test_loss": 0.55818110704422,
+  "test_accuracy": 0.6139456033706665,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6689623507805327,
+    "NEUTRAL": 0.4578607435412728,
+    "BULLISH": 2.2662768031189082
+  },
+  "confusion_matrix": [
+    [
+      9,
+      122,
+      37
+    ],
+    [
+      39,
+      675,
+      115
+    ],
+    [
+      14,
+      127,
+      38
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 168,
+      "predicted": 62,
+      "precision": 0.1452,
+      "recall": 0.0536,
+      "f1": 0.0783
+    },
+    "NEUTRAL": {
+      "support": 829,
+      "predicted": 924,
+      "precision": 0.7305,
+      "recall": 0.8142,
+      "f1": 0.7701
+    },
+    "BULLISH": {
+      "support": 179,
+      "predicted": 190,
+      "precision": 0.2,
+      "recall": 0.2123,
+      "f1": 0.206
+    }
+  },
+  "balanced_accuracy": 0.36,
+  "macro_f1": 0.3515,
+  "trivial_macro_f1": 0.2756,
+  "test_samples": 1176,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

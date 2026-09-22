@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "MAHABANK",
+  "model": "MAHABANK_15m",
+  "timeframe": "15m",
+  "train_windows": 23388,
+  "test_loss": 0.4441913962364197,
+  "test_accuracy": 0.7482413053512573,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.1794453507340945,
+    "NEUTRAL": 0.4284222674067154,
+    "BULLISH": 2.846294267981015
+  },
+  "confusion_matrix": [
+    [
+      212,
+      214,
+      112
+    ],
+    [
+      292,
+      3183,
+      90
+    ],
+    [
+      231,
+      242,
+      115
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 538,
+      "predicted": 735,
+      "precision": 0.2884,
+      "recall": 0.3941,
+      "f1": 0.3331
+    },
+    "NEUTRAL": {
+      "support": 3565,
+      "predicted": 3639,
+      "precision": 0.8747,
+      "recall": 0.8928,
+      "f1": 0.8837
+    },
+    "BULLISH": {
+      "support": 588,
+      "predicted": 317,
+      "precision": 0.3628,
+      "recall": 0.1956,
+      "f1": 0.2541
+    }
+  },
+  "balanced_accuracy": 0.4942,
+  "macro_f1": 0.4903,
+  "trivial_macro_f1": 0.2879,
+  "test_samples": 4691,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

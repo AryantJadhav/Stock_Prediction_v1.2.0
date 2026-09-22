@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "SBILIFE",
+  "model": "SBILIFE_45m",
+  "timeframe": "45m",
+  "train_windows": 8197,
+  "test_loss": 0.4234742820262909,
+  "test_accuracy": 0.6588021516799927,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8226584022038566,
+    "NEUTRAL": 0.44645969498910676,
+    "BULLISH": 2.463781184250075
+  },
+  "confusion_matrix": [
+    [
+      87,
+      53,
+      83
+    ],
+    [
+      189,
+      945,
+      114
+    ],
+    [
+      54,
+      71,
+      57
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 223,
+      "predicted": 330,
+      "precision": 0.2636,
+      "recall": 0.3901,
+      "f1": 0.3146
+    },
+    "NEUTRAL": {
+      "support": 1248,
+      "predicted": 1069,
+      "precision": 0.884,
+      "recall": 0.7572,
+      "f1": 0.8157
+    },
+    "BULLISH": {
+      "support": 182,
+      "predicted": 254,
+      "precision": 0.2244,
+      "recall": 0.3132,
+      "f1": 0.2615
+    }
+  },
+  "balanced_accuracy": 0.4868,
+  "macro_f1": 0.4639,
+  "trivial_macro_f1": 0.2868,
+  "test_samples": 1653,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

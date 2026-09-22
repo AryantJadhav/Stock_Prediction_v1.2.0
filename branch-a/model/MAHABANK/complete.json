@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-25T05:55:03.179280+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "4b872a79-1188-4ff2-bdb9-84bfeae414b0",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "MAHABANK",
+  "timeframes": {
+    "15m": {
+      "model": "MAHABANK_15m.keras",
+      "progress": "MAHABANK_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "MAHABANK_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "MAHABANK_1h.keras",
+      "progress": "MAHABANK_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "MAHABANK_3m.keras",
+      "progress": "MAHABANK_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "MAHABANK_45m.keras",
+      "progress": "MAHABANK_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "MAHABANK_5m.keras",
+      "progress": "MAHABANK_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

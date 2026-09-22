@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "FEDERALBNK",
+  "model": "FEDERALBNK_1h",
+  "timeframe": "1h",
+  "train_windows": 6123,
+  "test_loss": 0.8928557634353638,
+  "test_accuracy": 0.6082391142845154,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6540962288686605,
+    "NEUTRAL": 0.4561913276709879,
+    "BULLISH": 2.319318181818182
+  },
+  "confusion_matrix": [
+    [
+      54,
+      54,
+      69
+    ],
+    [
+      127,
+      639,
+      120
+    ],
+    [
+      43,
+      72,
+      60
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 177,
+      "predicted": 224,
+      "precision": 0.2411,
+      "recall": 0.3051,
+      "f1": 0.2693
+    },
+    "NEUTRAL": {
+      "support": 886,
+      "predicted": 765,
+      "precision": 0.8353,
+      "recall": 0.7212,
+      "f1": 0.7741
+    },
+    "BULLISH": {
+      "support": 175,
+      "predicted": 249,
+      "precision": 0.241,
+      "recall": 0.3429,
+      "f1": 0.283
+    }
+  },
+  "balanced_accuracy": 0.4564,
+  "macro_f1": 0.4421,
+  "trivial_macro_f1": 0.2781,
+  "test_samples": 1238,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

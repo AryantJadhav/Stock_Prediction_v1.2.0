@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-31T17:19:44.255334+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "eba30ff1-733b-44dd-82ca-faf1b4cce38b",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "SWIGGY",
+  "timeframes": {
+    "15m": {
+      "model": "SWIGGY_15m.keras",
+      "progress": "SWIGGY_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "SWIGGY_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "SWIGGY_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "SWIGGY_3m.keras",
+      "progress": "SWIGGY_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "SWIGGY_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "SWIGGY_5m.keras",
+      "progress": "SWIGGY_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

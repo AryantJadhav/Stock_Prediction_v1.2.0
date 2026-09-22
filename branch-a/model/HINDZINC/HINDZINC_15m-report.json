@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "HINDZINC",
+  "model": "HINDZINC_15m",
+  "timeframe": "15m",
+  "train_windows": 25076,
+  "test_loss": 0.38924238085746765,
+  "test_accuracy": 0.7914098501205444,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.0153920153920155,
+    "NEUTRAL": 0.4294203270827982,
+    "BULLISH": 2.9442291886814607
+  },
+  "confusion_matrix": [
+    [
+      123,
+      241,
+      205
+    ],
+    [
+      117,
+      3653,
+      124
+    ],
+    [
+      144,
+      218,
+      204
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 569,
+      "predicted": 384,
+      "precision": 0.3203,
+      "recall": 0.2162,
+      "f1": 0.2581
+    },
+    "NEUTRAL": {
+      "support": 3894,
+      "predicted": 4112,
+      "precision": 0.8884,
+      "recall": 0.9381,
+      "f1": 0.9126
+    },
+    "BULLISH": {
+      "support": 566,
+      "predicted": 533,
+      "precision": 0.3827,
+      "recall": 0.3604,
+      "f1": 0.3712
+    }
+  },
+  "balanced_accuracy": 0.5049,
+  "macro_f1": 0.514,
+  "trivial_macro_f1": 0.2909,
+  "test_samples": 5029,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

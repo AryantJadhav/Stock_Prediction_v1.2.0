@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "EIHOTEL",
+  "model": "EIHOTEL_15m",
+  "timeframe": "15m",
+  "train_windows": 15330,
+  "test_loss": 0.4611579477787018,
+  "test_accuracy": 0.6422078013420105,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.796934865900383,
+    "NEUTRAL": 0.44185041072200604,
+    "BULLISH": 2.6367389060887514
+  },
+  "confusion_matrix": [
+    [
+      96,
+      168,
+      143
+    ],
+    [
+      248,
+      1715,
+      316
+    ],
+    [
+      84,
+      143,
+      167
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 407,
+      "predicted": 428,
+      "precision": 0.2243,
+      "recall": 0.2359,
+      "f1": 0.2299
+    },
+    "NEUTRAL": {
+      "support": 2279,
+      "predicted": 2026,
+      "precision": 0.8465,
+      "recall": 0.7525,
+      "f1": 0.7967
+    },
+    "BULLISH": {
+      "support": 394,
+      "predicted": 626,
+      "precision": 0.2668,
+      "recall": 0.4239,
+      "f1": 0.3275
+    }
+  },
+  "balanced_accuracy": 0.4708,
+  "macro_f1": 0.4514,
+  "trivial_macro_f1": 0.2835,
+  "test_samples": 3080,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

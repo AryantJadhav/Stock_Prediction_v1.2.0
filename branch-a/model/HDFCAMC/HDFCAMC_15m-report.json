@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "HDFCAMC",
+  "model": "HDFCAMC_15m",
+  "timeframe": "15m",
+  "train_windows": 25684,
+  "test_loss": 0.3990743160247803,
+  "test_accuracy": 0.6590953469276428,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9140004538234625,
+    "NEUTRAL": 0.4341446923597025,
+    "BULLISH": 2.829257545714915
+  },
+  "confusion_matrix": [
+    [
+      232,
+      195,
+      242
+    ],
+    [
+      766,
+      2907,
+      173
+    ],
+    [
+      228,
+      152,
+      256
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 669,
+      "predicted": 1226,
+      "precision": 0.1892,
+      "recall": 0.3468,
+      "f1": 0.2449
+    },
+    "NEUTRAL": {
+      "support": 3846,
+      "predicted": 3254,
+      "precision": 0.8934,
+      "recall": 0.7559,
+      "f1": 0.8189
+    },
+    "BULLISH": {
+      "support": 636,
+      "predicted": 671,
+      "precision": 0.3815,
+      "recall": 0.4025,
+      "f1": 0.3917
+    }
+  },
+  "balanced_accuracy": 0.5017,
+  "macro_f1": 0.4852,
+  "trivial_macro_f1": 0.285,
+  "test_samples": 5151,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

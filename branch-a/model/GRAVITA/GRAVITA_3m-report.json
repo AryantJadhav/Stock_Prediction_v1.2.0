@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "GRAVITA",
+  "model": "GRAVITA_3m",
+  "timeframe": "3m",
+  "train_windows": 98156,
+  "test_loss": 0.45877423882484436,
+  "test_accuracy": 0.5944514870643616,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8751025190392503,
+    "NEUTRAL": 0.43679050912019796,
+    "BULLISH": 2.7566489735164432
+  },
+  "confusion_matrix": [
+    [
+      986,
+      1175,
+      389
+    ],
+    [
+      4227,
+      10351,
+      275
+    ],
+    [
+      854,
+      1047,
+      341
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2550,
+      "predicted": 6067,
+      "precision": 0.1625,
+      "recall": 0.3867,
+      "f1": 0.2288
+    },
+    "NEUTRAL": {
+      "support": 14853,
+      "predicted": 12573,
+      "precision": 0.8233,
+      "recall": 0.6969,
+      "f1": 0.7548
+    },
+    "BULLISH": {
+      "support": 2242,
+      "predicted": 1005,
+      "precision": 0.3393,
+      "recall": 0.1521,
+      "f1": 0.21
+    }
+  },
+  "balanced_accuracy": 0.4119,
+  "macro_f1": 0.3979,
+  "trivial_macro_f1": 0.287,
+  "test_samples": 19645,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "LALPATHLAB",
+  "model": "LALPATHLAB_5m",
+  "timeframe": "5m",
+  "train_windows": 76459,
+  "test_loss": 0.4234894812107086,
+  "test_accuracy": 0.5219863057136536,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5432924192529023,
+    "NEUTRAL": 0.4477885538922857,
+    "BULLISH": 2.676573548974305
+  },
+  "confusion_matrix": [
+    [
+      544,
+      494,
+      746
+    ],
+    [
+      3773,
+      6832,
+      965
+    ],
+    [
+      677,
+      661,
+      613
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1784,
+      "predicted": 4994,
+      "precision": 0.1089,
+      "recall": 0.3049,
+      "f1": 0.1605
+    },
+    "NEUTRAL": {
+      "support": 11570,
+      "predicted": 7987,
+      "precision": 0.8554,
+      "recall": 0.5905,
+      "f1": 0.6987
+    },
+    "BULLISH": {
+      "support": 1951,
+      "predicted": 2324,
+      "precision": 0.2638,
+      "recall": 0.3142,
+      "f1": 0.2868
+    }
+  },
+  "balanced_accuracy": 0.4032,
+  "macro_f1": 0.382,
+  "trivial_macro_f1": 0.287,
+  "test_samples": 15305,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

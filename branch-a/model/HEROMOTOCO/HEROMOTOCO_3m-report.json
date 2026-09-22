@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "HEROMOTOCO",
+  "model": "HEROMOTOCO_3m",
+  "timeframe": "3m",
+  "train_windows": 129861,
+  "test_loss": 0.45520222187042236,
+  "test_accuracy": 0.5218579173088074,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6549926398429835,
+    "NEUTRAL": 0.44477667149594646,
+    "BULLISH": 2.666440803252433
+  },
+  "confusion_matrix": [
+    [
+      634,
+      1366,
+      1370
+    ],
+    [
+      3416,
+      11412,
+      4509
+    ],
+    [
+      612,
+      1152,
+      1515
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3370,
+      "predicted": 4662,
+      "precision": 0.136,
+      "recall": 0.1881,
+      "f1": 0.1579
+    },
+    "NEUTRAL": {
+      "support": 19337,
+      "predicted": 13930,
+      "precision": 0.8192,
+      "recall": 0.5902,
+      "f1": 0.6861
+    },
+    "BULLISH": {
+      "support": 3279,
+      "predicted": 7394,
+      "precision": 0.2049,
+      "recall": 0.462,
+      "f1": 0.2839
+    }
+  },
+  "balanced_accuracy": 0.4134,
+  "macro_f1": 0.376,
+  "trivial_macro_f1": 0.2844,
+  "test_samples": 25986,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

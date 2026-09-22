@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "AARTIIND",
+  "model": "AARTIIND_1h",
+  "timeframe": "1h",
+  "train_windows": 5737,
+  "test_loss": 0.5083990693092346,
+  "test_accuracy": 0.4677002727985382,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.268485567417952,
+    "NEUTRAL": 0.4752319416832339,
+    "BULLISH": 2.1980842911877394
+  },
+  "confusion_matrix": [
+    [
+      20,
+      104,
+      67
+    ],
+    [
+      107,
+      467,
+      224
+    ],
+    [
+      38,
+      78,
+      56
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 191,
+      "predicted": 165,
+      "precision": 0.1212,
+      "recall": 0.1047,
+      "f1": 0.1124
+    },
+    "NEUTRAL": {
+      "support": 798,
+      "predicted": 649,
+      "precision": 0.7196,
+      "recall": 0.5852,
+      "f1": 0.6455
+    },
+    "BULLISH": {
+      "support": 172,
+      "predicted": 347,
+      "precision": 0.1614,
+      "recall": 0.3256,
+      "f1": 0.2158
+    }
+  },
+  "balanced_accuracy": 0.3385,
+  "macro_f1": 0.3246,
+  "trivial_macro_f1": 0.2716,
+  "test_samples": 1161,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

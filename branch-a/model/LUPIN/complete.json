@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-25T05:25:39.495039+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "6db9a4ce-62c9-4132-aa80-725b550445f4",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "LUPIN",
+  "timeframes": {
+    "15m": {
+      "model": "LUPIN_15m.keras",
+      "progress": "LUPIN_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "LUPIN_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "LUPIN_1h.keras",
+      "progress": "LUPIN_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "LUPIN_3m.keras",
+      "progress": "LUPIN_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "LUPIN_45m.keras",
+      "progress": "LUPIN_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "LUPIN_5m.keras",
+      "progress": "LUPIN_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

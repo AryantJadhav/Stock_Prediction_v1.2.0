@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "DOMS",
+  "model": "DOMS_15m",
+  "timeframe": "15m",
+  "train_windows": 6540,
+  "test_loss": 0.9735805988311768,
+  "test_accuracy": 0.6684330105781555,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.224852071005917,
+    "NEUTRAL": 0.4373119358074223,
+    "BULLISH": 2.4800910125142206
+  },
+  "confusion_matrix": [
+    [
+      64,
+      66,
+      41
+    ],
+    [
+      103,
+      768,
+      101
+    ],
+    [
+      35,
+      92,
+      51
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 171,
+      "predicted": 202,
+      "precision": 0.3168,
+      "recall": 0.3743,
+      "f1": 0.3432
+    },
+    "NEUTRAL": {
+      "support": 972,
+      "predicted": 926,
+      "precision": 0.8294,
+      "recall": 0.7901,
+      "f1": 0.8093
+    },
+    "BULLISH": {
+      "support": 178,
+      "predicted": 193,
+      "precision": 0.2642,
+      "recall": 0.2865,
+      "f1": 0.2749
+    }
+  },
+  "balanced_accuracy": 0.4836,
+  "macro_f1": 0.4758,
+  "trivial_macro_f1": 0.2826,
+  "test_samples": 1321,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

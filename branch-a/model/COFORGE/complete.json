@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-17T01:16:35.347309+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "3d014320-3913-4896-9be4-59bea7f07594",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "COFORGE",
+  "timeframes": {
+    "15m": {
+      "model": "COFORGE_15m.keras",
+      "progress": "COFORGE_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "COFORGE_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "COFORGE_1h.keras",
+      "progress": "COFORGE_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "COFORGE_3m.keras",
+      "progress": "COFORGE_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "COFORGE_45m.keras",
+      "progress": "COFORGE_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "COFORGE_5m.keras",
+      "progress": "COFORGE_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ASIANPAINT",
+  "model": "ASIANPAINT_15m",
+  "timeframe": "15m",
+  "train_windows": 25888,
+  "test_loss": 0.3752196729183197,
+  "test_accuracy": 0.7393565773963928,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.065482534043813,
+    "NEUTRAL": 0.4310786958404103,
+    "BULLISH": 2.8246590289143483
+  },
+  "confusion_matrix": [
+    [
+      257,
+      222,
+      153
+    ],
+    [
+      159,
+      3435,
+      360
+    ],
+    [
+      268,
+      191,
+      146
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 632,
+      "predicted": 684,
+      "precision": 0.3757,
+      "recall": 0.4066,
+      "f1": 0.3906
+    },
+    "NEUTRAL": {
+      "support": 3954,
+      "predicted": 3848,
+      "precision": 0.8927,
+      "recall": 0.8687,
+      "f1": 0.8805
+    },
+    "BULLISH": {
+      "support": 605,
+      "predicted": 659,
+      "precision": 0.2215,
+      "recall": 0.2413,
+      "f1": 0.231
+    }
+  },
+  "balanced_accuracy": 0.5055,
+  "macro_f1": 0.5007,
+  "trivial_macro_f1": 0.2882,
+  "test_samples": 5191,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

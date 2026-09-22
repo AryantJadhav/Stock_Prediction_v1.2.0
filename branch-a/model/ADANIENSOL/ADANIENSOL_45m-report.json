@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "ADANIENSOL",
+  "model": "ADANIENSOL_45m",
+  "timeframe": "45m",
+  "train_windows": 7109,
+  "test_loss": 0.5707674622535706,
+  "test_accuracy": 0.509407639503479,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6300406955234923,
+    "NEUTRAL": 0.4581722093323021,
+    "BULLISH": 2.2873230373230373
+  },
+  "confusion_matrix": [
+    [
+      90,
+      96,
+      44
+    ],
+    [
+      274,
+      599,
+      133
+    ],
+    [
+      79,
+      78,
+      42
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 230,
+      "predicted": 443,
+      "precision": 0.2032,
+      "recall": 0.3913,
+      "f1": 0.2675
+    },
+    "NEUTRAL": {
+      "support": 1006,
+      "predicted": 773,
+      "precision": 0.7749,
+      "recall": 0.5954,
+      "f1": 0.6734
+    },
+    "BULLISH": {
+      "support": 199,
+      "predicted": 219,
+      "precision": 0.1918,
+      "recall": 0.2111,
+      "f1": 0.201
+    }
+  },
+  "balanced_accuracy": 0.3993,
+  "macro_f1": 0.3806,
+  "trivial_macro_f1": 0.2748,
+  "test_samples": 1435,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

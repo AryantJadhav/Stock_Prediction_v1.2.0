@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-17T04:17:58.312365+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "8a716ebf-f192-43d3-b698-1bfca51382e2",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "COROMANDEL",
+  "timeframes": {
+    "15m": {
+      "model": "COROMANDEL_15m.keras",
+      "progress": "COROMANDEL_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "COROMANDEL_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "COROMANDEL_1h.keras",
+      "progress": "COROMANDEL_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "COROMANDEL_3m.keras",
+      "progress": "COROMANDEL_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "COROMANDEL_45m.keras",
+      "progress": "COROMANDEL_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "COROMANDEL_5m.keras",
+      "progress": "COROMANDEL_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

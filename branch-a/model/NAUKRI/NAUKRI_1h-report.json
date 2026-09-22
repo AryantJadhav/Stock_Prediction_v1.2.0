@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "NAUKRI",
+  "model": "NAUKRI_1h",
+  "timeframe": "1h",
+  "train_windows": 6038,
+  "test_loss": 0.5702065825462341,
+  "test_accuracy": 0.6453726291656494,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5639065817409765,
+    "NEUTRAL": 0.455045594995855,
+    "BULLISH": 2.424899598393574
+  },
+  "confusion_matrix": [
+    [
+      5,
+      119,
+      49
+    ],
+    [
+      2,
+      729,
+      167
+    ],
+    [
+      1,
+      95,
+      54
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 173,
+      "predicted": 8,
+      "precision": 0.625,
+      "recall": 0.0289,
+      "f1": 0.0552
+    },
+    "NEUTRAL": {
+      "support": 898,
+      "predicted": 943,
+      "precision": 0.7731,
+      "recall": 0.8118,
+      "f1": 0.792
+    },
+    "BULLISH": {
+      "support": 150,
+      "predicted": 270,
+      "precision": 0.2,
+      "recall": 0.36,
+      "f1": 0.2571
+    }
+  },
+  "balanced_accuracy": 0.4002,
+  "macro_f1": 0.3681,
+  "trivial_macro_f1": 0.2825,
+  "test_samples": 1221,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

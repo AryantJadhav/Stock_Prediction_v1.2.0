@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-09-01T00:21:43.537892+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "09327b38-6db6-4d63-a6ec-254eb5796ed8",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "THELEELA",
+  "timeframes": {
+    "15m": {
+      "model": null,
+      "progress": "THELEELA_15m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1d": {
+      "model": null,
+      "progress": "THELEELA_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "THELEELA_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "THELEELA_3m.keras",
+      "progress": "THELEELA_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "THELEELA_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "THELEELA_5m.keras",
+      "progress": "THELEELA_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BAJAJHLDNG",
+  "model": "BAJAJHLDNG_5m",
+  "timeframe": "5m",
+  "train_windows": 59498,
+  "test_loss": 0.46386241912841797,
+  "test_accuracy": 0.6775222420692444,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9814592102625777,
+    "NEUTRAL": 0.43789421003437035,
+    "BULLISH": 2.6251047871166997
+  },
+  "confusion_matrix": [
+    [
+      306,
+      841,
+      526
+    ],
+    [
+      914,
+      7383,
+      427
+    ],
+    [
+      311,
+      823,
+      383
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1673,
+      "predicted": 1531,
+      "precision": 0.1999,
+      "recall": 0.1829,
+      "f1": 0.191
+    },
+    "NEUTRAL": {
+      "support": 8724,
+      "predicted": 9047,
+      "precision": 0.8161,
+      "recall": 0.8463,
+      "f1": 0.8309
+    },
+    "BULLISH": {
+      "support": 1517,
+      "predicted": 1336,
+      "precision": 0.2867,
+      "recall": 0.2525,
+      "f1": 0.2685
+    }
+  },
+  "balanced_accuracy": 0.4272,
+  "macro_f1": 0.4301,
+  "trivial_macro_f1": 0.2818,
+  "test_samples": 11914,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

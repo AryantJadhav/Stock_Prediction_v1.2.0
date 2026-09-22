@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "NETWEB",
+  "model": "NETWEB_15m",
+  "timeframe": "15m",
+  "train_windows": 10267,
+  "test_loss": 0.43338707089424133,
+  "test_accuracy": 0.7590711116790771,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.210444027517198,
+    "NEUTRAL": 0.4284879596010183,
+    "BULLISH": 2.819055464030752
+  },
+  "confusion_matrix": [
+    [
+      65,
+      62,
+      88
+    ],
+    [
+      39,
+      1390,
+      190
+    ],
+    [
+      46,
+      73,
+      114
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 215,
+      "predicted": 150,
+      "precision": 0.4333,
+      "recall": 0.3023,
+      "f1": 0.3562
+    },
+    "NEUTRAL": {
+      "support": 1619,
+      "predicted": 1525,
+      "precision": 0.9115,
+      "recall": 0.8586,
+      "f1": 0.8842
+    },
+    "BULLISH": {
+      "support": 233,
+      "predicted": 392,
+      "precision": 0.2908,
+      "recall": 0.4893,
+      "f1": 0.3648
+    }
+  },
+  "balanced_accuracy": 0.5501,
+  "macro_f1": 0.5351,
+  "trivial_macro_f1": 0.2928,
+  "test_samples": 2067,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

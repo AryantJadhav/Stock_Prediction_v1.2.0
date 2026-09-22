@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-15T17:39:54.851974+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "69b6207c-1467-4161-ada3-9dbacecf2a02",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "BALRAMCHIN",
+  "timeframes": {
+    "15m": {
+      "model": "BALRAMCHIN_15m.keras",
+      "progress": "BALRAMCHIN_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "BALRAMCHIN_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "BALRAMCHIN_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "BALRAMCHIN_3m.keras",
+      "progress": "BALRAMCHIN_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "BALRAMCHIN_45m.keras",
+      "progress": "BALRAMCHIN_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "BALRAMCHIN_5m.keras",
+      "progress": "BALRAMCHIN_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

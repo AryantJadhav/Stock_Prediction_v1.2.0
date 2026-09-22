@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "JMFINANCIL",
+  "model": "JMFINANCIL_3m",
+  "timeframe": "3m",
+  "train_windows": 115895,
+  "test_loss": 0.5145147442817688,
+  "test_accuracy": 0.5976372361183167,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.887917071590541,
+    "NEUTRAL": 0.42997647827022534,
+    "BULLISH": 3.0485848063973062
+  },
+  "confusion_matrix": [
+    [
+      254,
+      1659,
+      1142
+    ],
+    [
+      620,
+      12520,
+      4043
+    ],
+    [
+      259,
+      1609,
+      1087
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3055,
+      "predicted": 1133,
+      "precision": 0.2242,
+      "recall": 0.0831,
+      "f1": 0.1213
+    },
+    "NEUTRAL": {
+      "support": 17183,
+      "predicted": 15788,
+      "precision": 0.793,
+      "recall": 0.7286,
+      "f1": 0.7595
+    },
+    "BULLISH": {
+      "support": 2955,
+      "predicted": 6272,
+      "precision": 0.1733,
+      "recall": 0.3679,
+      "f1": 0.2356
+    }
+  },
+  "balanced_accuracy": 0.3932,
+  "macro_f1": 0.3721,
+  "trivial_macro_f1": 0.2837,
+  "test_samples": 23193,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

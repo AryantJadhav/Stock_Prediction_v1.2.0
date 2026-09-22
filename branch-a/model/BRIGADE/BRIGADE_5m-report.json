@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BRIGADE",
+  "model": "BRIGADE_5m",
+  "timeframe": "5m",
+  "train_windows": 64128,
+  "test_loss": 0.44351470470428467,
+  "test_accuracy": 0.5860269665718079,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.772503242542153,
+    "NEUTRAL": 0.4417350333739745,
+    "BULLISH": 2.66301233337486
+  },
+  "confusion_matrix": [
+    [
+      565,
+      592,
+      490
+    ],
+    [
+      2679,
+      6557,
+      408
+    ],
+    [
+      576,
+      570,
+      402
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1647,
+      "predicted": 3820,
+      "precision": 0.1479,
+      "recall": 0.343,
+      "f1": 0.2067
+    },
+    "NEUTRAL": {
+      "support": 9644,
+      "predicted": 7719,
+      "precision": 0.8495,
+      "recall": 0.6799,
+      "f1": 0.7553
+    },
+    "BULLISH": {
+      "support": 1548,
+      "predicted": 1300,
+      "precision": 0.3092,
+      "recall": 0.2597,
+      "f1": 0.2823
+    }
+  },
+  "balanced_accuracy": 0.4275,
+  "macro_f1": 0.4148,
+  "trivial_macro_f1": 0.286,
+  "test_samples": 12839,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

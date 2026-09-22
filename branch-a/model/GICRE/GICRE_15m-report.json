@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "GICRE",
+  "model": "GICRE_15m",
+  "timeframe": "15m",
+  "train_windows": 19178,
+  "test_loss": 0.5107163190841675,
+  "test_accuracy": 0.6410389542579651,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.909725383098164,
+    "NEUTRAL": 0.43413695529145446,
+    "BULLISH": 2.833628841607565
+  },
+  "confusion_matrix": [
+    [
+      161,
+      170,
+      184
+    ],
+    [
+      415,
+      2078,
+      362
+    ],
+    [
+      121,
+      130,
+      229
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 515,
+      "predicted": 697,
+      "precision": 0.231,
+      "recall": 0.3126,
+      "f1": 0.2657
+    },
+    "NEUTRAL": {
+      "support": 2855,
+      "predicted": 2378,
+      "precision": 0.8738,
+      "recall": 0.7278,
+      "f1": 0.7942
+    },
+    "BULLISH": {
+      "support": 480,
+      "predicted": 775,
+      "precision": 0.2955,
+      "recall": 0.4771,
+      "f1": 0.3649
+    }
+  },
+  "balanced_accuracy": 0.5058,
+  "macro_f1": 0.4749,
+  "trivial_macro_f1": 0.2839,
+  "test_samples": 3850,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

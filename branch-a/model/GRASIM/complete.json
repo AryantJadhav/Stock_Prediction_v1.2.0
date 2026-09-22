@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-19T18:02:51.254469+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "5d66baa1-8a09-469e-8ec6-9a75aa5dae2f",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "GRASIM",
+  "timeframes": {
+    "15m": {
+      "model": "GRASIM_15m.keras",
+      "progress": "GRASIM_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "GRASIM_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "GRASIM_1h.keras",
+      "progress": "GRASIM_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "GRASIM_3m.keras",
+      "progress": "GRASIM_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "GRASIM_45m.keras",
+      "progress": "GRASIM_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "GRASIM_5m.keras",
+      "progress": "GRASIM_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

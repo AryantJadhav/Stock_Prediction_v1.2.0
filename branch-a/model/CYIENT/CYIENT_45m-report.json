@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CYIENT",
+  "model": "CYIENT_45m",
+  "timeframe": "45m",
+  "train_windows": 7697,
+  "test_loss": 0.5505431294441223,
+  "test_accuracy": 0.6194462180137634,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.094893445918778,
+    "NEUTRAL": 0.4364863332199161,
+    "BULLISH": 2.5915824915824914
+  },
+  "confusion_matrix": [
+    [
+      122,
+      83,
+      54
+    ],
+    [
+      212,
+      793,
+      123
+    ],
+    [
+      74,
+      45,
+      47
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 259,
+      "predicted": 408,
+      "precision": 0.299,
+      "recall": 0.471,
+      "f1": 0.3658
+    },
+    "NEUTRAL": {
+      "support": 1128,
+      "predicted": 921,
+      "precision": 0.861,
+      "recall": 0.703,
+      "f1": 0.774
+    },
+    "BULLISH": {
+      "support": 166,
+      "predicted": 224,
+      "precision": 0.2098,
+      "recall": 0.2831,
+      "f1": 0.241
+    }
+  },
+  "balanced_accuracy": 0.4857,
+  "macro_f1": 0.4603,
+  "trivial_macro_f1": 0.2805,
+  "test_samples": 1553,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

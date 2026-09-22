@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "EXIDEIND",
+  "model": "EXIDEIND_3m",
+  "timeframe": "3m",
+  "train_windows": 129849,
+  "test_loss": 0.4717671573162079,
+  "test_accuracy": 0.5640779137611389,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.672284991047725,
+    "NEUTRAL": 0.4414560512412541,
+    "BULLISH": 2.7734845572215816
+  },
+  "confusion_matrix": [
+    [
+      57,
+      1595,
+      1842
+    ],
+    [
+      295,
+      12923,
+      6135
+    ],
+    [
+      57,
+      1403,
+      1677
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3494,
+      "predicted": 409,
+      "precision": 0.1394,
+      "recall": 0.0163,
+      "f1": 0.0292
+    },
+    "NEUTRAL": {
+      "support": 19353,
+      "predicted": 15921,
+      "precision": 0.8117,
+      "recall": 0.6678,
+      "f1": 0.7327
+    },
+    "BULLISH": {
+      "support": 3137,
+      "predicted": 9654,
+      "precision": 0.1737,
+      "recall": 0.5346,
+      "f1": 0.2622
+    }
+  },
+  "balanced_accuracy": 0.4062,
+  "macro_f1": 0.3414,
+  "trivial_macro_f1": 0.2846,
+  "test_samples": 25984,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

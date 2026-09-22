@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "JSWINFRA",
+  "model": "JSWINFRA_3m",
+  "timeframe": "3m",
+  "train_windows": 54088,
+  "test_loss": 0.4620494246482849,
+  "test_accuracy": 0.6282311677932739,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7321311309794414,
+    "NEUTRAL": 0.4369899978993973,
+    "BULLISH": 2.893489541539614
+  },
+  "confusion_matrix": [
+    [
+      345,
+      680,
+      300
+    ],
+    [
+      1362,
+      6190,
+      715
+    ],
+    [
+      284,
+      686,
+      270
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1325,
+      "predicted": 1991,
+      "precision": 0.1733,
+      "recall": 0.2604,
+      "f1": 0.2081
+    },
+    "NEUTRAL": {
+      "support": 8267,
+      "predicted": 7556,
+      "precision": 0.8192,
+      "recall": 0.7488,
+      "f1": 0.7824
+    },
+    "BULLISH": {
+      "support": 1240,
+      "predicted": 1285,
+      "precision": 0.2101,
+      "recall": 0.2177,
+      "f1": 0.2139
+    }
+  },
+  "balanced_accuracy": 0.409,
+  "macro_f1": 0.4015,
+  "trivial_macro_f1": 0.2886,
+  "test_samples": 10832,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

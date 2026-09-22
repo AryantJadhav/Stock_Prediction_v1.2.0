@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-26T01:44:59.495258+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "049bd313-9382-45eb-acc9-96c259dd708c",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "NUVOCO",
+  "timeframes": {
+    "15m": {
+      "model": "NUVOCO_15m.keras",
+      "progress": "NUVOCO_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "NUVOCO_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "NUVOCO_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "NUVOCO_3m.keras",
+      "progress": "NUVOCO_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "NUVOCO_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "NUVOCO_5m.keras",
+      "progress": "NUVOCO_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

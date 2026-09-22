@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "FORTIS",
+  "model": "FORTIS_45m",
+  "timeframe": "45m",
+  "train_windows": 6931,
+  "test_loss": 0.5999748110771179,
+  "test_accuracy": 0.6650000214576721,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.151887221464302,
+    "NEUTRAL": 0.44115587804722806,
+    "BULLISH": 2.404092958723552
+  },
+  "confusion_matrix": [
+    [
+      44,
+      86,
+      36
+    ],
+    [
+      100,
+      840,
+      114
+    ],
+    [
+      34,
+      99,
+      47
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 166,
+      "predicted": 178,
+      "precision": 0.2472,
+      "recall": 0.2651,
+      "f1": 0.2558
+    },
+    "NEUTRAL": {
+      "support": 1054,
+      "predicted": 1025,
+      "precision": 0.8195,
+      "recall": 0.797,
+      "f1": 0.8081
+    },
+    "BULLISH": {
+      "support": 180,
+      "predicted": 197,
+      "precision": 0.2386,
+      "recall": 0.2611,
+      "f1": 0.2493
+    }
+  },
+  "balanced_accuracy": 0.4411,
+  "macro_f1": 0.4377,
+  "trivial_macro_f1": 0.2863,
+  "test_samples": 1400,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "PFC",
+  "model": "PFC_15m",
+  "timeframe": "15m",
+  "train_windows": 25834,
+  "test_loss": 0.42709627747535706,
+  "test_accuracy": 0.6757382750511169,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.942033936909236,
+    "NEUTRAL": 0.4376344632481239,
+    "BULLISH": 2.666047471620227
+  },
+  "confusion_matrix": [
+    [
+      219,
+      247,
+      216
+    ],
+    [
+      483,
+      3028,
+      328
+    ],
+    [
+      235,
+      171,
+      254
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 682,
+      "predicted": 937,
+      "precision": 0.2337,
+      "recall": 0.3211,
+      "f1": 0.2705
+    },
+    "NEUTRAL": {
+      "support": 3839,
+      "predicted": 3446,
+      "precision": 0.8787,
+      "recall": 0.7887,
+      "f1": 0.8313
+    },
+    "BULLISH": {
+      "support": 660,
+      "predicted": 798,
+      "precision": 0.3183,
+      "recall": 0.3848,
+      "f1": 0.3484
+    }
+  },
+  "balanced_accuracy": 0.4982,
+  "macro_f1": 0.4834,
+  "trivial_macro_f1": 0.2837,
+  "test_samples": 5181,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

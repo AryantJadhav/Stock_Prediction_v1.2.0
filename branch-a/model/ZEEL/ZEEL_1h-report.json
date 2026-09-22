@@ -1,0 +1,67 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ZEEL",
+  "model": "ZEEL_1h",
+  "timeframe": "1h",
+  "train_windows": 6110,
+  "test_loss": 0.503771185874939,
+  "test_accuracy": 0.5838056802749634,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.201801801801802,
+    "NEUTRAL": 0.47265413475671075,
+    "BULLISH": 2.3249619482496193
+  },
+  "confusion_matrix": [
+    [
+      58,
+      155,
+      0
+    ],
+    [
+      212,
+      663,
+      0
+    ],
+    [
+      47,
+      100,
+      0
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 213,
+      "predicted": 317,
+      "precision": 0.183,
+      "recall": 0.2723,
+      "f1": 0.2189
+    },
+    "NEUTRAL": {
+      "support": 875,
+      "predicted": 918,
+      "precision": 0.7222,
+      "recall": 0.7577,
+      "f1": 0.7395
+    },
+    "BULLISH": {
+      "support": 147,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "balanced_accuracy": 0.3433,
+  "macro_f1": 0.3195,
+  "trivial_macro_f1": 0.2765,
+  "test_samples": 1235,
+  "head": "attention",
+  "degenerate": true,
+  "degenerate_reasons": [
+    "never predicts BULLISH"
+  ]
+}

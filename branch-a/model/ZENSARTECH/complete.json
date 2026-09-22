@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-09-01T18:49:55.202542+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "f3b844ec-ab5c-4f0e-8b26-5443c2c7467d",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "ZENSARTECH",
+  "timeframes": {
+    "15m": {
+      "model": "ZENSARTECH_15m.keras",
+      "progress": "ZENSARTECH_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "ZENSARTECH_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "ZENSARTECH_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "ZENSARTECH_3m.keras",
+      "progress": "ZENSARTECH_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "ZENSARTECH_45m.keras",
+      "progress": "ZENSARTECH_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "ZENSARTECH_5m.keras",
+      "progress": "ZENSARTECH_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "HAVELLS",
+  "model": "HAVELLS_1h",
+  "timeframe": "1h",
+  "train_windows": 6047,
+  "test_loss": 0.7067376971244812,
+  "test_accuracy": 0.630416989326477,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5775788576300087,
+    "NEUTRAL": 0.4531624700239808,
+    "BULLISH": 2.467156262749898
+  },
+  "confusion_matrix": [
+    [
+      82,
+      85,
+      22
+    ],
+    [
+      150,
+      642,
+      76
+    ],
+    [
+      41,
+      78,
+      47
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 189,
+      "predicted": 273,
+      "precision": 0.3004,
+      "recall": 0.4339,
+      "f1": 0.355
+    },
+    "NEUTRAL": {
+      "support": 868,
+      "predicted": 805,
+      "precision": 0.7975,
+      "recall": 0.7396,
+      "f1": 0.7675
+    },
+    "BULLISH": {
+      "support": 166,
+      "predicted": 145,
+      "precision": 0.3241,
+      "recall": 0.2831,
+      "f1": 0.3023
+    }
+  },
+  "balanced_accuracy": 0.4855,
+  "macro_f1": 0.4749,
+  "trivial_macro_f1": 0.2767,
+  "test_samples": 1223,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

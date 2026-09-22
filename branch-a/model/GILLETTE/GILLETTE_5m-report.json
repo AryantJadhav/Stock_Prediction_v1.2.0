@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "GILLETTE",
+  "model": "GILLETTE_5m",
+  "timeframe": "5m",
+  "train_windows": 35981,
+  "test_loss": 0.43306243419647217,
+  "test_accuracy": 0.6037997603416443,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6873552916573304,
+    "NEUTRAL": 0.4418858841156387,
+    "BULLISH": 2.7407830591102984
+  },
+  "confusion_matrix": [
+    [
+      385,
+      289,
+      258
+    ],
+    [
+      1437,
+      3783,
+      232
+    ],
+    [
+      324,
+      317,
+      186
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 932,
+      "predicted": 2146,
+      "precision": 0.1794,
+      "recall": 0.4131,
+      "f1": 0.2502
+    },
+    "NEUTRAL": {
+      "support": 5452,
+      "predicted": 4389,
+      "precision": 0.8619,
+      "recall": 0.6939,
+      "f1": 0.7688
+    },
+    "BULLISH": {
+      "support": 827,
+      "predicted": 676,
+      "precision": 0.2751,
+      "recall": 0.2249,
+      "f1": 0.2475
+    }
+  },
+  "balanced_accuracy": 0.444,
+  "macro_f1": 0.4222,
+  "trivial_macro_f1": 0.287,
+  "test_samples": 7211,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

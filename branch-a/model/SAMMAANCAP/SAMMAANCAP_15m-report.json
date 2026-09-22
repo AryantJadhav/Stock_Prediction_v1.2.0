@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "SAMMAANCAP",
+  "model": "SAMMAANCAP_15m",
+  "timeframe": "15m",
+  "train_windows": 25719,
+  "test_loss": 0.5500931143760681,
+  "test_accuracy": 0.7093271017074585,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.824711696869852,
+    "NEUTRAL": 0.43721950224398204,
+    "BULLISH": 2.7870611183355005
+  },
+  "confusion_matrix": [
+    [
+      209,
+      210,
+      202
+    ],
+    [
+      395,
+      3226,
+      267
+    ],
+    [
+      198,
+      227,
+      223
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 621,
+      "predicted": 802,
+      "precision": 0.2606,
+      "recall": 0.3366,
+      "f1": 0.2937
+    },
+    "NEUTRAL": {
+      "support": 3888,
+      "predicted": 3663,
+      "precision": 0.8807,
+      "recall": 0.8297,
+      "f1": 0.8545
+    },
+    "BULLISH": {
+      "support": 648,
+      "predicted": 692,
+      "precision": 0.3223,
+      "recall": 0.3441,
+      "f1": 0.3328
+    }
+  },
+  "balanced_accuracy": 0.5035,
+  "macro_f1": 0.4937,
+  "trivial_macro_f1": 0.2866,
+  "test_samples": 5157,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

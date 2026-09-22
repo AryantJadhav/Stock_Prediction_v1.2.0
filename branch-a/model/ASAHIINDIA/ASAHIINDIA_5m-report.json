@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ASAHIINDIA",
+  "model": "ASAHIINDIA_5m",
+  "timeframe": "5m",
+  "train_windows": 40887,
+  "test_loss": 0.44735679030418396,
+  "test_accuracy": 0.5469417572021484,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6776031434184677,
+    "NEUTRAL": 0.4456834532374101,
+    "BULLISH": 2.6124209315698677
+  },
+  "confusion_matrix": [
+    [
+      381,
+      326,
+      362
+    ],
+    [
+      1954,
+      3798,
+      238
+    ],
+    [
+      482,
+      349,
+      301
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1069,
+      "predicted": 2817,
+      "precision": 0.1353,
+      "recall": 0.3564,
+      "f1": 0.1961
+    },
+    "NEUTRAL": {
+      "support": 5990,
+      "predicted": 4473,
+      "precision": 0.8491,
+      "recall": 0.6341,
+      "f1": 0.726
+    },
+    "BULLISH": {
+      "support": 1132,
+      "predicted": 901,
+      "precision": 0.3341,
+      "recall": 0.2659,
+      "f1": 0.2961
+    }
+  },
+  "balanced_accuracy": 0.4188,
+  "macro_f1": 0.4061,
+  "trivial_macro_f1": 0.2816,
+  "test_samples": 8191,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

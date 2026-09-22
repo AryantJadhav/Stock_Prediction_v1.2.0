@@ -1,0 +1,67 @@
+{
+  "experiment": "test_100k",
+  "symbol": "LENSKART",
+  "model": "LENSKART_5m",
+  "timeframe": "5m",
+  "train_windows": 5144,
+  "test_loss": 0.5845381021499634,
+  "test_accuracy": 0.7660594582557678,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.547795938583457,
+    "NEUTRAL": 0.4508721185029363,
+    "BULLISH": 2.5668662674650697
+  },
+  "confusion_matrix": [
+    [
+      6,
+      111,
+      0
+    ],
+    [
+      14,
+      793,
+      0
+    ],
+    [
+      4,
+      115,
+      0
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 117,
+      "predicted": 24,
+      "precision": 0.25,
+      "recall": 0.0513,
+      "f1": 0.0851
+    },
+    "NEUTRAL": {
+      "support": 807,
+      "predicted": 1019,
+      "precision": 0.7782,
+      "recall": 0.9827,
+      "f1": 0.8686
+    },
+    "BULLISH": {
+      "support": 119,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "balanced_accuracy": 0.3447,
+  "macro_f1": 0.3179,
+  "trivial_macro_f1": 0.2908,
+  "test_samples": 1043,
+  "head": "attention",
+  "degenerate": true,
+  "degenerate_reasons": [
+    "never predicts BULLISH"
+  ]
+}

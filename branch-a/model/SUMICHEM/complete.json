@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-31T14:21:49.880959+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "90744bc2-2624-46b4-94fb-bd74d8a17c37",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "SUMICHEM",
+  "timeframes": {
+    "15m": {
+      "model": "SUMICHEM_15m.keras",
+      "progress": "SUMICHEM_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "SUMICHEM_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "SUMICHEM_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "SUMICHEM_3m.keras",
+      "progress": "SUMICHEM_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "SUMICHEM_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "SUMICHEM_5m.keras",
+      "progress": "SUMICHEM_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

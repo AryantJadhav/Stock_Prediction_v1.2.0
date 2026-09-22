@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "FLUOROCHEM",
+  "model": "FLUOROCHEM_3m",
+  "timeframe": "3m",
+  "train_windows": 99044,
+  "test_loss": 0.6517373323440552,
+  "test_accuracy": 0.5130404233932495,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.819115930891185,
+    "NEUTRAL": 0.4397499422807111,
+    "BULLISH": 2.693535666693862
+  },
+  "confusion_matrix": [
+    [
+      1263,
+      886,
+      482
+    ],
+    [
+      4315,
+      8416,
+      1906
+    ],
+    [
+      1198,
+      866,
+      491
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2631,
+      "predicted": 6776,
+      "precision": 0.1864,
+      "recall": 0.48,
+      "f1": 0.2685
+    },
+    "NEUTRAL": {
+      "support": 14637,
+      "predicted": 10168,
+      "precision": 0.8277,
+      "recall": 0.575,
+      "f1": 0.6786
+    },
+    "BULLISH": {
+      "support": 2555,
+      "predicted": 2879,
+      "precision": 0.1705,
+      "recall": 0.1922,
+      "f1": 0.1807
+    }
+  },
+  "balanced_accuracy": 0.4157,
+  "macro_f1": 0.3759,
+  "trivial_macro_f1": 0.2832,
+  "test_samples": 19823,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "TORNTPHARM",
+  "model": "TORNTPHARM_45m",
+  "timeframe": "45m",
+  "train_windows": 7053,
+  "test_loss": 0.6389400362968445,
+  "test_accuracy": 0.682584285736084,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.0102432778489114,
+    "NEUTRAL": 0.4422498118886381,
+    "BULLISH": 2.459205020920502
+  },
+  "confusion_matrix": [
+    [
+      26,
+      73,
+      58
+    ],
+    [
+      62,
+      877,
+      135
+    ],
+    [
+      18,
+      106,
+      69
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 157,
+      "predicted": 106,
+      "precision": 0.2453,
+      "recall": 0.1656,
+      "f1": 0.1977
+    },
+    "NEUTRAL": {
+      "support": 1074,
+      "predicted": 1056,
+      "precision": 0.8305,
+      "recall": 0.8166,
+      "f1": 0.8235
+    },
+    "BULLISH": {
+      "support": 193,
+      "predicted": 262,
+      "precision": 0.2634,
+      "recall": 0.3575,
+      "f1": 0.3033
+    }
+  },
+  "balanced_accuracy": 0.4466,
+  "macro_f1": 0.4415,
+  "trivial_macro_f1": 0.2866,
+  "test_samples": 1424,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "NUVOCO",
+  "model": "NUVOCO_3m",
+  "timeframe": "3m",
+  "train_windows": 74752,
+  "test_loss": 0.46588772535324097,
+  "test_accuracy": 0.5456064343452454,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8624162358797625,
+    "NEUTRAL": 0.4300392346369358,
+    "BULLISH": 3.0743162656796215
+  },
+  "confusion_matrix": [
+    [
+      693,
+      664,
+      492
+    ],
+    [
+      3593,
+      7102,
+      733
+    ],
+    [
+      624,
+      694,
+      370
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1849,
+      "predicted": 4910,
+      "precision": 0.1411,
+      "recall": 0.3748,
+      "f1": 0.2051
+    },
+    "NEUTRAL": {
+      "support": 11428,
+      "predicted": 8460,
+      "precision": 0.8395,
+      "recall": 0.6215,
+      "f1": 0.7142
+    },
+    "BULLISH": {
+      "support": 1688,
+      "predicted": 1595,
+      "precision": 0.232,
+      "recall": 0.2192,
+      "f1": 0.2254
+    }
+  },
+  "balanced_accuracy": 0.4052,
+  "macro_f1": 0.3816,
+  "trivial_macro_f1": 0.2887,
+  "test_samples": 14965,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

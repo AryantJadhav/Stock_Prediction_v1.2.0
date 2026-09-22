@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "INOXWIND",
+  "model": "INOXWIND_5m",
+  "timeframe": "5m",
+  "train_windows": 53417,
+  "test_loss": 0.46984678506851196,
+  "test_accuracy": 0.5100495219230652,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.684406251570431,
+    "NEUTRAL": 0.44659309422289106,
+    "BULLISH": 2.575306142127085
+  },
+  "confusion_matrix": [
+    [
+      767,
+      430,
+      419
+    ],
+    [
+      2837,
+      4249,
+      544
+    ],
+    [
+      646,
+      365,
+      440
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1616,
+      "predicted": 4250,
+      "precision": 0.1805,
+      "recall": 0.4746,
+      "f1": 0.2615
+    },
+    "NEUTRAL": {
+      "support": 7630,
+      "predicted": 5044,
+      "precision": 0.8424,
+      "recall": 0.5569,
+      "f1": 0.6705
+    },
+    "BULLISH": {
+      "support": 1451,
+      "predicted": 1403,
+      "precision": 0.3136,
+      "recall": 0.3032,
+      "f1": 0.3083
+    }
+  },
+  "balanced_accuracy": 0.4449,
+  "macro_f1": 0.4134,
+  "trivial_macro_f1": 0.2776,
+  "test_samples": 10697,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-16T01:28:38.793959+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "f01cb16e-a4c9-485e-8d5d-e3da5a6b242b",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "BHARTIARTL",
+  "timeframes": {
+    "15m": {
+      "model": "BHARTIARTL_15m.keras",
+      "progress": "BHARTIARTL_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "BHARTIARTL_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "BHARTIARTL_1h.keras",
+      "progress": "BHARTIARTL_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "BHARTIARTL_3m.keras",
+      "progress": "BHARTIARTL_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "BHARTIARTL_45m.keras",
+      "progress": "BHARTIARTL_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "BHARTIARTL_5m.keras",
+      "progress": "BHARTIARTL_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

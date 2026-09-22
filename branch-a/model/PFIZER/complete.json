@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-26T09:23:48.814025+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "9cf227f7-c3dd-420e-9909-de08827149cc",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "PFIZER",
+  "timeframes": {
+    "15m": {
+      "model": "PFIZER_15m.keras",
+      "progress": "PFIZER_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "PFIZER_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "PFIZER_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "PFIZER_3m.keras",
+      "progress": "PFIZER_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "PFIZER_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "PFIZER_5m.keras",
+      "progress": "PFIZER_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

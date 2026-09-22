@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "LINDEINDIA",
+  "model": "LINDEINDIA_15m",
+  "timeframe": "15m",
+  "train_windows": 13958,
+  "test_loss": 0.946413516998291,
+  "test_accuracy": 0.581818163394928,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7927170868347337,
+    "NEUTRAL": 0.44327997967479676,
+    "BULLISH": 2.5905716406829993
+  },
+  "confusion_matrix": [
+    [
+      102,
+      157,
+      125
+    ],
+    [
+      267,
+      1361,
+      412
+    ],
+    [
+      84,
+      128,
+      169
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 384,
+      "predicted": 453,
+      "precision": 0.2252,
+      "recall": 0.2656,
+      "f1": 0.2437
+    },
+    "NEUTRAL": {
+      "support": 2040,
+      "predicted": 1646,
+      "precision": 0.8269,
+      "recall": 0.6672,
+      "f1": 0.7385
+    },
+    "BULLISH": {
+      "support": 381,
+      "predicted": 706,
+      "precision": 0.2394,
+      "recall": 0.4436,
+      "f1": 0.3109
+    }
+  },
+  "balanced_accuracy": 0.4588,
+  "macro_f1": 0.431,
+  "trivial_macro_f1": 0.2807,
+  "test_samples": 2805,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

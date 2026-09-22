@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-14T18:45:54.313697+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "c2d47469-b771-4c31-ad1d-fb4cf55b9921",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "APOLLOHOSP",
+  "timeframes": {
+    "15m": {
+      "model": "APOLLOHOSP_15m.keras",
+      "progress": "APOLLOHOSP_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "APOLLOHOSP_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "APOLLOHOSP_1h.keras",
+      "progress": "APOLLOHOSP_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "APOLLOHOSP_3m.keras",
+      "progress": "APOLLOHOSP_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "APOLLOHOSP_45m.keras",
+      "progress": "APOLLOHOSP_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "APOLLOHOSP_5m.keras",
+      "progress": "APOLLOHOSP_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

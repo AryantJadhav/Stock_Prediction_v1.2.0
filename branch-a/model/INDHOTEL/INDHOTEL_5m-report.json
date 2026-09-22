@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "INDHOTEL",
+  "model": "INDHOTEL_5m",
+  "timeframe": "5m",
+  "train_windows": 77435,
+  "test_loss": 0.4596753418445587,
+  "test_accuracy": 0.5300645232200623,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6180816174730364,
+    "NEUTRAL": 0.4500334176038125,
+    "BULLISH": 2.5253562926002022
+  },
+  "confusion_matrix": [
+    [
+      517,
+      712,
+      999
+    ],
+    [
+      2517,
+      6803,
+      1882
+    ],
+    [
+      482,
+      692,
+      896
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2228,
+      "predicted": 3516,
+      "precision": 0.147,
+      "recall": 0.232,
+      "f1": 0.18
+    },
+    "NEUTRAL": {
+      "support": 11202,
+      "predicted": 8207,
+      "precision": 0.8289,
+      "recall": 0.6073,
+      "f1": 0.701
+    },
+    "BULLISH": {
+      "support": 2070,
+      "predicted": 3777,
+      "precision": 0.2372,
+      "recall": 0.4329,
+      "f1": 0.3065
+    }
+  },
+  "balanced_accuracy": 0.4241,
+  "macro_f1": 0.3958,
+  "trivial_macro_f1": 0.2797,
+  "test_samples": 15500,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

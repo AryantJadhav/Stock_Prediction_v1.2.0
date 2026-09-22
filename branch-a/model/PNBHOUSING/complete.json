@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-26T12:42:57.891280+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "0efd4374-b3b5-4157-bd85-faa4dc2d107e",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "PNBHOUSING",
+  "timeframes": {
+    "15m": {
+      "model": "PNBHOUSING_15m.keras",
+      "progress": "PNBHOUSING_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "PNBHOUSING_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "PNBHOUSING_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "PNBHOUSING_3m.keras",
+      "progress": "PNBHOUSING_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "PNBHOUSING_45m.keras",
+      "progress": "PNBHOUSING_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "PNBHOUSING_5m.keras",
+      "progress": "PNBHOUSING_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

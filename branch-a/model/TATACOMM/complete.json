@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-31T19:38:01.399726+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "143af614-5d84-46ab-ab9b-e8c6b214d42b",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "TATACOMM",
+  "timeframes": {
+    "15m": {
+      "model": "TATACOMM_15m.keras",
+      "progress": "TATACOMM_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "TATACOMM_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "TATACOMM_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "TATACOMM_3m.keras",
+      "progress": "TATACOMM_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "TATACOMM_45m.keras",
+      "progress": "TATACOMM_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "TATACOMM_5m.keras",
+      "progress": "TATACOMM_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-27T11:47:50.981770+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "594454c9-93ea-4b70-90e9-9d9508e685d5",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "SHREECEM",
+  "timeframes": {
+    "15m": {
+      "model": "SHREECEM_15m.keras",
+      "progress": "SHREECEM_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "SHREECEM_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "SHREECEM_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "SHREECEM_3m.keras",
+      "progress": "SHREECEM_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "SHREECEM_45m.keras",
+      "progress": "SHREECEM_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "SHREECEM_5m.keras",
+      "progress": "SHREECEM_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

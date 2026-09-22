@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "PRESTIGE",
+  "model": "PRESTIGE_5m",
+  "timeframe": "5m",
+  "train_windows": 72462,
+  "test_loss": 0.5020087957382202,
+  "test_accuracy": 0.5575624108314514,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7130180837919804,
+    "NEUTRAL": 0.44535816354752467,
+    "BULLISH": 2.5905190905190905
+  },
+  "confusion_matrix": [
+    [
+      812,
+      740,
+      512
+    ],
+    [
+      3019,
+      6851,
+      584
+    ],
+    [
+      834,
+      729,
+      425
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2064,
+      "predicted": 4665,
+      "precision": 0.1741,
+      "recall": 0.3934,
+      "f1": 0.2413
+    },
+    "NEUTRAL": {
+      "support": 10454,
+      "predicted": 8320,
+      "precision": 0.8234,
+      "recall": 0.6553,
+      "f1": 0.7298
+    },
+    "BULLISH": {
+      "support": 1988,
+      "predicted": 1521,
+      "precision": 0.2794,
+      "recall": 0.2138,
+      "f1": 0.2422
+    }
+  },
+  "balanced_accuracy": 0.4208,
+  "macro_f1": 0.4044,
+  "trivial_macro_f1": 0.2792,
+  "test_samples": 14506,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

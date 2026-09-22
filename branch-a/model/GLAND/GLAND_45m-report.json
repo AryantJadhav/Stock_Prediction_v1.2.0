@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "GLAND",
+  "model": "GLAND_45m",
+  "timeframe": "45m",
+  "train_windows": 5820,
+  "test_loss": 0.8323187232017517,
+  "test_accuracy": 0.5811384916305542,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5097024579560157,
+    "NEUTRAL": 0.4436313743425566,
+    "BULLISH": 2.878338278931751
+  },
+  "confusion_matrix": [
+    [
+      39,
+      54,
+      41
+    ],
+    [
+      128,
+      591,
+      161
+    ],
+    [
+      33,
+      76,
+      54
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 134,
+      "predicted": 200,
+      "precision": 0.195,
+      "recall": 0.291,
+      "f1": 0.2335
+    },
+    "NEUTRAL": {
+      "support": 880,
+      "predicted": 721,
+      "precision": 0.8197,
+      "recall": 0.6716,
+      "f1": 0.7383
+    },
+    "BULLISH": {
+      "support": 163,
+      "predicted": 256,
+      "precision": 0.2109,
+      "recall": 0.3313,
+      "f1": 0.2578
+    }
+  },
+  "balanced_accuracy": 0.4313,
+  "macro_f1": 0.4099,
+  "trivial_macro_f1": 0.2852,
+  "test_samples": 1177,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-09-01T03:12:39.842796+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "c45b5ec7-4194-4aec-82d1-786b786889b4",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "TMPV",
+  "timeframes": {
+    "15m": {
+      "model": "TMPV_15m.keras",
+      "progress": "TMPV_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "TMPV_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "TMPV_1h.keras",
+      "progress": "TMPV_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "TMPV_3m.keras",
+      "progress": "TMPV_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "TMPV_45m.keras",
+      "progress": "TMPV_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "TMPV_5m.keras",
+      "progress": "TMPV_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

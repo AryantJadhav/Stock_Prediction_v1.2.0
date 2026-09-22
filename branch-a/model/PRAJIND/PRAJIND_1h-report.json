@@ -1,0 +1,67 @@
+{
+  "experiment": "test_100k",
+  "symbol": "PRAJIND",
+  "model": "PRAJIND_1h",
+  "timeframe": "1h",
+  "train_windows": 5127,
+  "test_loss": 0.5401216149330139,
+  "test_accuracy": 0.7090559005737305,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.035523978685613,
+    "NEUTRAL": 0.4440114315406599,
+    "BULLISH": 2.39020979020979
+  },
+  "confusion_matrix": [
+    [
+      0,
+      201,
+      0
+    ],
+    [
+      8,
+      733,
+      6
+    ],
+    [
+      0,
+      87,
+      3
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 201,
+      "predicted": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "NEUTRAL": {
+      "support": 747,
+      "predicted": 1021,
+      "precision": 0.7179,
+      "recall": 0.9813,
+      "f1": 0.8292
+    },
+    "BULLISH": {
+      "support": 90,
+      "predicted": 9,
+      "precision": 0.3333,
+      "recall": 0.0333,
+      "f1": 0.0606
+    }
+  },
+  "balanced_accuracy": 0.3382,
+  "macro_f1": 0.2966,
+  "trivial_macro_f1": 0.279,
+  "test_samples": 1038,
+  "head": "attention",
+  "degenerate": true,
+  "degenerate_reasons": [
+    "98.4% of all predictions are NEUTRAL"
+  ]
+}

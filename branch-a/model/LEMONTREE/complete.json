@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-24T23:55:52.617921+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "cc963045-e5fe-4f74-acaa-c6aa657f9a9e",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "LEMONTREE",
+  "timeframes": {
+    "15m": {
+      "model": "LEMONTREE_15m.keras",
+      "progress": "LEMONTREE_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "LEMONTREE_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "LEMONTREE_1h.keras",
+      "progress": "LEMONTREE_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "LEMONTREE_3m.keras",
+      "progress": "LEMONTREE_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "LEMONTREE_45m.keras",
+      "progress": "LEMONTREE_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "LEMONTREE_5m.keras",
+      "progress": "LEMONTREE_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

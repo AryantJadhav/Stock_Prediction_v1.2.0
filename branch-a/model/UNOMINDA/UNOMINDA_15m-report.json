@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "UNOMINDA",
+  "model": "UNOMINDA_15m",
+  "timeframe": "15m",
+  "train_windows": 22949,
+  "test_loss": 0.5101609230041504,
+  "test_accuracy": 0.6170721054077148,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.626945970695971,
+    "NEUTRAL": 0.45607027166676606,
+    "BULLISH": 2.3436478758169934
+  },
+  "confusion_matrix": [
+    [
+      40,
+      556,
+      79
+    ],
+    [
+      192,
+      2730,
+      357
+    ],
+    [
+      49,
+      530,
+      71
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 675,
+      "predicted": 281,
+      "precision": 0.1423,
+      "recall": 0.0593,
+      "f1": 0.0837
+    },
+    "NEUTRAL": {
+      "support": 3279,
+      "predicted": 3816,
+      "precision": 0.7154,
+      "recall": 0.8326,
+      "f1": 0.7696
+    },
+    "BULLISH": {
+      "support": 650,
+      "predicted": 507,
+      "precision": 0.14,
+      "recall": 0.1092,
+      "f1": 0.1227
+    }
+  },
+  "balanced_accuracy": 0.3337,
+  "macro_f1": 0.3253,
+  "trivial_macro_f1": 0.2773,
+  "test_samples": 4604,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

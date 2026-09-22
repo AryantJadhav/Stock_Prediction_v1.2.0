@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "ALKEM",
+  "model": "ALKEM_45m",
+  "timeframe": "45m",
+  "train_windows": 6342,
+  "test_loss": 0.6591630578041077,
+  "test_accuracy": 0.6302652359008789,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.4870588235294115,
+    "NEUTRAL": 0.4614712944771884,
+    "BULLISH": 2.3205268935236005
+  },
+  "confusion_matrix": [
+    [
+      17,
+      142,
+      21
+    ],
+    [
+      88,
+      766,
+      50
+    ],
+    [
+      43,
+      130,
+      25
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 180,
+      "predicted": 148,
+      "precision": 0.1149,
+      "recall": 0.0944,
+      "f1": 0.1037
+    },
+    "NEUTRAL": {
+      "support": 904,
+      "predicted": 1038,
+      "precision": 0.738,
+      "recall": 0.8473,
+      "f1": 0.7889
+    },
+    "BULLISH": {
+      "support": 198,
+      "predicted": 96,
+      "precision": 0.2604,
+      "recall": 0.1263,
+      "f1": 0.1701
+    }
+  },
+  "balanced_accuracy": 0.356,
+  "macro_f1": 0.3542,
+  "trivial_macro_f1": 0.2757,
+  "test_samples": 1282,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

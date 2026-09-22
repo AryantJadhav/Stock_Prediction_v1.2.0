@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "POLYMED",
+  "model": "POLYMED_15m",
+  "timeframe": "15m",
+  "train_windows": 15843,
+  "test_loss": 0.45221924781799316,
+  "test_accuracy": 0.7237586379051208,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.0420506912442398,
+    "NEUTRAL": 0.43916839916839917,
+    "BULLISH": 2.536503362151777
+  },
+  "confusion_matrix": [
+    [
+      127,
+      162,
+      162
+    ],
+    [
+      138,
+      2082,
+      167
+    ],
+    [
+      71,
+      179,
+      94
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 451,
+      "predicted": 336,
+      "precision": 0.378,
+      "recall": 0.2816,
+      "f1": 0.3227
+    },
+    "NEUTRAL": {
+      "support": 2387,
+      "predicted": 2423,
+      "precision": 0.8593,
+      "recall": 0.8722,
+      "f1": 0.8657
+    },
+    "BULLISH": {
+      "support": 344,
+      "predicted": 423,
+      "precision": 0.2222,
+      "recall": 0.2733,
+      "f1": 0.2451
+    }
+  },
+  "balanced_accuracy": 0.4757,
+  "macro_f1": 0.4778,
+  "trivial_macro_f1": 0.2857,
+  "test_samples": 3182,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

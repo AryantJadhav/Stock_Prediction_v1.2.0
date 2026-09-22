@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-17T01:54:29.300618+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "a65e7aed-8dbf-46fa-bf15-356e78675fb0",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "COHANCE",
+  "timeframes": {
+    "15m": {
+      "model": "COHANCE_15m.keras",
+      "progress": "COHANCE_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "COHANCE_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "COHANCE_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "COHANCE_3m.keras",
+      "progress": "COHANCE_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "COHANCE_45m.keras",
+      "progress": "COHANCE_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "COHANCE_5m.keras",
+      "progress": "COHANCE_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-14T19:29:38.214782+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "e1320d8c-11ad-4920-9e99-3022d0dc6bdc",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "APOLLOTYRE",
+  "timeframes": {
+    "15m": {
+      "model": "APOLLOTYRE_15m.keras",
+      "progress": "APOLLOTYRE_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "APOLLOTYRE_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "APOLLOTYRE_1h.keras",
+      "progress": "APOLLOTYRE_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "APOLLOTYRE_3m.keras",
+      "progress": "APOLLOTYRE_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "APOLLOTYRE_45m.keras",
+      "progress": "APOLLOTYRE_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "APOLLOTYRE_5m.keras",
+      "progress": "APOLLOTYRE_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

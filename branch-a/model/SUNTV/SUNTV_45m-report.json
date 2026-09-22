@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "SUNTV",
+  "model": "SUNTV_45m",
+  "timeframe": "45m",
+  "train_windows": 6212,
+  "test_loss": 0.4954693019390106,
+  "test_accuracy": 0.6775477528572083,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.664950664950665,
+    "NEUTRAL": 0.45489162272993555,
+    "BULLISH": 2.3450358625896564
+  },
+  "confusion_matrix": [
+    [
+      13,
+      150,
+      23
+    ],
+    [
+      17,
+      828,
+      82
+    ],
+    [
+      2,
+      131,
+      10
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 186,
+      "predicted": 32,
+      "precision": 0.4062,
+      "recall": 0.0699,
+      "f1": 0.1193
+    },
+    "NEUTRAL": {
+      "support": 927,
+      "predicted": 1109,
+      "precision": 0.7466,
+      "recall": 0.8932,
+      "f1": 0.8134
+    },
+    "BULLISH": {
+      "support": 143,
+      "predicted": 115,
+      "precision": 0.087,
+      "recall": 0.0699,
+      "f1": 0.0775
+    }
+  },
+  "balanced_accuracy": 0.3443,
+  "macro_f1": 0.3367,
+  "trivial_macro_f1": 0.2831,
+  "test_samples": 1256,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "PPLPHARMA",
+  "model": "PPLPHARMA_5m",
+  "timeframe": "5m",
+  "train_windows": 44653,
+  "test_loss": 0.4687891900539398,
+  "test_accuracy": 0.5779765248298645,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.691074549508829,
+    "NEUTRAL": 0.4390788322172729,
+    "BULLISH": 2.8497670559703874
+  },
+  "confusion_matrix": [
+    [
+      521,
+      450,
+      272
+    ],
+    [
+      1919,
+      4366,
+      252
+    ],
+    [
+      512,
+      370,
+      283
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1243,
+      "predicted": 2952,
+      "precision": 0.1765,
+      "recall": 0.4191,
+      "f1": 0.2484
+    },
+    "NEUTRAL": {
+      "support": 6537,
+      "predicted": 5186,
+      "precision": 0.8419,
+      "recall": 0.6679,
+      "f1": 0.7449
+    },
+    "BULLISH": {
+      "support": 1165,
+      "predicted": 807,
+      "precision": 0.3507,
+      "recall": 0.2429,
+      "f1": 0.287
+    }
+  },
+  "balanced_accuracy": 0.4433,
+  "macro_f1": 0.4268,
+  "trivial_macro_f1": 0.2815,
+  "test_samples": 8945,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

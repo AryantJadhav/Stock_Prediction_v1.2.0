@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-26T21:43:56.813204+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "432ba444-dc9b-4067-b7ee-1ba9236563c7",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "REDINGTON",
+  "timeframes": {
+    "15m": {
+      "model": "REDINGTON_15m.keras",
+      "progress": "REDINGTON_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "REDINGTON_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "REDINGTON_1h.keras",
+      "progress": "REDINGTON_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "REDINGTON_3m.keras",
+      "progress": "REDINGTON_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "REDINGTON_45m.keras",
+      "progress": "REDINGTON_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "REDINGTON_5m.keras",
+      "progress": "REDINGTON_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

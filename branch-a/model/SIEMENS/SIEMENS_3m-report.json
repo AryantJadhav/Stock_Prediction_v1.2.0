@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "SIEMENS",
+  "model": "SIEMENS_3m",
+  "timeframe": "3m",
+  "train_windows": 128644,
+  "test_loss": 0.4724695384502411,
+  "test_accuracy": 0.5791865587234497,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.670569429739885,
+    "NEUTRAL": 0.44670382137958575,
+    "BULLISH": 2.58445837351334
+  },
+  "confusion_matrix": [
+    [
+      667,
+      1709,
+      1137
+    ],
+    [
+      2893,
+      13041,
+      2890
+    ],
+    [
+      588,
+      1616,
+      1202
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3513,
+      "predicted": 4148,
+      "precision": 0.1608,
+      "recall": 0.1899,
+      "f1": 0.1741
+    },
+    "NEUTRAL": {
+      "support": 18824,
+      "predicted": 16366,
+      "precision": 0.7968,
+      "recall": 0.6928,
+      "f1": 0.7412
+    },
+    "BULLISH": {
+      "support": 3406,
+      "predicted": 5229,
+      "precision": 0.2299,
+      "recall": 0.3529,
+      "f1": 0.2784
+    }
+  },
+  "balanced_accuracy": 0.4119,
+  "macro_f1": 0.3979,
+  "trivial_macro_f1": 0.2816,
+  "test_samples": 25743,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

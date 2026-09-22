@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "GMDCLTD",
+  "model": "GMDCLTD_5m",
+  "timeframe": "5m",
+  "train_windows": 68752,
+  "test_loss": 0.4589790999889374,
+  "test_accuracy": 0.5909619331359863,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.709865594576485,
+    "NEUTRAL": 0.4404638349670062,
+    "BULLISH": 2.7728171002218187
+  },
+  "confusion_matrix": [
+    [
+      1004,
+      642,
+      300
+    ],
+    [
+      2988,
+      6784,
+      296
+    ],
+    [
+      881,
+      523,
+      346
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1946,
+      "predicted": 4873,
+      "precision": 0.206,
+      "recall": 0.5159,
+      "f1": 0.2945
+    },
+    "NEUTRAL": {
+      "support": 10068,
+      "predicted": 7949,
+      "precision": 0.8534,
+      "recall": 0.6738,
+      "f1": 0.7531
+    },
+    "BULLISH": {
+      "support": 1750,
+      "predicted": 942,
+      "precision": 0.3673,
+      "recall": 0.1977,
+      "f1": 0.2571
+    }
+  },
+  "balanced_accuracy": 0.4625,
+  "macro_f1": 0.4349,
+  "trivial_macro_f1": 0.2816,
+  "test_samples": 13764,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

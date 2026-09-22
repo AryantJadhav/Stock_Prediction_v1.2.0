@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CARTRADE",
+  "model": "CARTRADE_15m",
+  "timeframe": "15m",
+  "train_windows": 15054,
+  "test_loss": 0.3702636659145355,
+  "test_accuracy": 0.7305785417556763,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6410526315789475,
+    "NEUTRAL": 0.4424653910589895,
+    "BULLISH": 2.767788196359625
+  },
+  "confusion_matrix": [
+    [
+      131,
+      96,
+      115
+    ],
+    [
+      194,
+      1980,
+      167
+    ],
+    [
+      135,
+      108,
+      99
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 342,
+      "predicted": 460,
+      "precision": 0.2848,
+      "recall": 0.383,
+      "f1": 0.3267
+    },
+    "NEUTRAL": {
+      "support": 2341,
+      "predicted": 2184,
+      "precision": 0.9066,
+      "recall": 0.8458,
+      "f1": 0.8751
+    },
+    "BULLISH": {
+      "support": 342,
+      "predicted": 381,
+      "precision": 0.2598,
+      "recall": 0.2895,
+      "f1": 0.2739
+    }
+  },
+  "balanced_accuracy": 0.5061,
+  "macro_f1": 0.4919,
+  "trivial_macro_f1": 0.2908,
+  "test_samples": 3025,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

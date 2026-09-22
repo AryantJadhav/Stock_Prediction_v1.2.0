@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BIOCON",
+  "model": "BIOCON_15m",
+  "timeframe": "15m",
+  "train_windows": 25811,
+  "test_loss": 0.44438743591308594,
+  "test_accuracy": 0.7179288864135742,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8061535116329637,
+    "NEUTRAL": 0.4372226174746756,
+    "BULLISH": 2.8052385610259756
+  },
+  "confusion_matrix": [
+    [
+      227,
+      180,
+      193
+    ],
+    [
+      484,
+      3228,
+      230
+    ],
+    [
+      203,
+      170,
+      261
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 600,
+      "predicted": 914,
+      "precision": 0.2484,
+      "recall": 0.3783,
+      "f1": 0.2999
+    },
+    "NEUTRAL": {
+      "support": 3942,
+      "predicted": 3578,
+      "precision": 0.9022,
+      "recall": 0.8189,
+      "f1": 0.8585
+    },
+    "BULLISH": {
+      "support": 634,
+      "predicted": 684,
+      "precision": 0.3816,
+      "recall": 0.4117,
+      "f1": 0.3961
+    }
+  },
+  "balanced_accuracy": 0.5363,
+  "macro_f1": 0.5182,
+  "trivial_macro_f1": 0.2882,
+  "test_samples": 5176,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

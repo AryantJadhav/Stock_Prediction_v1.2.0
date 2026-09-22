@@ -1,0 +1,67 @@
+{
+  "experiment": "test_100k",
+  "symbol": "PIIND",
+  "model": "PIIND_1h",
+  "timeframe": "1h",
+  "train_windows": 5636,
+  "test_loss": 0.5402483344078064,
+  "test_accuracy": 0.6666666865348816,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6992337164750957,
+    "NEUTRAL": 0.44879757923236185,
+    "BULLISH": 2.491600353669319
+  },
+  "confusion_matrix": [
+    [
+      20,
+      170,
+      0
+    ],
+    [
+      66,
+      740,
+      0
+    ],
+    [
+      7,
+      137,
+      0
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 190,
+      "predicted": 93,
+      "precision": 0.2151,
+      "recall": 0.1053,
+      "f1": 0.1413
+    },
+    "NEUTRAL": {
+      "support": 806,
+      "predicted": 1047,
+      "precision": 0.7068,
+      "recall": 0.9181,
+      "f1": 0.7987
+    },
+    "BULLISH": {
+      "support": 144,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "balanced_accuracy": 0.3411,
+  "macro_f1": 0.3133,
+  "trivial_macro_f1": 0.2761,
+  "test_samples": 1140,
+  "head": "attention",
+  "degenerate": true,
+  "degenerate_reasons": [
+    "never predicts BULLISH"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "TRIDENT",
+  "model": "TRIDENT_3m",
+  "timeframe": "3m",
+  "train_windows": 129846,
+  "test_loss": 0.5316019058227539,
+  "test_accuracy": 0.459398090839386,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 4.132327668512507,
+    "NEUTRAL": 0.39577542062911486,
+    "BULLISH": 4.323012385137835
+  },
+  "confusion_matrix": [
+    [
+      1491,
+      521,
+      657
+    ],
+    [
+      9325,
+      9713,
+      1612
+    ],
+    [
+      1311,
+      621,
+      733
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2669,
+      "predicted": 12127,
+      "precision": 0.1229,
+      "recall": 0.5586,
+      "f1": 0.2015
+    },
+    "NEUTRAL": {
+      "support": 20650,
+      "predicted": 10855,
+      "precision": 0.8948,
+      "recall": 0.4704,
+      "f1": 0.6166
+    },
+    "BULLISH": {
+      "support": 2665,
+      "predicted": 3002,
+      "precision": 0.2442,
+      "recall": 0.275,
+      "f1": 0.2587
+    }
+  },
+  "balanced_accuracy": 0.4347,
+  "macro_f1": 0.3589,
+  "trivial_macro_f1": 0.2952,
+  "test_samples": 25984,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

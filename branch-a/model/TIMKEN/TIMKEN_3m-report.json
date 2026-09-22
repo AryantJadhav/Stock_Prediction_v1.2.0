@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "TIMKEN",
+  "model": "TIMKEN_3m",
+  "timeframe": "3m",
+  "train_windows": 98808,
+  "test_loss": 0.45681437849998474,
+  "test_accuracy": 0.6565533876419067,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7702918664311547,
+    "NEUTRAL": 0.4385677572271269,
+    "BULLISH": 2.7864636209813876
+  },
+  "confusion_matrix": [
+    [
+      641,
+      1045,
+      463
+    ],
+    [
+      2383,
+      11913,
+      731
+    ],
+    [
+      558,
+      1612,
+      430
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2149,
+      "predicted": 3582,
+      "precision": 0.179,
+      "recall": 0.2983,
+      "f1": 0.2237
+    },
+    "NEUTRAL": {
+      "support": 15027,
+      "predicted": 14570,
+      "precision": 0.8176,
+      "recall": 0.7928,
+      "f1": 0.805
+    },
+    "BULLISH": {
+      "support": 2600,
+      "predicted": 1624,
+      "precision": 0.2648,
+      "recall": 0.1654,
+      "f1": 0.2036
+    }
+  },
+  "balanced_accuracy": 0.4188,
+  "macro_f1": 0.4108,
+  "trivial_macro_f1": 0.2878,
+  "test_samples": 19776,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

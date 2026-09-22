@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CAMPUS",
+  "model": "CAMPUS_3m",
+  "timeframe": "3m",
+  "train_windows": 74991,
+  "test_loss": 0.5724714994430542,
+  "test_accuracy": 0.5979882478713989,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.855168475157053,
+    "NEUTRAL": 0.4285371414856594,
+    "BULLISH": 3.1621758380771663
+  },
+  "confusion_matrix": [
+    [
+      562,
+      738,
+      465
+    ],
+    [
+      2353,
+      8064,
+      1138
+    ],
+    [
+      540,
+      801,
+      351
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1765,
+      "predicted": 3455,
+      "precision": 0.1627,
+      "recall": 0.3184,
+      "f1": 0.2153
+    },
+    "NEUTRAL": {
+      "support": 11555,
+      "predicted": 9603,
+      "precision": 0.8397,
+      "recall": 0.6979,
+      "f1": 0.7623
+    },
+    "BULLISH": {
+      "support": 1692,
+      "predicted": 1954,
+      "precision": 0.1796,
+      "recall": 0.2074,
+      "f1": 0.1925
+    }
+  },
+  "balanced_accuracy": 0.4079,
+  "macro_f1": 0.39,
+  "trivial_macro_f1": 0.29,
+  "test_samples": 15012,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "SUMICHEM",
+  "model": "SUMICHEM_5m",
+  "timeframe": "5m",
+  "train_windows": 67573,
+  "test_loss": 0.4345487654209137,
+  "test_accuracy": 0.5437610745429993,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.681468253968254,
+    "NEUTRAL": 0.4399627575070969,
+    "BULLISH": 2.8236596882704443
+  },
+  "confusion_matrix": [
+    [
+      694,
+      423,
+      586
+    ],
+    [
+      3237,
+      6143,
+      782
+    ],
+    [
+      625,
+      519,
+      519
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1703,
+      "predicted": 4556,
+      "precision": 0.1523,
+      "recall": 0.4075,
+      "f1": 0.2218
+    },
+    "NEUTRAL": {
+      "support": 10162,
+      "predicted": 7085,
+      "precision": 0.867,
+      "recall": 0.6045,
+      "f1": 0.7124
+    },
+    "BULLISH": {
+      "support": 1663,
+      "predicted": 1887,
+      "precision": 0.275,
+      "recall": 0.3121,
+      "f1": 0.2924
+    }
+  },
+  "balanced_accuracy": 0.4414,
+  "macro_f1": 0.4089,
+  "trivial_macro_f1": 0.286,
+  "test_samples": 13528,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

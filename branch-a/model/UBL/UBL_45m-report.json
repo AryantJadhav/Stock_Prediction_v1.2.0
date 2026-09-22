@@ -1,0 +1,67 @@
+{
+  "experiment": "test_100k",
+  "symbol": "UBL",
+  "model": "UBL_45m",
+  "timeframe": "45m",
+  "train_windows": 5551,
+  "test_loss": 0.6553307175636292,
+  "test_accuracy": 0.6536064147949219,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.4410729991204927,
+    "NEUTRAL": 0.4673739159720468,
+    "BULLISH": 2.218625099920064
+  },
+  "confusion_matrix": [
+    [
+      12,
+      150,
+      0
+    ],
+    [
+      86,
+      722,
+      0
+    ],
+    [
+      15,
+      138,
+      0
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 162,
+      "predicted": 113,
+      "precision": 0.1062,
+      "recall": 0.0741,
+      "f1": 0.0873
+    },
+    "NEUTRAL": {
+      "support": 808,
+      "predicted": 1010,
+      "precision": 0.7149,
+      "recall": 0.8936,
+      "f1": 0.7943
+    },
+    "BULLISH": {
+      "support": 153,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "balanced_accuracy": 0.3226,
+  "macro_f1": 0.2939,
+  "trivial_macro_f1": 0.279,
+  "test_samples": 1123,
+  "head": "attention",
+  "degenerate": true,
+  "degenerate_reasons": [
+    "never predicts BULLISH"
+  ]
+}

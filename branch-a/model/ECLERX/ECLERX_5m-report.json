@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ECLERX",
+  "model": "ECLERX_5m",
+  "timeframe": "5m",
+  "train_windows": 57078,
+  "test_loss": 0.45083457231521606,
+  "test_accuracy": 0.5922653079032898,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7160599571734476,
+    "NEUTRAL": 0.44203336276195343,
+    "BULLISH": 2.706016213909828
+  },
+  "confusion_matrix": [
+    [
+      559,
+      606,
+      364
+    ],
+    [
+      2241,
+      5866,
+      337
+    ],
+    [
+      580,
+      532,
+      344
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1529,
+      "predicted": 3380,
+      "precision": 0.1654,
+      "recall": 0.3656,
+      "f1": 0.2277
+    },
+    "NEUTRAL": {
+      "support": 8444,
+      "predicted": 7004,
+      "precision": 0.8375,
+      "recall": 0.6947,
+      "f1": 0.7595
+    },
+    "BULLISH": {
+      "support": 1456,
+      "predicted": 1045,
+      "precision": 0.3292,
+      "recall": 0.2363,
+      "f1": 0.2751
+    }
+  },
+  "balanced_accuracy": 0.4322,
+  "macro_f1": 0.4208,
+  "trivial_macro_f1": 0.2833,
+  "test_samples": 11429,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

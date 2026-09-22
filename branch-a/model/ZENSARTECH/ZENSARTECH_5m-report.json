@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ZENSARTECH",
+  "model": "ZENSARTECH_5m",
+  "timeframe": "5m",
+  "train_windows": 71949,
+  "test_loss": 0.47681358456611633,
+  "test_accuracy": 0.5237433910369873,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6959307553956835,
+    "NEUTRAL": 0.44290753291842877,
+    "BULLISH": 2.6935085354896677
+  },
+  "confusion_matrix": [
+    [
+      620,
+      658,
+      673
+    ],
+    [
+      3242,
+      6328,
+      1050
+    ],
+    [
+      627,
+      610,
+      596
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1951,
+      "predicted": 4489,
+      "precision": 0.1381,
+      "recall": 0.3178,
+      "f1": 0.1925
+    },
+    "NEUTRAL": {
+      "support": 10620,
+      "predicted": 7596,
+      "precision": 0.8331,
+      "recall": 0.5959,
+      "f1": 0.6948
+    },
+    "BULLISH": {
+      "support": 1833,
+      "predicted": 2319,
+      "precision": 0.257,
+      "recall": 0.3252,
+      "f1": 0.2871
+    }
+  },
+  "balanced_accuracy": 0.413,
+  "macro_f1": 0.3915,
+  "trivial_macro_f1": 0.2829,
+  "test_samples": 14404,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

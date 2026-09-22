@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-16T03:29:56.976881+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "8620dd70-38a0-47bc-94ff-6b0bb4ff357b",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "BIOCON",
+  "timeframes": {
+    "15m": {
+      "model": "BIOCON_15m.keras",
+      "progress": "BIOCON_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "BIOCON_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "BIOCON_1h.keras",
+      "progress": "BIOCON_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "BIOCON_3m.keras",
+      "progress": "BIOCON_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "BIOCON_45m.keras",
+      "progress": "BIOCON_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "BIOCON_5m.keras",
+      "progress": "BIOCON_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

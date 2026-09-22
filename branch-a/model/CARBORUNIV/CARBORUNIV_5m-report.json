@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CARBORUNIV",
+  "model": "CARBORUNIV_5m",
+  "timeframe": "5m",
+  "train_windows": 57460,
+  "test_loss": 0.42676690220832825,
+  "test_accuracy": 0.6923344135284424,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7393211289092294,
+    "NEUTRAL": 0.44323081788659274,
+    "BULLISH": 2.6400183781300255
+  },
+  "confusion_matrix": [
+    [
+      526,
+      679,
+      185
+    ],
+    [
+      975,
+      7216,
+      512
+    ],
+    [
+      505,
+      684,
+      224
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1390,
+      "predicted": 2006,
+      "precision": 0.2622,
+      "recall": 0.3784,
+      "f1": 0.3098
+    },
+    "NEUTRAL": {
+      "support": 8703,
+      "predicted": 8579,
+      "precision": 0.8411,
+      "recall": 0.8291,
+      "f1": 0.8351
+    },
+    "BULLISH": {
+      "support": 1413,
+      "predicted": 921,
+      "precision": 0.2432,
+      "recall": 0.1585,
+      "f1": 0.1919
+    }
+  },
+  "balanced_accuracy": 0.4553,
+  "macro_f1": 0.4456,
+  "trivial_macro_f1": 0.2871,
+  "test_samples": 11506,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

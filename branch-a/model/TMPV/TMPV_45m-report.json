@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "TMPV",
+  "model": "TMPV_45m",
+  "timeframe": "45m",
+  "train_windows": 8207,
+  "test_loss": 0.5075471997261047,
+  "test_accuracy": 0.7021148204803467,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.996349032493611,
+    "NEUTRAL": 0.4416639758906469,
+    "BULLISH": 2.486969696969697
+  },
+  "confusion_matrix": [
+    [
+      92,
+      64,
+      51
+    ],
+    [
+      161,
+      1002,
+      79
+    ],
+    [
+      69,
+      69,
+      68
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 207,
+      "predicted": 322,
+      "precision": 0.2857,
+      "recall": 0.4444,
+      "f1": 0.3478
+    },
+    "NEUTRAL": {
+      "support": 1242,
+      "predicted": 1135,
+      "precision": 0.8828,
+      "recall": 0.8068,
+      "f1": 0.8431
+    },
+    "BULLISH": {
+      "support": 206,
+      "predicted": 198,
+      "precision": 0.3434,
+      "recall": 0.3301,
+      "f1": 0.3366
+    }
+  },
+  "balanced_accuracy": 0.5271,
+  "macro_f1": 0.5092,
+  "trivial_macro_f1": 0.2858,
+  "test_samples": 1655,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

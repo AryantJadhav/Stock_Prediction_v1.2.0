@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-19T01:38:59.033071+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "88f3a103-b25a-42db-aa92-28509294e02e",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "FINCABLES",
+  "timeframes": {
+    "15m": {
+      "model": "FINCABLES_15m.keras",
+      "progress": "FINCABLES_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "FINCABLES_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "FINCABLES_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "FINCABLES_3m.keras",
+      "progress": "FINCABLES_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "FINCABLES_45m.keras",
+      "progress": "FINCABLES_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "FINCABLES_5m.keras",
+      "progress": "FINCABLES_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

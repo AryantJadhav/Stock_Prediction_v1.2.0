@@ -1,0 +1,281 @@
+/** Wire types: what the backend sends. See backend/README.md ("Live screen protocol"). */
+
+export type Exchange = 'NC' | 'BC'
+export type Timeframe = '1m' | '3m' | '5m' | '15m' | '30m' | '45m' | '1h' | '1d'
+export const TIMEFRAMES: readonly Timeframe[] = ['1m', '3m', '5m', '15m', '30m', '45m', '1h', '1d']
+
+/**
+ * `time` is a chart convention, NOT an epoch: India wall-clock time encoded as UTC, so the chart
+ * axis (which prints UTC) reads 09:15 rather than 03:45. `iso` is the plain wall-clock string.
+ */
+export interface Candle {
+  time: number
+  iso: string
+  open: number
+  high: number
+  low: number
+  close: number
+  volume: number
+  ticks: number
+}
+
+export interface CandleUpdate extends Candle {
+  symbol: string
+  exchange: Exchange
+  timeframe: Timeframe
+}
+
+export interface Quote {
+  symbol: string
+  exchange: Exchange
+  ltp: number | null
+  previousClose: number | null
+  change: number | null
+  changePct: number | null
+  open: number | null
+  high: number | null
+  low: number | null
+  volume: number | null
+  asOf: string | null
+  receivedAt: string | null
+}
+
+export type MarketStateName = 'BEFORE_OPEN' | 'OPEN' | 'CLOSING' | 'CLOSED' | 'HOLIDAY'
+
+export interface MarketState {
+  now: string
+  state: MarketStateName
+  tradingDay: boolean
+  useLiveData: boolean
+  minutesRemaining: number
+  holidaysLoaded: number
+}
+
+/** Why there is or is not a price (backend: MarketHub.diagnose). */
+export type FeedStateName =
+  | 'idle'
+  | 'no_instruments'
+  | 'no_broker_session'
+  | 'feed_down'
+  | 'market_closed'
+  | 'no_ticks'
+  | 'ticks_unmatched'
+  | 'waiting'
+  | 'live'
+
+export interface ReadyFrame {
+  type: 'ready'
+  user: string
+  market: MarketState
+  timeframes: Timeframe[]
+  limits: { candleSubscriptions: number; watch: number; history: number }
+}
+export interface SnapshotFrame {
+  type: 'snapshot'
+  id?: string | number | null
+  symbol: string
+  exchange: Exchange
+  timeframe: Timeframe
+  candles: Candle[]
+  sources: { database: number; live: number }
+  note: string | null
+  quote: Quote | null
+  market: MarketState
+}
+export interface UpdateFrame {
+  type: 'update'
+  serverTime: number
+  quotes: Quote[]
+  candles: CandleUpdate[]
+}
+export interface StatusFrame {
+  type: 'status'
+  state: FeedStateName
+  detail: string
+  market: MarketState
+}
+export interface WatchingFrame {
+  type: 'watching'
+  id?: string | number | null
+  count: number
+  unresolved: string[]
+}
+export interface UnsubscribedFrame {
+  type: 'unsubscribed'
+  id?: string | number | null
+  symbol: string
+  exchange: Exchange
+  timeframe: Timeframe | null
+}
+export interface ErrorFrame {
+  type: 'error'
+  id?: string | number | null
+  code?: string
+  message: string
+}
+export interface PongFrame {
+  type: 'pong'
+  id?: string | number | null
+}
+export type ServerFrame =
+  | ReadyFrame
+  | SnapshotFrame
+  | UpdateFrame
+  | StatusFrame
+  | WatchingFrame
+  | UnsubscribedFrame
+  | ErrorFrame
+  | PongFrame
+
+// ---------------------------------------------------------------- REST
+
+export interface Company {
+  symbol: string
+  name: string | null
+  sector: string | null
+  industry: string | null
+}
+
+export interface BrokerSession {
+  present: boolean
+  issuedAt: string | null
+  expiredLikely: boolean
+  minutesRemaining: number
+  detail: string
+  configured: boolean
+  hasSecret: boolean
+  customerId: string | null
+}
+
+export interface CredentialSummary {
+  stored: boolean
+  apiKey: string | null
+  customerId: string | null
+  hasSecret: boolean
+  hasAccessToken: boolean
+  tokenIssuedAt: string | null
+}
+
+export interface StorageStatus {
+  supabaseConfigured: boolean
+  encryptionConfigured: boolean
+}
+
+export type PortfolioRow = Record<string, unknown>
+export interface PortfolioResponse {
+  rows: PortfolioRow[]
+  customerId: string
+  apiMessage?: string
+  note?: string
+}
+
+// ---- data management (downloads, universe, live recording)
+
+/** Progress of a background job. The count fields are named for what is counted (Symbols / Instruments). */
+export interface JobProgress {
+  running: boolean
+  phase: string
+  current: string | null
+  inserted: number
+  failures: string[]
+  error: string | null
+  startedAt: string | null
+  finishedAt: string | null
+  totalSymbols?: number
+  completedSymbols?: number
+  failedSymbols?: number
+  totalInstruments?: number
+  completedInstruments?: number
+  failedInstruments?: number
+}
+
+export interface IntervalInfo {
+  interval: string
+  discovered: boolean
+}
+
+export interface ProbeAttempt {
+  interval: string
+  bars: number
+  intraday: boolean
+  first: string | null
+  last: string | null
+  error: string | null
+}
+export interface ProbeResult {
+  chosen: string | null
+  attempts: ProbeAttempt[]
+  warning: string | null
+}
+
+export interface IngestCoverage {
+  companies: number
+  tablesPresent: number
+  approxBars: number
+}
+
+export interface UniverseCandidate {
+  symbol: string
+  companyName: string | null
+  isin: string | null
+  scripCode: string | null
+  industry: string | null
+}
+export interface UniverseScan {
+  instruments: number
+  candidates: number
+  alreadyHeld: number
+  excludedByReason: Record<string, number>
+  missingIndustry: number
+  sample: UniverseCandidate[]
+}
+export interface UniverseAdded {
+  requested: number
+  inserted: number
+  tablesCreated: number
+  skippedAlreadyHeld: number
+  failures: string[]
+  companyTotal: number
+  note: string
+}
+export interface UniverseCoverage {
+  companies: number
+  withData: number
+  emptyTable: number
+  noTable: number
+  emptySample: string[]
+}
+
+export interface ReconciliationReport {
+  date: string
+  status: string
+  detail?: string
+  symbolsBuffered?: number
+  symbolsFetched?: number
+  symbolsCleared?: number
+  symbolsKept?: string[]
+  barsStored?: number
+  officialBars?: number
+  barsCompared?: number
+  barsMismatched?: number
+  extraLiveBars?: number
+  agreementRate?: number | null
+  feedCompleteness?: number | null
+  bufferCleared?: boolean
+}
+
+export interface RecorderStatus {
+  recording: string[]
+  unresolved: string[]
+  pendingBars: number
+  barsWritten: number
+  barsDropped: number
+  lastError: string | null
+  running: boolean
+}
+export interface SessionStatus {
+  clock: MarketState
+  dataSource: string
+  buffer: RecorderStatus & { bars: number }
+  reconciliation: { doneToday: boolean; lastReport: ReconciliationReport | null }
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "MOTILALOFS",
+  "model": "MOTILALOFS_15m",
+  "timeframe": "15m",
+  "train_windows": 19144,
+  "test_loss": 0.3778823912143707,
+  "test_accuracy": 0.708224892616272,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.0723800353073343,
+    "NEUTRAL": 0.4367485684301782,
+    "BULLISH": 2.598262757871878
+  },
+  "confusion_matrix": [
+    [
+      237,
+      122,
+      132
+    ],
+    [
+      427,
+      2361,
+      157
+    ],
+    [
+      168,
+      115,
+      123
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 491,
+      "predicted": 832,
+      "precision": 0.2849,
+      "recall": 0.4827,
+      "f1": 0.3583
+    },
+    "NEUTRAL": {
+      "support": 2945,
+      "predicted": 2598,
+      "precision": 0.9088,
+      "recall": 0.8017,
+      "f1": 0.8519
+    },
+    "BULLISH": {
+      "support": 406,
+      "predicted": 412,
+      "precision": 0.2985,
+      "recall": 0.303,
+      "f1": 0.3007
+    }
+  },
+  "balanced_accuracy": 0.5291,
+  "macro_f1": 0.5036,
+  "trivial_macro_f1": 0.2893,
+  "test_samples": 3842,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

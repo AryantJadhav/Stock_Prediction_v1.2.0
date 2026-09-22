@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "COROMANDEL",
+  "model": "COROMANDEL_3m",
+  "timeframe": "3m",
+  "train_windows": 128262,
+  "test_loss": 0.4687686562538147,
+  "test_accuracy": 0.5446115732192993,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.797121360811253,
+    "NEUTRAL": 0.4382238986490642,
+    "BULLISH": 2.7735322737593253
+  },
+  "confusion_matrix": [
+    [
+      317,
+      1118,
+      1739
+    ],
+    [
+      2109,
+      11946,
+      5055
+    ],
+    [
+      411,
+      1256,
+      1715
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3174,
+      "predicted": 2837,
+      "precision": 0.1117,
+      "recall": 0.0999,
+      "f1": 0.1055
+    },
+    "NEUTRAL": {
+      "support": 19110,
+      "predicted": 14320,
+      "precision": 0.8342,
+      "recall": 0.6251,
+      "f1": 0.7147
+    },
+    "BULLISH": {
+      "support": 3382,
+      "predicted": 8509,
+      "precision": 0.2016,
+      "recall": 0.5071,
+      "f1": 0.2885
+    }
+  },
+  "balanced_accuracy": 0.4107,
+  "macro_f1": 0.3696,
+  "trivial_macro_f1": 0.2845,
+  "test_samples": 25666,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "LGEINDIA",
+  "model": "LGEINDIA_5m",
+  "timeframe": "5m",
+  "train_windows": 6085,
+  "test_loss": 0.6318543553352356,
+  "test_accuracy": 0.7351746559143066,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.461569579288026,
+    "NEUTRAL": 0.4485478401887071,
+    "BULLISH": 2.7447000451059993
+  },
+  "confusion_matrix": [
+    [
+      14,
+      141,
+      2
+    ],
+    [
+      7,
+      888,
+      8
+    ],
+    [
+      6,
+      162,
+      3
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 157,
+      "predicted": 27,
+      "precision": 0.5185,
+      "recall": 0.0892,
+      "f1": 0.1522
+    },
+    "NEUTRAL": {
+      "support": 903,
+      "predicted": 1191,
+      "precision": 0.7456,
+      "recall": 0.9834,
+      "f1": 0.8481
+    },
+    "BULLISH": {
+      "support": 171,
+      "predicted": 13,
+      "precision": 0.2308,
+      "recall": 0.0175,
+      "f1": 0.0326
+    }
+  },
+  "balanced_accuracy": 0.3634,
+  "macro_f1": 0.3443,
+  "trivial_macro_f1": 0.2821,
+  "test_samples": 1231,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

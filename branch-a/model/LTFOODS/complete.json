@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-25T03:42:48.694372+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "78d128c9-67b1-4d88-9f53-73b161dccd34",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "LTFOODS",
+  "timeframes": {
+    "15m": {
+      "model": "LTFOODS_15m.keras",
+      "progress": "LTFOODS_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "LTFOODS_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "LTFOODS_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "LTFOODS_3m.keras",
+      "progress": "LTFOODS_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "LTFOODS_45m.keras",
+      "progress": "LTFOODS_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "LTFOODS_5m.keras",
+      "progress": "LTFOODS_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

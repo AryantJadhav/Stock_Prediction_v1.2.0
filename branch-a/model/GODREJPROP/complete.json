@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-19T14:50:42.831296+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "2889d608-f04d-44f6-ac97-a70350b28cea",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "GODREJPROP",
+  "timeframes": {
+    "15m": {
+      "model": "GODREJPROP_15m.keras",
+      "progress": "GODREJPROP_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "GODREJPROP_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "GODREJPROP_1h.keras",
+      "progress": "GODREJPROP_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "GODREJPROP_3m.keras",
+      "progress": "GODREJPROP_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "GODREJPROP_45m.keras",
+      "progress": "GODREJPROP_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "GODREJPROP_5m.keras",
+      "progress": "GODREJPROP_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

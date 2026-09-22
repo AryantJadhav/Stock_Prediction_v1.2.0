@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "LUPIN",
+  "model": "LUPIN_15m",
+  "timeframe": "15m",
+  "train_windows": 25704,
+  "test_loss": 0.3776381313800812,
+  "test_accuracy": 0.7301125526428223,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8446215139442232,
+    "NEUTRAL": 0.4388894580473312,
+    "BULLISH": 2.7028391167192427
+  },
+  "confusion_matrix": [
+    [
+      106,
+      212,
+      305
+    ],
+    [
+      315,
+      3348,
+      282
+    ],
+    [
+      82,
+      195,
+      309
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 623,
+      "predicted": 503,
+      "precision": 0.2107,
+      "recall": 0.1701,
+      "f1": 0.1883
+    },
+    "NEUTRAL": {
+      "support": 3945,
+      "predicted": 3755,
+      "precision": 0.8916,
+      "recall": 0.8487,
+      "f1": 0.8696
+    },
+    "BULLISH": {
+      "support": 586,
+      "predicted": 896,
+      "precision": 0.3449,
+      "recall": 0.5273,
+      "f1": 0.417
+    }
+  },
+  "balanced_accuracy": 0.5154,
+  "macro_f1": 0.4916,
+  "trivial_macro_f1": 0.289,
+  "test_samples": 5154,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

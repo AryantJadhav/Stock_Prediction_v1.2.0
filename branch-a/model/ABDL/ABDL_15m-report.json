@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "ABDL",
+  "model": "ABDL_15m",
+  "timeframe": "15m",
+  "train_windows": 5572,
+  "test_loss": 0.8628811836242676,
+  "test_accuracy": 0.5505319237709045,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.479750778816199,
+    "NEUTRAL": 0.46654944318847863,
+    "BULLISH": 2.205859065716548
+  },
+  "confusion_matrix": [
+    [
+      19,
+      130,
+      46
+    ],
+    [
+      82,
+      571,
+      139
+    ],
+    [
+      21,
+      89,
+      31
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 195,
+      "predicted": 122,
+      "precision": 0.1557,
+      "recall": 0.0974,
+      "f1": 0.1199
+    },
+    "NEUTRAL": {
+      "support": 792,
+      "predicted": 790,
+      "precision": 0.7228,
+      "recall": 0.721,
+      "f1": 0.7219
+    },
+    "BULLISH": {
+      "support": 141,
+      "predicted": 216,
+      "precision": 0.1435,
+      "recall": 0.2199,
+      "f1": 0.1737
+    }
+  },
+  "balanced_accuracy": 0.3461,
+  "macro_f1": 0.3385,
+  "trivial_macro_f1": 0.275,
+  "test_samples": 1128,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

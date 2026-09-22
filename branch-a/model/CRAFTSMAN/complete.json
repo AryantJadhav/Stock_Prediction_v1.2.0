@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-17T04:50:02.607303+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "4e05688a-b915-455d-9b61-6240aa09b508",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "CRAFTSMAN",
+  "timeframes": {
+    "15m": {
+      "model": "CRAFTSMAN_15m.keras",
+      "progress": "CRAFTSMAN_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "CRAFTSMAN_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "CRAFTSMAN_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "CRAFTSMAN_3m.keras",
+      "progress": "CRAFTSMAN_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "CRAFTSMAN_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "CRAFTSMAN_5m.keras",
+      "progress": "CRAFTSMAN_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

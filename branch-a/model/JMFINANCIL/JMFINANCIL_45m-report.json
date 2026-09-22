@@ -1,0 +1,68 @@
+{
+  "experiment": "test_100k",
+  "symbol": "JMFINANCIL",
+  "model": "JMFINANCIL_45m",
+  "timeframe": "45m",
+  "train_windows": 5017,
+  "test_loss": 0.4893364906311035,
+  "test_accuracy": 0.12684366106987,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.810644257703081,
+    "NEUTRAL": 0.4439430138925759,
+    "BULLISH": 2.553180661577608
+  },
+  "confusion_matrix": [
+    [
+      74,
+      0,
+      66
+    ],
+    [
+      394,
+      0,
+      375
+    ],
+    [
+      53,
+      0,
+      55
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 140,
+      "predicted": 521,
+      "precision": 0.142,
+      "recall": 0.5286,
+      "f1": 0.2239
+    },
+    "NEUTRAL": {
+      "support": 769,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "BULLISH": {
+      "support": 108,
+      "predicted": 496,
+      "precision": 0.1109,
+      "recall": 0.5093,
+      "f1": 0.1821
+    }
+  },
+  "balanced_accuracy": 0.346,
+  "macro_f1": 0.1353,
+  "trivial_macro_f1": 0.287,
+  "test_samples": 1017,
+  "head": "attention",
+  "degenerate": true,
+  "degenerate_reasons": [
+    "macro F1 0.1353 does not beat the trivial always-majority baseline 0.2870",
+    "never predicts NEUTRAL"
+  ]
+}

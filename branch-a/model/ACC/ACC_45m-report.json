@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "ACC",
+  "model": "ACC_45m",
+  "timeframe": "45m",
+  "train_windows": 7577,
+  "test_loss": 0.8027454018592834,
+  "test_accuracy": 0.4074558615684509,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.405396825396825,
+    "NEUTRAL": 0.46223767691556855,
+    "BULLISH": 2.3759799310128566
+  },
+  "confusion_matrix": [
+    [
+      52,
+      106,
+      81
+    ],
+    [
+      316,
+      506,
+      269
+    ],
+    [
+      62,
+      72,
+      65
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 239,
+      "predicted": 430,
+      "precision": 0.1209,
+      "recall": 0.2176,
+      "f1": 0.1555
+    },
+    "NEUTRAL": {
+      "support": 1091,
+      "predicted": 684,
+      "precision": 0.7398,
+      "recall": 0.4638,
+      "f1": 0.5701
+    },
+    "BULLISH": {
+      "support": 199,
+      "predicted": 415,
+      "precision": 0.1566,
+      "recall": 0.3266,
+      "f1": 0.2117
+    }
+  },
+  "balanced_accuracy": 0.336,
+  "macro_f1": 0.3124,
+  "trivial_macro_f1": 0.2776,
+  "test_samples": 1529,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

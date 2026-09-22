@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "VOLTAS",
+  "model": "VOLTAS_5m",
+  "timeframe": "5m",
+  "train_windows": 77771,
+  "test_loss": 0.4751547574996948,
+  "test_accuracy": 0.6416597366333008,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5001125148680363,
+    "NEUTRAL": 0.4594276870000827,
+    "BULLISH": 2.36185009718173
+  },
+  "confusion_matrix": [
+    [
+      218,
+      1190,
+      702
+    ],
+    [
+      900,
+      9102,
+      1108
+    ],
+    [
+      292,
+      1387,
+      670
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2110,
+      "predicted": 1410,
+      "precision": 0.1546,
+      "recall": 0.1033,
+      "f1": 0.1239
+    },
+    "NEUTRAL": {
+      "support": 11110,
+      "predicted": 11679,
+      "precision": 0.7793,
+      "recall": 0.8193,
+      "f1": 0.7988
+    },
+    "BULLISH": {
+      "support": 2349,
+      "predicted": 2480,
+      "precision": 0.2702,
+      "recall": 0.2852,
+      "f1": 0.2775
+    }
+  },
+  "balanced_accuracy": 0.4026,
+  "macro_f1": 0.4001,
+  "trivial_macro_f1": 0.2776,
+  "test_samples": 15569,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

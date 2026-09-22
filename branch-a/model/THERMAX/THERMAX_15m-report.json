@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "THERMAX",
+  "model": "THERMAX_15m",
+  "timeframe": "15m",
+  "train_windows": 15248,
+  "test_loss": 0.4426576495170593,
+  "test_accuracy": 0.7081292867660522,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9396568343936766,
+    "NEUTRAL": 0.43876611418047884,
+    "BULLISH": 2.6267011197243755
+  },
+  "confusion_matrix": [
+    [
+      132,
+      153,
+      105
+    ],
+    [
+      200,
+      1941,
+      150
+    ],
+    [
+      106,
+      180,
+      96
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 390,
+      "predicted": 438,
+      "precision": 0.3014,
+      "recall": 0.3385,
+      "f1": 0.3188
+    },
+    "NEUTRAL": {
+      "support": 2291,
+      "predicted": 2274,
+      "precision": 0.8536,
+      "recall": 0.8472,
+      "f1": 0.8504
+    },
+    "BULLISH": {
+      "support": 382,
+      "predicted": 351,
+      "precision": 0.2735,
+      "recall": 0.2513,
+      "f1": 0.2619
+    }
+  },
+  "balanced_accuracy": 0.479,
+  "macro_f1": 0.477,
+  "trivial_macro_f1": 0.2853,
+  "test_samples": 3063,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

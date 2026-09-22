@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "RAILTEL",
+  "model": "RAILTEL_15m",
+  "timeframe": "15m",
+  "train_windows": 20005,
+  "test_loss": 0.3700597584247589,
+  "test_accuracy": 0.7882938981056213,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.0051074057383205,
+    "NEUTRAL": 0.42921815997253693,
+    "BULLISH": 2.9637037037037035
+  },
+  "confusion_matrix": [
+    [
+      135,
+      153,
+      210
+    ],
+    [
+      74,
+      2839,
+      178
+    ],
+    [
+      97,
+      138,
+      191
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 498,
+      "predicted": 306,
+      "precision": 0.4412,
+      "recall": 0.2711,
+      "f1": 0.3358
+    },
+    "NEUTRAL": {
+      "support": 3091,
+      "predicted": 3130,
+      "precision": 0.907,
+      "recall": 0.9185,
+      "f1": 0.9127
+    },
+    "BULLISH": {
+      "support": 426,
+      "predicted": 579,
+      "precision": 0.3299,
+      "recall": 0.4484,
+      "f1": 0.3801
+    }
+  },
+  "balanced_accuracy": 0.546,
+  "macro_f1": 0.5429,
+  "trivial_macro_f1": 0.29,
+  "test_samples": 4015,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

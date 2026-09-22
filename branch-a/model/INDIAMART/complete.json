@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-22T07:45:42.371026+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "098f92ba-edd4-4aa1-9949-7eae005fca6c",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "INDIAMART",
+  "timeframes": {
+    "15m": {
+      "model": "INDIAMART_15m.keras",
+      "progress": "INDIAMART_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "INDIAMART_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "INDIAMART_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "INDIAMART_3m.keras",
+      "progress": "INDIAMART_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "INDIAMART_45m.keras",
+      "progress": "INDIAMART_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "INDIAMART_5m.keras",
+      "progress": "INDIAMART_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

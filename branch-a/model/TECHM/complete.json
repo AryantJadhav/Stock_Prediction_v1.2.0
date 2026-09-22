@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-31T23:07:59.187964+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "0bbc5491-bf5f-4ff4-8d8b-be2b6fc6e8fa",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "TECHM",
+  "timeframes": {
+    "15m": {
+      "model": "TECHM_15m.keras",
+      "progress": "TECHM_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "TECHM_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "TECHM_1h.keras",
+      "progress": "TECHM_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "TECHM_3m.keras",
+      "progress": "TECHM_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "TECHM_45m.keras",
+      "progress": "TECHM_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "TECHM_5m.keras",
+      "progress": "TECHM_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

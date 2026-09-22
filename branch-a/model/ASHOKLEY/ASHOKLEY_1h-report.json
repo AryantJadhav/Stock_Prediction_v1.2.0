@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ASHOKLEY",
+  "model": "ASHOKLEY_1h",
+  "timeframe": "1h",
+  "train_windows": 6126,
+  "test_loss": 0.6917651891708374,
+  "test_accuracy": 0.6481032967567444,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6588541666666665,
+    "NEUTRAL": 0.4539795464650956,
+    "BULLISH": 2.374418604651163
+  },
+  "confusion_matrix": [
+    [
+      49,
+      61,
+      41
+    ],
+    [
+      95,
+      694,
+      96
+    ],
+    [
+      52,
+      91,
+      60
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 151,
+      "predicted": 196,
+      "precision": 0.25,
+      "recall": 0.3245,
+      "f1": 0.2824
+    },
+    "NEUTRAL": {
+      "support": 885,
+      "predicted": 846,
+      "precision": 0.8203,
+      "recall": 0.7842,
+      "f1": 0.8018
+    },
+    "BULLISH": {
+      "support": 203,
+      "predicted": 197,
+      "precision": 0.3046,
+      "recall": 0.2956,
+      "f1": 0.3
+    }
+  },
+  "balanced_accuracy": 0.4681,
+  "macro_f1": 0.4614,
+  "trivial_macro_f1": 0.2778,
+  "test_samples": 1239,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

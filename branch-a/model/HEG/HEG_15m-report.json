@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "HEG",
+  "model": "HEG_15m",
+  "timeframe": "15m",
+  "train_windows": 21258,
+  "test_loss": 0.4176389276981354,
+  "test_accuracy": 0.7460727095603943,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.848070739549839,
+    "NEUTRAL": 0.4322313041356594,
+    "BULLISH": 2.9823232323232323
+  },
+  "confusion_matrix": [
+    [
+      121,
+      194,
+      147
+    ],
+    [
+      320,
+      2865,
+      89
+    ],
+    [
+      151,
+      182,
+      196
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 462,
+      "predicted": 592,
+      "precision": 0.2044,
+      "recall": 0.2619,
+      "f1": 0.2296
+    },
+    "NEUTRAL": {
+      "support": 3274,
+      "predicted": 3241,
+      "precision": 0.884,
+      "recall": 0.8751,
+      "f1": 0.8795
+    },
+    "BULLISH": {
+      "support": 529,
+      "predicted": 432,
+      "precision": 0.4537,
+      "recall": 0.3705,
+      "f1": 0.4079
+    }
+  },
+  "balanced_accuracy": 0.5025,
+  "macro_f1": 0.5057,
+  "trivial_macro_f1": 0.2895,
+  "test_samples": 4265,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

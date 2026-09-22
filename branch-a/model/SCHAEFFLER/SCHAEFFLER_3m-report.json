@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "SCHAEFFLER",
+  "model": "SCHAEFFLER_3m",
+  "timeframe": "3m",
+  "train_windows": 107640,
+  "test_loss": 0.49632903933525085,
+  "test_accuracy": 0.5105375647544861,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.0010036801605886,
+    "NEUTRAL": 0.43049456482614645,
+    "BULLISH": 2.9080888312530395
+  },
+  "confusion_matrix": [
+    [
+      1235,
+      836,
+      457
+    ],
+    [
+      5837,
+      9295,
+      1282
+    ],
+    [
+      1204,
+      928,
+      468
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2528,
+      "predicted": 8276,
+      "precision": 0.1492,
+      "recall": 0.4885,
+      "f1": 0.2286
+    },
+    "NEUTRAL": {
+      "support": 16414,
+      "predicted": 11059,
+      "precision": 0.8405,
+      "recall": 0.5663,
+      "f1": 0.6767
+    },
+    "BULLISH": {
+      "support": 2600,
+      "predicted": 2207,
+      "precision": 0.2121,
+      "recall": 0.18,
+      "f1": 0.1947
+    }
+  },
+  "balanced_accuracy": 0.4116,
+  "macro_f1": 0.3667,
+  "trivial_macro_f1": 0.2883,
+  "test_samples": 21542,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

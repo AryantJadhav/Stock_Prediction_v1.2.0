@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "AMBUJACEM",
+  "model": "AMBUJACEM_5m",
+  "timeframe": "5m",
+  "train_windows": 77754,
+  "test_loss": 0.47737231850624084,
+  "test_accuracy": 0.551493763923645,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5492278941674043,
+    "NEUTRAL": 0.4580284876117768,
+    "BULLISH": 2.3559676393055176
+  },
+  "confusion_matrix": [
+    [
+      1001,
+      970,
+      341
+    ],
+    [
+      3364,
+      7199,
+      594
+    ],
+    [
+      859,
+      853,
+      384
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2312,
+      "predicted": 5224,
+      "precision": 0.1916,
+      "recall": 0.433,
+      "f1": 0.2657
+    },
+    "NEUTRAL": {
+      "support": 11157,
+      "predicted": 9022,
+      "precision": 0.7979,
+      "recall": 0.6452,
+      "f1": 0.7135
+    },
+    "BULLISH": {
+      "support": 2096,
+      "predicted": 1319,
+      "precision": 0.2911,
+      "recall": 0.1832,
+      "f1": 0.2249
+    }
+  },
+  "balanced_accuracy": 0.4205,
+  "macro_f1": 0.4014,
+  "trivial_macro_f1": 0.2783,
+  "test_samples": 15565,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

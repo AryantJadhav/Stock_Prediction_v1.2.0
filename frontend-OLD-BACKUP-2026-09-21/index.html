@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Live Indian Stock Market</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    body { margin: 0; background: #0f1117; color: #e5e5e5; font-family: sans-serif; }
+    #root { padding: 16px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab { padding: 8px 16px; background: #1c1f2b; border-radius: 6px; cursor: pointer; }
+    .tab.active { background: #2d5bff; }
+    .price-row { display: flex; gap: 20px; margin-bottom: 16px; }
+    .price-card { background: #1c1f2b; padding: 12px 20px; border-radius: 8px; }
+    .up { color: #26a69a; }
+    .down { color: #ef5350; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!--
+    Session guard. Runs BEFORE dashboard.js so the workspace never renders for a
+    signed-out user, and validates the token against the backend rather than
+    trusting its mere presence in sessionStorage (which the user controls).
+    dashboard.js is only injected once /api/auth/me confirms the session.
+  -->
+  <script>
+    (async () => {
+      const token = sessionStorage.getItem("authToken");
+      // No token at all is the ordinary "not signed in yet" case -- it needs no
+      // explanation, so it goes to a clean sign-in page.
+      if (!token) { location.replace("login.html"); return; }
+      try {
+        const response = await fetch("/api/auth/me", {
+          headers: { Authorization: "Bearer " + token }
+        });
+        // 401 means the backend does not know this token. Sessions are held in
+        // memory (see AuthService), so the overwhelmingly common cause is that
+        // the backend restarted since sign-in -- not anything the user did.
+        if (!response.ok) throw new Error(response.status === 401 ? "session-expired" : "server-error");
+      } catch (error) {
+        // Say WHY on the way out. This used to redirect silently, which made a
+        // backend restart look identical to a rejected password: the user was
+        // returned to the sign-in form with no message, signed in again, and
+        // was bounced again. An unreachable backend is a different problem from
+        // a dead session and gets its own message.
+        const reason = error && error.message === "session-expired" ? "session-expired"
+                     : error && error.message === "server-error"    ? "server-error"
+                     : "backend-unreachable";
+        sessionStorage.removeItem("authToken");
+        sessionStorage.removeItem("authUser");
+        location.replace("login.html?reason=" + reason);
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "dashboard.js";
+      document.body.appendChild(script);
+    })();
+  </script>
+</body>
+</html>

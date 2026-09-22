@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-27T02:14:56.080966+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "f59a6e73-a12a-4bf4-8d7c-b1c98a45f07b",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "SAMMAANCAP",
+  "timeframes": {
+    "15m": {
+      "model": "SAMMAANCAP_15m.keras",
+      "progress": "SAMMAANCAP_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "SAMMAANCAP_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "SAMMAANCAP_1h.keras",
+      "progress": "SAMMAANCAP_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "SAMMAANCAP_3m.keras",
+      "progress": "SAMMAANCAP_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "SAMMAANCAP_45m.keras",
+      "progress": "SAMMAANCAP_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "SAMMAANCAP_5m.keras",
+      "progress": "SAMMAANCAP_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

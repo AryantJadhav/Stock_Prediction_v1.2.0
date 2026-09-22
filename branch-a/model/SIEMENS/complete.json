@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-31T10:14:55.875961+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "eaf9a63f-da8b-4964-9a73-d67c892c195d",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "SIEMENS",
+  "timeframes": {
+    "15m": {
+      "model": "SIEMENS_15m.keras",
+      "progress": "SIEMENS_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "SIEMENS_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "SIEMENS_1h.keras",
+      "progress": "SIEMENS_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "SIEMENS_3m.keras",
+      "progress": "SIEMENS_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "SIEMENS_45m.keras",
+      "progress": "SIEMENS_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "SIEMENS_5m.keras",
+      "progress": "SIEMENS_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

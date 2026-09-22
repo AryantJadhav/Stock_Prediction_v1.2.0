@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ATGL",
+  "model": "ATGL_45m",
+  "timeframe": "45m",
+  "train_windows": 7444,
+  "test_loss": 0.8236212134361267,
+  "test_accuracy": 0.6657789349555969,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.0149858242203322,
+    "NEUTRAL": 0.43509264129990066,
+    "BULLISH": 2.702977487291213
+  },
+  "confusion_matrix": [
+    [
+      48,
+      92,
+      65
+    ],
+    [
+      97,
+      875,
+      141
+    ],
+    [
+      45,
+      62,
+      77
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 205,
+      "predicted": 190,
+      "precision": 0.2526,
+      "recall": 0.2341,
+      "f1": 0.243
+    },
+    "NEUTRAL": {
+      "support": 1113,
+      "predicted": 1029,
+      "precision": 0.8503,
+      "recall": 0.7862,
+      "f1": 0.817
+    },
+    "BULLISH": {
+      "support": 184,
+      "predicted": 283,
+      "precision": 0.2721,
+      "recall": 0.4185,
+      "f1": 0.3298
+    }
+  },
+  "balanced_accuracy": 0.4796,
+  "macro_f1": 0.4633,
+  "trivial_macro_f1": 0.2837,
+  "test_samples": 1502,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

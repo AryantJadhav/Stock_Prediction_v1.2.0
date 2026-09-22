@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ERIS",
+  "model": "ERIS_15m",
+  "timeframe": "15m",
+  "train_windows": 14587,
+  "test_loss": 0.38845592737197876,
+  "test_accuracy": 0.7147731184959412,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9666463290624363,
+    "NEUTRAL": 0.43875955002105516,
+    "BULLISH": 2.605752054305109
+  },
+  "confusion_matrix": [
+    [
+      149,
+      93,
+      104
+    ],
+    [
+      303,
+      1851,
+      121
+    ],
+    [
+      72,
+      143,
+      95
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 346,
+      "predicted": 524,
+      "precision": 0.2844,
+      "recall": 0.4306,
+      "f1": 0.3425
+    },
+    "NEUTRAL": {
+      "support": 2275,
+      "predicted": 2087,
+      "precision": 0.8869,
+      "recall": 0.8136,
+      "f1": 0.8487
+    },
+    "BULLISH": {
+      "support": 310,
+      "predicted": 320,
+      "precision": 0.2969,
+      "recall": 0.3065,
+      "f1": 0.3016
+    }
+  },
+  "balanced_accuracy": 0.5169,
+  "macro_f1": 0.4976,
+  "trivial_macro_f1": 0.2913,
+  "test_samples": 2931,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

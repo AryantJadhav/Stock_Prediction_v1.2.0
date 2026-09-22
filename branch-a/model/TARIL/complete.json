@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-31T18:30:37.799211+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "d0d97469-a26a-4102-a11b-e3cb647d49d3",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "TARIL",
+  "timeframes": {
+    "15m": {
+      "model": "TARIL_15m.keras",
+      "progress": "TARIL_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "TARIL_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "TARIL_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "TARIL_3m.keras",
+      "progress": "TARIL_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "TARIL_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "TARIL_5m.keras",
+      "progress": "TARIL_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

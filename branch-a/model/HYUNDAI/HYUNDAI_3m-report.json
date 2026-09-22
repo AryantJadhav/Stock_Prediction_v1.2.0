@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "HYUNDAI",
+  "model": "HYUNDAI_3m",
+  "timeframe": "3m",
+  "train_windows": 31379,
+  "test_loss": 0.4377181828022003,
+  "test_accuracy": 0.6845285296440125,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9555429970801543,
+    "NEUTRAL": 0.4371856495994427,
+    "BULLISH": 2.671690080885483
+  },
+  "confusion_matrix": [
+    [
+      122,
+      329,
+      162
+    ],
+    [
+      578,
+      4079,
+      211
+    ],
+    [
+      184,
+      520,
+      104
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 613,
+      "predicted": 884,
+      "precision": 0.138,
+      "recall": 0.199,
+      "f1": 0.163
+    },
+    "NEUTRAL": {
+      "support": 4868,
+      "predicted": 4928,
+      "precision": 0.8277,
+      "recall": 0.8379,
+      "f1": 0.8328
+    },
+    "BULLISH": {
+      "support": 808,
+      "predicted": 477,
+      "precision": 0.218,
+      "recall": 0.1287,
+      "f1": 0.1619
+    }
+  },
+  "balanced_accuracy": 0.3885,
+  "macro_f1": 0.3859,
+  "trivial_macro_f1": 0.2909,
+  "test_samples": 6289,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

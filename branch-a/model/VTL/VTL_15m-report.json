@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "VTL",
+  "model": "VTL_15m",
+  "timeframe": "15m",
+  "train_windows": 12166,
+  "test_loss": 0.6458772420883179,
+  "test_accuracy": 0.4916223883628845,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5002055076037815,
+    "NEUTRAL": 0.4607286222828145,
+    "BULLISH": 2.3279755070799846
+  },
+  "confusion_matrix": [
+    [
+      72,
+      132,
+      133
+    ],
+    [
+      312,
+      1022,
+      473
+    ],
+    [
+      67,
+      127,
+      109
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 337,
+      "predicted": 451,
+      "precision": 0.1596,
+      "recall": 0.2136,
+      "f1": 0.1827
+    },
+    "NEUTRAL": {
+      "support": 1807,
+      "predicted": 1281,
+      "precision": 0.7978,
+      "recall": 0.5656,
+      "f1": 0.6619
+    },
+    "BULLISH": {
+      "support": 303,
+      "predicted": 715,
+      "precision": 0.1524,
+      "recall": 0.3597,
+      "f1": 0.2141
+    }
+  },
+  "balanced_accuracy": 0.3796,
+  "macro_f1": 0.3529,
+  "trivial_macro_f1": 0.2832,
+  "test_samples": 2447,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}
