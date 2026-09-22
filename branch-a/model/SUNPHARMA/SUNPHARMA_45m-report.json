@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "SUNPHARMA",
+  "model": "SUNPHARMA_45m",
+  "timeframe": "45m",
+  "train_windows": 8207,
+  "test_loss": 0.4703548550605774,
+  "test_accuracy": 0.6662635803222656,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9164889836531627,
+    "NEUTRAL": 0.4454032345598611,
+    "BULLISH": 2.427388346643005
+  },
+  "confusion_matrix": [
+    [
+      104,
+      51,
+      63
+    ],
+    [
+      193,
+      907,
+      109
+    ],
+    [
+      74,
+      62,
+      91
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 218,
+      "predicted": 371,
+      "precision": 0.2803,
+      "recall": 0.4771,
+      "f1": 0.3531
+    },
+    "NEUTRAL": {
+      "support": 1209,
+      "predicted": 1020,
+      "precision": 0.8892,
+      "recall": 0.7502,
+      "f1": 0.8138
+    },
+    "BULLISH": {
+      "support": 227,
+      "predicted": 263,
+      "precision": 0.346,
+      "recall": 0.4009,
+      "f1": 0.3714
+    }
+  },
+  "balanced_accuracy": 0.5427,
+  "macro_f1": 0.5128,
+  "trivial_macro_f1": 0.2815,
+  "test_samples": 1654,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

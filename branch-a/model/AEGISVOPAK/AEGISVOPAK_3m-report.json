@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "AEGISVOPAK",
+  "model": "AEGISVOPAK_3m",
+  "timeframe": "3m",
+  "train_windows": 15027,
+  "test_loss": 0.4719626009464264,
+  "test_accuracy": 0.5995362997055054,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.4895626242544733,
+    "NEUTRAL": 0.45142393655371305,
+    "BULLISH": 2.6102136529442417
+  },
+  "confusion_matrix": [
+    [
+      143,
+      212,
+      49
+    ],
+    [
+      400,
+      1590,
+      244
+    ],
+    [
+      77,
+      227,
+      77
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 404,
+      "predicted": 620,
+      "precision": 0.2306,
+      "recall": 0.354,
+      "f1": 0.2793
+    },
+    "NEUTRAL": {
+      "support": 2234,
+      "predicted": 2029,
+      "precision": 0.7836,
+      "recall": 0.7117,
+      "f1": 0.746
+    },
+    "BULLISH": {
+      "support": 381,
+      "predicted": 370,
+      "precision": 0.2081,
+      "recall": 0.2021,
+      "f1": 0.2051
+    }
+  },
+  "balanced_accuracy": 0.4226,
+  "macro_f1": 0.4101,
+  "trivial_macro_f1": 0.2835,
+  "test_samples": 3019,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

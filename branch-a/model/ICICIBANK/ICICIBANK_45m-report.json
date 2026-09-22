@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ICICIBANK",
+  "model": "ICICIBANK_45m",
+  "timeframe": "45m",
+  "train_windows": 8207,
+  "test_loss": 0.462528258562088,
+  "test_accuracy": 0.6638452410697937,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9041047416843595,
+    "NEUTRAL": 0.4462751495377923,
+    "BULLISH": 2.410279001468429
+  },
+  "confusion_matrix": [
+    [
+      67,
+      47,
+      124
+    ],
+    [
+      126,
+      951,
+      144
+    ],
+    [
+      46,
+      69,
+      80
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 238,
+      "predicted": 239,
+      "precision": 0.2803,
+      "recall": 0.2815,
+      "f1": 0.2809
+    },
+    "NEUTRAL": {
+      "support": 1221,
+      "predicted": 1067,
+      "precision": 0.8913,
+      "recall": 0.7789,
+      "f1": 0.8313
+    },
+    "BULLISH": {
+      "support": 195,
+      "predicted": 348,
+      "precision": 0.2299,
+      "recall": 0.4103,
+      "f1": 0.2947
+    }
+  },
+  "balanced_accuracy": 0.4902,
+  "macro_f1": 0.469,
+  "trivial_macro_f1": 0.2831,
+  "test_samples": 1654,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

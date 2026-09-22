@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "DALBHARAT",
+  "model": "DALBHARAT_5m",
+  "timeframe": "5m",
+  "train_windows": 70792,
+  "test_loss": 0.4234943091869354,
+  "test_accuracy": 0.5262489318847656,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.62250870563829,
+    "NEUTRAL": 0.45107109632858,
+    "BULLISH": 2.489170182841069
+  },
+  "confusion_matrix": [
+    [
+      887,
+      534,
+      365
+    ],
+    [
+      4165,
+      6178,
+      246
+    ],
+    [
+      870,
+      534,
+      393
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1786,
+      "predicted": 5922,
+      "precision": 0.1498,
+      "recall": 0.4966,
+      "f1": 0.2302
+    },
+    "NEUTRAL": {
+      "support": 10589,
+      "predicted": 7246,
+      "precision": 0.8526,
+      "recall": 0.5834,
+      "f1": 0.6928
+    },
+    "BULLISH": {
+      "support": 1797,
+      "predicted": 1004,
+      "precision": 0.3914,
+      "recall": 0.2187,
+      "f1": 0.2806
+    }
+  },
+  "balanced_accuracy": 0.4329,
+  "macro_f1": 0.4012,
+  "trivial_macro_f1": 0.2851,
+  "test_samples": 14172,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "IPCALAB",
+  "model": "IPCALAB_45m",
+  "timeframe": "45m",
+  "train_windows": 6702,
+  "test_loss": 0.44324812293052673,
+  "test_accuracy": 0.5849335193634033,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7177615571776155,
+    "NEUTRAL": 0.4459972050309443,
+    "BULLISH": 2.5648679678530426
+  },
+  "confusion_matrix": [
+    [
+      80,
+      40,
+      51
+    ],
+    [
+      170,
+      631,
+      209
+    ],
+    [
+      54,
+      38,
+      81
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 171,
+      "predicted": 304,
+      "precision": 0.2632,
+      "recall": 0.4678,
+      "f1": 0.3368
+    },
+    "NEUTRAL": {
+      "support": 1010,
+      "predicted": 709,
+      "precision": 0.89,
+      "recall": 0.6248,
+      "f1": 0.7341
+    },
+    "BULLISH": {
+      "support": 173,
+      "predicted": 341,
+      "precision": 0.2375,
+      "recall": 0.4682,
+      "f1": 0.3152
+    }
+  },
+  "balanced_accuracy": 0.5203,
+  "macro_f1": 0.462,
+  "trivial_macro_f1": 0.2848,
+  "test_samples": 1354,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

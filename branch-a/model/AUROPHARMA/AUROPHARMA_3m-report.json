@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "AUROPHARMA",
+  "model": "AUROPHARMA_3m",
+  "timeframe": "3m",
+  "train_windows": 129790,
+  "test_loss": 0.46217474341392517,
+  "test_accuracy": 0.49803635478019714,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5157488709270996,
+    "NEUTRAL": 0.4536034194127864,
+    "BULLISH": 2.512972428748451
+  },
+  "confusion_matrix": [
+    [
+      1480,
+      1202,
+      777
+    ],
+    [
+      6801,
+      10594,
+      1635
+    ],
+    [
+      1417,
+      1205,
+      861
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3459,
+      "predicted": 9698,
+      "precision": 0.1526,
+      "recall": 0.4279,
+      "f1": 0.225
+    },
+    "NEUTRAL": {
+      "support": 19030,
+      "predicted": 13001,
+      "precision": 0.8149,
+      "recall": 0.5567,
+      "f1": 0.6615
+    },
+    "BULLISH": {
+      "support": 3483,
+      "predicted": 3273,
+      "precision": 0.2631,
+      "recall": 0.2472,
+      "f1": 0.2549
+    }
+  },
+  "balanced_accuracy": 0.4106,
+  "macro_f1": 0.3805,
+  "trivial_macro_f1": 0.2819,
+  "test_samples": 25972,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

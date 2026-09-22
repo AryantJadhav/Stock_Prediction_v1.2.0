@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "MUTHOOTFIN",
+  "model": "MUTHOOTFIN_45m",
+  "timeframe": "45m",
+  "train_windows": 8057,
+  "test_loss": 0.518768310546875,
+  "test_accuracy": 0.6915024518966675,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6856666666666666,
+    "NEUTRAL": 0.4429600307878388,
+    "BULLISH": 2.7018779342723005
+  },
+  "confusion_matrix": [
+    [
+      79,
+      78,
+      48
+    ],
+    [
+      142,
+      970,
+      99
+    ],
+    [
+      54,
+      80,
+      74
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 205,
+      "predicted": 275,
+      "precision": 0.2873,
+      "recall": 0.3854,
+      "f1": 0.3292
+    },
+    "NEUTRAL": {
+      "support": 1211,
+      "predicted": 1128,
+      "precision": 0.8599,
+      "recall": 0.801,
+      "f1": 0.8294
+    },
+    "BULLISH": {
+      "support": 208,
+      "predicted": 221,
+      "precision": 0.3348,
+      "recall": 0.3558,
+      "f1": 0.345
+    }
+  },
+  "balanced_accuracy": 0.5141,
+  "macro_f1": 0.5012,
+  "trivial_macro_f1": 0.2848,
+  "test_samples": 1624,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

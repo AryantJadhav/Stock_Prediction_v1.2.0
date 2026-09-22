@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-09-01T00:44:48.099821+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "f54e9e7b-7826-4e95-a921-4ac5b4db2bed",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "THERMAX",
+  "timeframes": {
+    "15m": {
+      "model": "THERMAX_15m.keras",
+      "progress": "THERMAX_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "THERMAX_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "THERMAX_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "THERMAX_3m.keras",
+      "progress": "THERMAX_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "THERMAX_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "THERMAX_5m.keras",
+      "progress": "THERMAX_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

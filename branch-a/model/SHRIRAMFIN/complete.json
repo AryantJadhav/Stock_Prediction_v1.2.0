@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-31T09:20:01.487132+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "861c4b4b-a1d0-4639-bb9f-4e5c56b8edd7",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "SHRIRAMFIN",
+  "timeframes": {
+    "15m": {
+      "model": "SHRIRAMFIN_15m.keras",
+      "progress": "SHRIRAMFIN_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "SHRIRAMFIN_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "SHRIRAMFIN_1h.keras",
+      "progress": "SHRIRAMFIN_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "SHRIRAMFIN_3m.keras",
+      "progress": "SHRIRAMFIN_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "SHRIRAMFIN_45m.keras",
+      "progress": "SHRIRAMFIN_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "SHRIRAMFIN_5m.keras",
+      "progress": "SHRIRAMFIN_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

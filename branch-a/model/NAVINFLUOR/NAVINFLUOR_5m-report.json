@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "NAVINFLUOR",
+  "model": "NAVINFLUOR_5m",
+  "timeframe": "5m",
+  "train_windows": 74626,
+  "test_loss": 0.4548521339893341,
+  "test_accuracy": 0.46489056944847107,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.651954513148543,
+    "NEUTRAL": 0.44823650953822497,
+    "BULLISH": 2.551316239316239
+  },
+  "confusion_matrix": [
+    [
+      1196,
+      407,
+      432
+    ],
+    [
+      5265,
+      5300,
+      407
+    ],
+    [
+      1122,
+      361,
+      449
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2035,
+      "predicted": 7583,
+      "precision": 0.1577,
+      "recall": 0.5877,
+      "f1": 0.2487
+    },
+    "NEUTRAL": {
+      "support": 10972,
+      "predicted": 6068,
+      "precision": 0.8734,
+      "recall": 0.483,
+      "f1": 0.6221
+    },
+    "BULLISH": {
+      "support": 1932,
+      "predicted": 1288,
+      "precision": 0.3486,
+      "recall": 0.2324,
+      "f1": 0.2789
+    }
+  },
+  "balanced_accuracy": 0.4344,
+  "macro_f1": 0.3832,
+  "trivial_macro_f1": 0.2823,
+  "test_samples": 14939,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

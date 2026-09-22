@@ -1,0 +1,67 @@
+{
+  "experiment": "test_100k",
+  "symbol": "RITES",
+  "model": "RITES_45m",
+  "timeframe": "45m",
+  "train_windows": 5929,
+  "test_loss": 0.6775439977645874,
+  "test_accuracy": 0.3110925853252411,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.775749063670412,
+    "NEUTRAL": 0.44173744598420506,
+    "BULLISH": 2.6599371915657244
+  },
+  "confusion_matrix": [
+    [
+      7,
+      34,
+      158
+    ],
+    [
+      7,
+      237,
+      615
+    ],
+    [
+      1,
+      11,
+      129
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 199,
+      "predicted": 15,
+      "precision": 0.4667,
+      "recall": 0.0352,
+      "f1": 0.0654
+    },
+    "NEUTRAL": {
+      "support": 859,
+      "predicted": 282,
+      "precision": 0.8404,
+      "recall": 0.2759,
+      "f1": 0.4154
+    },
+    "BULLISH": {
+      "support": 141,
+      "predicted": 902,
+      "precision": 0.143,
+      "recall": 0.9149,
+      "f1": 0.2474
+    }
+  },
+  "balanced_accuracy": 0.4087,
+  "macro_f1": 0.2427,
+  "trivial_macro_f1": 0.2783,
+  "test_samples": 1199,
+  "head": "attention",
+  "degenerate": true,
+  "degenerate_reasons": [
+    "macro F1 0.2427 does not beat the trivial always-majority baseline 0.2783"
+  ]
+}

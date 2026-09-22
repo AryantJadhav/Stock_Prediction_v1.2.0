@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BATAINDIA",
+  "model": "BATAINDIA_3m",
+  "timeframe": "3m",
+  "train_windows": 125249,
+  "test_loss": 0.4095577597618103,
+  "test_accuracy": 0.5337749123573303,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6931793747043393,
+    "NEUTRAL": 0.4418982902545213,
+    "BULLISH": 2.734276420634401
+  },
+  "confusion_matrix": [
+    [
+      716,
+      920,
+      1056
+    ],
+    [
+      5168,
+      11844,
+      3088
+    ],
+    [
+      674,
+      779,
+      818
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2692,
+      "predicted": 6558,
+      "precision": 0.1092,
+      "recall": 0.266,
+      "f1": 0.1548
+    },
+    "NEUTRAL": {
+      "support": 20100,
+      "predicted": 13543,
+      "precision": 0.8745,
+      "recall": 0.5893,
+      "f1": 0.7041
+    },
+    "BULLISH": {
+      "support": 2271,
+      "predicted": 4962,
+      "precision": 0.1649,
+      "recall": 0.3602,
+      "f1": 0.2262
+    }
+  },
+  "balanced_accuracy": 0.4052,
+  "macro_f1": 0.3617,
+  "trivial_macro_f1": 0.2967,
+  "test_samples": 25063,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

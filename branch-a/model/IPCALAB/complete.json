@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-22T14:19:02.093748+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "fd1f4f23-ddf4-440e-a8d5-3dc0a2475a28",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "IPCALAB",
+  "timeframes": {
+    "15m": {
+      "model": "IPCALAB_15m.keras",
+      "progress": "IPCALAB_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "IPCALAB_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "IPCALAB_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "IPCALAB_3m.keras",
+      "progress": "IPCALAB_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "IPCALAB_45m.keras",
+      "progress": "IPCALAB_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "IPCALAB_5m.keras",
+      "progress": "IPCALAB_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

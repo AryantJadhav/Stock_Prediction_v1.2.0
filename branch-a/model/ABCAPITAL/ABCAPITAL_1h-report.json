@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "ABCAPITAL",
+  "model": "ABCAPITAL_1h",
+  "timeframe": "1h",
+  "train_windows": 5916,
+  "test_loss": 0.7845394611358643,
+  "test_accuracy": 0.47869673371315,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.4867591424968474,
+    "NEUTRAL": 0.4682973165518879,
+    "BULLISH": 2.162280701754386
+  },
+  "confusion_matrix": [
+    [
+      17,
+      84,
+      52
+    ],
+    [
+      87,
+      484,
+      290
+    ],
+    [
+      20,
+      91,
+      72
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 153,
+      "predicted": 124,
+      "precision": 0.1371,
+      "recall": 0.1111,
+      "f1": 0.1227
+    },
+    "NEUTRAL": {
+      "support": 861,
+      "predicted": 659,
+      "precision": 0.7344,
+      "recall": 0.5621,
+      "f1": 0.6368
+    },
+    "BULLISH": {
+      "support": 183,
+      "predicted": 414,
+      "precision": 0.1739,
+      "recall": 0.3934,
+      "f1": 0.2412
+    }
+  },
+  "balanced_accuracy": 0.3555,
+  "macro_f1": 0.3336,
+  "trivial_macro_f1": 0.2789,
+  "test_samples": 1197,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

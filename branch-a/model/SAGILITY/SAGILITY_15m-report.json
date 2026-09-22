@@ -1,0 +1,67 @@
+{
+  "experiment": "test_100k",
+  "symbol": "SAGILITY",
+  "model": "SAGILITY_15m",
+  "timeframe": "15m",
+  "train_windows": 5922,
+  "test_loss": 0.5735558271408081,
+  "test_accuracy": 0.6719532608985901,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9954476479514414,
+    "NEUTRAL": 0.43119266055045874,
+    "BULLISH": 2.8817518248175182
+  },
+  "confusion_matrix": [
+    [
+      55,
+      99,
+      0
+    ],
+    [
+      175,
+      750,
+      0
+    ],
+    [
+      28,
+      91,
+      0
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 154,
+      "predicted": 258,
+      "precision": 0.2132,
+      "recall": 0.3571,
+      "f1": 0.267
+    },
+    "NEUTRAL": {
+      "support": 925,
+      "predicted": 940,
+      "precision": 0.7979,
+      "recall": 0.8108,
+      "f1": 0.8043
+    },
+    "BULLISH": {
+      "support": 119,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "balanced_accuracy": 0.3893,
+  "macro_f1": 0.3571,
+  "trivial_macro_f1": 0.2905,
+  "test_samples": 1198,
+  "head": "attention",
+  "degenerate": true,
+  "degenerate_reasons": [
+    "never predicts BULLISH"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-09-01T06:18:32.699807+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "06b5762e-a0d6-4df3-99fc-1dd98af3c435",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "TRIVENI",
+  "timeframes": {
+    "15m": {
+      "model": "TRIVENI_15m.keras",
+      "progress": "TRIVENI_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "TRIVENI_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "TRIVENI_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "TRIVENI_3m.keras",
+      "progress": "TRIVENI_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "TRIVENI_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "TRIVENI_5m.keras",
+      "progress": "TRIVENI_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

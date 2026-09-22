@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "COFORGE",
+  "model": "COFORGE_5m",
+  "timeframe": "5m",
+  "train_windows": 77659,
+  "test_loss": 0.4367310702800751,
+  "test_accuracy": 0.5541618466377258,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6964930555555555,
+    "NEUTRAL": 0.44762810536630354,
+    "BULLISH": 2.530680744289113
+  },
+  "confusion_matrix": [
+    [
+      905,
+      689,
+      469
+    ],
+    [
+      3937,
+      7216,
+      288
+    ],
+    [
+      921,
+      627,
+      494
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2063,
+      "predicted": 5763,
+      "precision": 0.157,
+      "recall": 0.4387,
+      "f1": 0.2313
+    },
+    "NEUTRAL": {
+      "support": 11441,
+      "predicted": 8532,
+      "precision": 0.8458,
+      "recall": 0.6307,
+      "f1": 0.7226
+    },
+    "BULLISH": {
+      "support": 2042,
+      "predicted": 1251,
+      "precision": 0.3949,
+      "recall": 0.2419,
+      "f1": 0.3
+    }
+  },
+  "balanced_accuracy": 0.4371,
+  "macro_f1": 0.418,
+  "trivial_macro_f1": 0.2826,
+  "test_samples": 15546,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

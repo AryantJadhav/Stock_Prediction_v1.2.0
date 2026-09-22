@@ -1,9 +1,16 @@
 # Branch C — Transductive LSTM Memory Branch
 
 [![Model](https://img.shields.io/badge/Branch-C%20(Memory)-blue)](https://github.com)
-[![Docker](https://img.shields.io/badge/Docker-aryant050%2Fbranch--c%3Atlstm--v1-green)](https://hub.docker.com)
+[![Status](https://img.shields.io/badge/Status-CLOSED%20%E2%80%94%20Category%20C-red)](BRANCH_C_FINAL_STATUS.md)
 [![Target](https://img.shields.io/badge/Target-5--Day%20Forward%20Return-orange)](https://github.com)
 [![Timeframes](https://img.shields.io/badge/Timeframes-1m%20%7C%203m%20%7C%205m%20%7C%2015m%20%7C%2045m%20%7C%201h%20%7C%201d-purple)](https://github.com)
+
+> **This branch is closed.** The model was trained, evaluated once against a
+> decision gate frozen beforehand, and **failed all four criteria**. A later
+> measurement showed that blending it with Branch B makes Branch B *worse*, so it
+> is not usable as a diversifying input either. The code and data below are
+> sound; the result is negative. See
+> [BRANCH_C_FINAL_STATUS.md](BRANCH_C_FINAL_STATUS.md).
 
 Branch C is the dedicated **Historical Memory Branch** of the stock prediction system. It implements a multi-timeframe Transductive LSTM (T-LSTM) architecture based on Karevan & Suykens (2020) and Peivandizadeh et al. (2024), capturing recurring historical market regimes and dynamically weighting past hidden states according to their cosine similarity to the current live market assessment point.
 
@@ -77,7 +84,6 @@ branch-c/
 ├── docker-compose.yml
 ├── requirements.txt
 ├── run_branch_c.py               # Top-level executable script
-└── DOCKER_TRAINING_GUIDE.md      # Server execution guide for RTX 4090
 ```
 
 ---
@@ -92,8 +98,8 @@ pytest tests/ -v
 ### Docker Execution
 ```bash
 # Build image
-docker build -t aryant050/branch-c:tlstm-v1 .
+docker build -t branch-c:local .
 
 # Run tests inside container
-docker run --rm aryant050/branch-c:tlstm-v1 -m pytest tests/ -v
+docker run --rm branch-c:local -m pytest tests/ -v
 ```

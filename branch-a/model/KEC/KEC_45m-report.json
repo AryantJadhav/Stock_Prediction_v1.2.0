@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "KEC",
+  "model": "KEC_45m",
+  "timeframe": "45m",
+  "train_windows": 5710,
+  "test_loss": 0.49389052391052246,
+  "test_accuracy": 0.4679930806159973,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9102956167176353,
+    "NEUTRAL": 0.4430477963997517,
+    "BULLISH": 2.504385964912281
+  },
+  "confusion_matrix": [
+    [
+      34,
+      41,
+      113
+    ],
+    [
+      59,
+      411,
+      363
+    ],
+    [
+      10,
+      29,
+      96
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 188,
+      "predicted": 103,
+      "precision": 0.3301,
+      "recall": 0.1809,
+      "f1": 0.2337
+    },
+    "NEUTRAL": {
+      "support": 833,
+      "predicted": 481,
+      "precision": 0.8545,
+      "recall": 0.4934,
+      "f1": 0.6256
+    },
+    "BULLISH": {
+      "support": 135,
+      "predicted": 572,
+      "precision": 0.1678,
+      "recall": 0.7111,
+      "f1": 0.2716
+    }
+  },
+  "balanced_accuracy": 0.4618,
+  "macro_f1": 0.377,
+  "trivial_macro_f1": 0.2792,
+  "test_samples": 1156,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

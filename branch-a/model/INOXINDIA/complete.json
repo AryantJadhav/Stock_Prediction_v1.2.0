@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-22T11:19:56.113959+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "0c986613-1161-4a1a-829d-bdc2bdd82111",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "INOXINDIA",
+  "timeframes": {
+    "15m": {
+      "model": "INOXINDIA_15m.keras",
+      "progress": "INOXINDIA_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "INOXINDIA_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "INOXINDIA_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "INOXINDIA_3m.keras",
+      "progress": "INOXINDIA_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "INOXINDIA_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "INOXINDIA_5m.keras",
+      "progress": "INOXINDIA_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

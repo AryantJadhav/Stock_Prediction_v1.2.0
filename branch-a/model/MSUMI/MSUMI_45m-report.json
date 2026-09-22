@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "MSUMI",
+  "model": "MSUMI_45m",
+  "timeframe": "45m",
+  "train_windows": 5456,
+  "test_loss": 0.5090441107749939,
+  "test_accuracy": 0.6398190259933472,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.824016563146998,
+    "NEUTRAL": 0.44390204214465867,
+    "BULLISH": 2.5435897435897434
+  },
+  "confusion_matrix": [
+    [
+      4,
+      93,
+      54
+    ],
+    [
+      7,
+      644,
+      158
+    ],
+    [
+      0,
+      86,
+      59
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 151,
+      "predicted": 11,
+      "precision": 0.3636,
+      "recall": 0.0265,
+      "f1": 0.0494
+    },
+    "NEUTRAL": {
+      "support": 809,
+      "predicted": 823,
+      "precision": 0.7825,
+      "recall": 0.796,
+      "f1": 0.7892
+    },
+    "BULLISH": {
+      "support": 145,
+      "predicted": 271,
+      "precision": 0.2177,
+      "recall": 0.4069,
+      "f1": 0.2837
+    }
+  },
+  "balanced_accuracy": 0.4098,
+  "macro_f1": 0.3741,
+  "trivial_macro_f1": 0.2818,
+  "test_samples": 1105,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

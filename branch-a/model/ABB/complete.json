@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-14T15:42:01.275115+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "d49aa9b0-7784-4fbd-8231-6986089599bd",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "ABB",
+  "timeframes": {
+    "15m": {
+      "model": "ABB_15m.keras",
+      "progress": "ABB_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "ABB_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "ABB_1h.keras",
+      "progress": "ABB_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "ABB_3m.keras",
+      "progress": "ABB_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "ABB_45m.keras",
+      "progress": "ABB_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "ABB_5m.keras",
+      "progress": "ABB_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

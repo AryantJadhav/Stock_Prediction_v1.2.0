@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "ADANIPORTS",
+  "model": "ADANIPORTS_15m",
+  "timeframe": "15m",
+  "train_windows": 25848,
+  "test_loss": 0.47850286960601807,
+  "test_accuracy": 0.5367547869682312,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6625463535228677,
+    "NEUTRAL": 0.45510247200507076,
+    "BULLISH": 2.341304347826087
+  },
+  "confusion_matrix": [
+    [
+      158,
+      267,
+      325
+    ],
+    [
+      847,
+      2301,
+      563
+    ],
+    [
+      173,
+      226,
+      323
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 750,
+      "predicted": 1178,
+      "precision": 0.1341,
+      "recall": 0.2107,
+      "f1": 0.1639
+    },
+    "NEUTRAL": {
+      "support": 3711,
+      "predicted": 2794,
+      "precision": 0.8236,
+      "recall": 0.62,
+      "f1": 0.7075
+    },
+    "BULLISH": {
+      "support": 722,
+      "predicted": 1211,
+      "precision": 0.2667,
+      "recall": 0.4474,
+      "f1": 0.3342
+    }
+  },
+  "balanced_accuracy": 0.426,
+  "macro_f1": 0.4019,
+  "trivial_macro_f1": 0.2782,
+  "test_samples": 5183,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

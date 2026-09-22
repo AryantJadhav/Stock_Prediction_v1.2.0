@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "SONATSOFTW",
+  "model": "SONATSOFTW_3m",
+  "timeframe": "3m",
+  "train_windows": 121691,
+  "test_loss": 0.45986345410346985,
+  "test_accuracy": 0.5231192708015442,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.867906297134238,
+    "NEUTRAL": 0.43528384966752154,
+    "BULLISH": 2.82516135023448
+  },
+  "confusion_matrix": [
+    [
+      1743,
+      1026,
+      228
+    ],
+    [
+      7558,
+      10749,
+      135
+    ],
+    [
+      1676,
+      990,
+      247
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2997,
+      "predicted": 10977,
+      "precision": 0.1588,
+      "recall": 0.5816,
+      "f1": 0.2495
+    },
+    "NEUTRAL": {
+      "support": 18442,
+      "predicted": 12765,
+      "precision": 0.8421,
+      "recall": 0.5829,
+      "f1": 0.6889
+    },
+    "BULLISH": {
+      "support": 2913,
+      "predicted": 610,
+      "precision": 0.4049,
+      "recall": 0.0848,
+      "f1": 0.1402
+    }
+  },
+  "balanced_accuracy": 0.4164,
+  "macro_f1": 0.3595,
+  "trivial_macro_f1": 0.2873,
+  "test_samples": 24352,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

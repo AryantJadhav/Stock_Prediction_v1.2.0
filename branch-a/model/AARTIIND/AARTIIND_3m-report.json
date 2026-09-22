@@ -1,0 +1,69 @@
+{
+  "experiment": "full",
+  "symbol": "AARTIIND",
+  "model": "AARTIIND_3m",
+  "timeframe": "3m",
+  "train_windows": 129172,
+  "test_loss": 0.47921112179756165,
+  "test_accuracy": 0.1271665096282959,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5649212684418496,
+    "NEUTRAL": 0.44964267936521196,
+    "BULLISH": 2.589759011989254
+  },
+  "confusion_matrix": [
+    [
+      3287,
+      0,
+      0
+    ],
+    [
+      19390,
+      0,
+      0
+    ],
+    [
+      3171,
+      0,
+      0
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3287,
+      "predicted": 25848,
+      "precision": 0.1272,
+      "recall": 1.0,
+      "f1": 0.2256
+    },
+    "NEUTRAL": {
+      "support": 19390,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "BULLISH": {
+      "support": 3171,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "balanced_accuracy": 0.3333,
+  "macro_f1": 0.0752,
+  "trivial_macro_f1": 0.2857,
+  "test_samples": 25848,
+  "head": "attention",
+  "degenerate": true,
+  "degenerate_reasons": [
+    "macro F1 0.0752 does not beat the trivial always-majority baseline 0.2857",
+    "never predicts NEUTRAL, BULLISH",
+    "100.0% of all predictions are BEARISH"
+  ]
+}

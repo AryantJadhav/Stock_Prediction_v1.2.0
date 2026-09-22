@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-14T15:59:43.292981+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "f90f48f4-a413-4790-ad90-9e295f538b54",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "AFFLE",
+  "timeframes": {
+    "15m": {
+      "model": "AFFLE_15m.keras",
+      "progress": "AFFLE_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "AFFLE_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "AFFLE_1h.keras",
+      "progress": "AFFLE_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "AFFLE_3m.keras",
+      "progress": "AFFLE_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "AFFLE_45m.keras",
+      "progress": "AFFLE_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "AFFLE_5m.keras",
+      "progress": "AFFLE_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

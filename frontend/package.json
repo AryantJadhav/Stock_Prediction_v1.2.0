@@ -1,11 +1,35 @@
 {
-  "name": "stock-app-frontend",
-  "version": "1.0.0",
-  "main": "main.js",
+  "name": "stockpulse-frontend",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "StockPulse UI: React + TypeScript + Vite. Built into dist/, which the backend serves on port 8081.",
   "scripts": {
-    "start": "electron ."
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "watch": "vite build --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@clerk/react": "^6.16.1",
+    "@clerk/ui": "^1.33.1",
+    "lightweight-charts": "^5.2.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
-    "electron": "^31.7.7"
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.7",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "jsdom": "^30.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "vitest": "^5.0.1"
   }
 }

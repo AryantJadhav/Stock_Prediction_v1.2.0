@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "KOTAKBANK",
+  "model": "KOTAKBANK_3m",
+  "timeframe": "3m",
+  "train_windows": 129897,
+  "test_loss": 0.4516235291957855,
+  "test_accuracy": 0.7168468236923218,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.699102356314674,
+    "NEUTRAL": 0.44414241606745375,
+    "BULLISH": 2.6456678479775144
+  },
+  "confusion_matrix": [
+    [
+      673,
+      2335,
+      187
+    ],
+    [
+      1120,
+      17791,
+      780
+    ],
+    [
+      637,
+      2301,
+      169
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3195,
+      "predicted": 2430,
+      "precision": 0.277,
+      "recall": 0.2106,
+      "f1": 0.2393
+    },
+    "NEUTRAL": {
+      "support": 19691,
+      "predicted": 22427,
+      "precision": 0.7933,
+      "recall": 0.9035,
+      "f1": 0.8448
+    },
+    "BULLISH": {
+      "support": 3107,
+      "predicted": 1136,
+      "precision": 0.1488,
+      "recall": 0.0544,
+      "f1": 0.0797
+    }
+  },
+  "balanced_accuracy": 0.3895,
+  "macro_f1": 0.3879,
+  "trivial_macro_f1": 0.2874,
+  "test_samples": 25993,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

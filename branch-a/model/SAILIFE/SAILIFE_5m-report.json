@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "SAILIFE",
+  "model": "SAILIFE_5m",
+  "timeframe": "5m",
+  "train_windows": 15369,
+  "test_loss": 0.44977203011512756,
+  "test_accuracy": 0.5809585452079773,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8780898876404493,
+    "NEUTRAL": 0.4393653516295026,
+    "BULLISH": 2.655780196993261
+  },
+  "confusion_matrix": [
+    [
+      117,
+      105,
+      123
+    ],
+    [
+      359,
+      1535,
+      450
+    ],
+    [
+      123,
+      134,
+      142
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 345,
+      "predicted": 599,
+      "precision": 0.1953,
+      "recall": 0.3391,
+      "f1": 0.2479
+    },
+    "NEUTRAL": {
+      "support": 2344,
+      "predicted": 1774,
+      "precision": 0.8653,
+      "recall": 0.6549,
+      "f1": 0.7455
+    },
+    "BULLISH": {
+      "support": 399,
+      "predicted": 715,
+      "precision": 0.1986,
+      "recall": 0.3559,
+      "f1": 0.2549
+    }
+  },
+  "balanced_accuracy": 0.45,
+  "macro_f1": 0.4161,
+  "trivial_macro_f1": 0.2877,
+  "test_samples": 3088,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

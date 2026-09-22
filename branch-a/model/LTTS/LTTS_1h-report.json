@@ -1,0 +1,68 @@
+{
+  "experiment": "test_100k",
+  "symbol": "LTTS",
+  "model": "LTTS_1h",
+  "timeframe": "1h",
+  "train_windows": 5321,
+  "test_loss": 0.5009510517120361,
+  "test_accuracy": 0.7402597665786743,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.81981981981982,
+    "NEUTRAL": 0.4507412113511224,
+    "BULLISH": 2.343020695728754
+  },
+  "confusion_matrix": [
+    [
+      0,
+      138,
+      1
+    ],
+    [
+      0,
+      797,
+      10
+    ],
+    [
+      0,
+      131,
+      1
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 139,
+      "predicted": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "NEUTRAL": {
+      "support": 807,
+      "predicted": 1066,
+      "precision": 0.7477,
+      "recall": 0.9876,
+      "f1": 0.851
+    },
+    "BULLISH": {
+      "support": 132,
+      "predicted": 12,
+      "precision": 0.0833,
+      "recall": 0.0076,
+      "f1": 0.0139
+    }
+  },
+  "balanced_accuracy": 0.3317,
+  "macro_f1": 0.2883,
+  "trivial_macro_f1": 0.2854,
+  "test_samples": 1078,
+  "head": "attention",
+  "degenerate": true,
+  "degenerate_reasons": [
+    "never predicts BEARISH",
+    "98.9% of all predictions are NEUTRAL"
+  ]
+}

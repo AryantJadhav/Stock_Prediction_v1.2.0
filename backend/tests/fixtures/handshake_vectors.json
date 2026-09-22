@@ -1,0 +1,30 @@
+[
+  {
+    "secret": "0123456789abcdef0123456789abcdef",
+    "plain": "REQ12345|987654",
+    "request_token": "kehN18adDKTvpAkDcl0LmCirnl74FpjXW2HKCKCG1Q==",
+    "versioned": "-pUr0MGaRMPWzAAGd1wKnEStGHC0kxtIBOGqDLz8-g",
+    "plain_b64": "+pUr0MGaRMPWzAAGd1wKnEStGHC0kxtIBOGqDLz8+g=="
+  },
+  {
+    "secret": "ThisIsAThrowawayKeyOfLength32!!!",
+    "plain": "a1b2c3d4e5f6|1122334455",
+    "request_token": "4q2iAoshFVxY2KZYvgFY35q5APSgp_r1vs0HEIkLJV1zU8mXaX4g",
+    "versioned": "sq3yAtshRVwI2LwP81JbjpvuB6Wh9PnWHcNCUWiuxofyqrMHgJGX",
+    "plain_b64": "sq3yAtshRVwI2LwP81JbjpvuB6Wh9PnWHcNCUWiuxofyqrMHgJGX"
+  },
+  {
+    "secret": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "plain": "9|1",
+    "request_token": "sBxzlzQHPCwHZxjk7szg7zZ0kw==",
+    "versioned": "uBx7JLFZJHIAHixge5iu-VIv6A",
+    "plain_b64": "uBx7JLFZJHIAHixge5iu+VIv6A=="
+  },
+  {
+    "secret": "K3y+/=-_K3y+/=-_K3y+/=-_K3y+/=-_",
+    "plain": "long-request-id-0001|7654321",
+    "request_token": "rERRq4PV5Shqf_7ypqYt3afjanbBEd3QikdE1aCRSbhWn_cx8MXem-q2c5Y=",
+    "versioned": "9x0K-J2VsSVzdePhpr0sgeK2KTOQT4_IjkRG1duG504vKn8fIvA3BKE6Do8",
+    "plain_b64": "9x0K+J2VsSVzdePhpr0sgeK2KTOQT4/IjkRG1duG504vKn8fIvA3BKE6Do8="
+  }
+]

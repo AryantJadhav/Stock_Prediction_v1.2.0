@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-19T08:23:00.053870+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "394c7656-d052-4970-8863-763e4b316086",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "GLAND",
+  "timeframes": {
+    "15m": {
+      "model": "GLAND_15m.keras",
+      "progress": "GLAND_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "GLAND_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "GLAND_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "GLAND_3m.keras",
+      "progress": "GLAND_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "GLAND_45m.keras",
+      "progress": "GLAND_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "GLAND_5m.keras",
+      "progress": "GLAND_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

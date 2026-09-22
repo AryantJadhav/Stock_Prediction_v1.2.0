@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ETERNAL",
+  "model": "ETERNAL_45m",
+  "timeframe": "45m",
+  "train_windows": 6398,
+  "test_loss": 0.5059146285057068,
+  "test_accuracy": 0.7022428512573242,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8098375054896794,
+    "NEUTRAL": 0.44476885644768854,
+    "BULLISH": 2.5268562401263823
+  },
+  "confusion_matrix": [
+    [
+      45,
+      52,
+      84
+    ],
+    [
+      31,
+      795,
+      137
+    ],
+    [
+      25,
+      56,
+      68
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 181,
+      "predicted": 101,
+      "precision": 0.4455,
+      "recall": 0.2486,
+      "f1": 0.3191
+    },
+    "NEUTRAL": {
+      "support": 963,
+      "predicted": 903,
+      "precision": 0.8804,
+      "recall": 0.8255,
+      "f1": 0.8521
+    },
+    "BULLISH": {
+      "support": 149,
+      "predicted": 289,
+      "precision": 0.2353,
+      "recall": 0.4564,
+      "f1": 0.3105
+    }
+  },
+  "balanced_accuracy": 0.5102,
+  "macro_f1": 0.4939,
+  "trivial_macro_f1": 0.2846,
+  "test_samples": 1293,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

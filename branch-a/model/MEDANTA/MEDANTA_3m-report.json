@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "MEDANTA",
+  "model": "MEDANTA_3m",
+  "timeframe": "3m",
+  "train_windows": 72062,
+  "test_loss": 0.44614148139953613,
+  "test_accuracy": 0.6205462217330933,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8084492770567833,
+    "NEUTRAL": 0.4384053342093896,
+    "BULLISH": 2.7552955570849584
+  },
+  "confusion_matrix": [
+    [
+      760,
+      815,
+      100
+    ],
+    [
+      2496,
+      8073,
+      588
+    ],
+    [
+      656,
+      819,
+      119
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1675,
+      "predicted": 3912,
+      "precision": 0.1943,
+      "recall": 0.4537,
+      "f1": 0.2721
+    },
+    "NEUTRAL": {
+      "support": 11157,
+      "predicted": 9707,
+      "precision": 0.8317,
+      "recall": 0.7236,
+      "f1": 0.7739
+    },
+    "BULLISH": {
+      "support": 1594,
+      "predicted": 807,
+      "precision": 0.1475,
+      "recall": 0.0747,
+      "f1": 0.0991
+    }
+  },
+  "balanced_accuracy": 0.4173,
+  "macro_f1": 0.3817,
+  "trivial_macro_f1": 0.2907,
+  "test_samples": 14426,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

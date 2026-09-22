@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "AFFLE",
+  "model": "AFFLE_1h",
+  "timeframe": "1h",
+  "train_windows": 5002,
+  "test_loss": 0.5374401211738586,
+  "test_accuracy": 0.37278106808662415,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.381904761904762,
+    "NEUTRAL": 0.4704665161775771,
+    "BULLISH": 2.1996481970096746
+  },
+  "confusion_matrix": [
+    [
+      58,
+      47,
+      53
+    ],
+    [
+      238,
+      273,
+      203
+    ],
+    [
+      44,
+      51,
+      47
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 158,
+      "predicted": 340,
+      "precision": 0.1706,
+      "recall": 0.3671,
+      "f1": 0.2329
+    },
+    "NEUTRAL": {
+      "support": 714,
+      "predicted": 371,
+      "precision": 0.7358,
+      "recall": 0.3824,
+      "f1": 0.5032
+    },
+    "BULLISH": {
+      "support": 142,
+      "predicted": 303,
+      "precision": 0.1551,
+      "recall": 0.331,
+      "f1": 0.2112
+    }
+  },
+  "balanced_accuracy": 0.3602,
+  "macro_f1": 0.3158,
+  "trivial_macro_f1": 0.2755,
+  "test_samples": 1014,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BLUEDART",
+  "model": "BLUEDART_15m",
+  "timeframe": "15m",
+  "train_windows": 9749,
+  "test_loss": 0.4815034866333008,
+  "test_accuracy": 0.6148751974105835,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.84310294546515,
+    "NEUTRAL": 0.44382227078211783,
+    "BULLISH": 2.5308930425752854
+  },
+  "confusion_matrix": [
+    [
+      90,
+      95,
+      101
+    ],
+    [
+      166,
+      1027,
+      223
+    ],
+    [
+      69,
+      102,
+      90
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 286,
+      "predicted": 325,
+      "precision": 0.2769,
+      "recall": 0.3147,
+      "f1": 0.2946
+    },
+    "NEUTRAL": {
+      "support": 1416,
+      "predicted": 1224,
+      "precision": 0.8391,
+      "recall": 0.7253,
+      "f1": 0.778
+    },
+    "BULLISH": {
+      "support": 261,
+      "predicted": 414,
+      "precision": 0.2174,
+      "recall": 0.3448,
+      "f1": 0.2667
+    }
+  },
+  "balanced_accuracy": 0.4616,
+  "macro_f1": 0.4464,
+  "trivial_macro_f1": 0.2794,
+  "test_samples": 1963,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-20T07:25:59.765273+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "3ad97a5a-744a-4ec1-a0f8-3fbe9a938b84",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "HONASA",
+  "timeframes": {
+    "15m": {
+      "model": "HONASA_15m.keras",
+      "progress": "HONASA_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "HONASA_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "HONASA_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "HONASA_3m.keras",
+      "progress": "HONASA_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "HONASA_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "HONASA_5m.keras",
+      "progress": "HONASA_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

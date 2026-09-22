@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-26T08:29:12.125131+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "993d2a20-4dce-4685-b6e8-134b2676f7b2",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "PETRONET",
+  "timeframes": {
+    "15m": {
+      "model": "PETRONET_15m.keras",
+      "progress": "PETRONET_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "PETRONET_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "PETRONET_1h.keras",
+      "progress": "PETRONET_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "PETRONET_3m.keras",
+      "progress": "PETRONET_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "PETRONET_45m.keras",
+      "progress": "PETRONET_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "PETRONET_5m.keras",
+      "progress": "PETRONET_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

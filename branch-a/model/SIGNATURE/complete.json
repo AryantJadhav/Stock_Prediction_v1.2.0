@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-31T10:26:48.986268+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "91d6e326-d220-4583-b77d-820bbdd7ae5e",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "SIGNATURE",
+  "timeframes": {
+    "15m": {
+      "model": "SIGNATURE_15m.keras",
+      "progress": "SIGNATURE_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "SIGNATURE_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "SIGNATURE_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "SIGNATURE_3m.keras",
+      "progress": "SIGNATURE_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "SIGNATURE_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "SIGNATURE_5m.keras",
+      "progress": "SIGNATURE_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

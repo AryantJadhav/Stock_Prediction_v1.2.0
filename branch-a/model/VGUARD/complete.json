@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-09-01T13:41:57.924724+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "12725786-6e25-458a-b0be-fcbdd6d98ca3",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "VGUARD",
+  "timeframes": {
+    "15m": {
+      "model": "VGUARD_15m.keras",
+      "progress": "VGUARD_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "VGUARD_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "VGUARD_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "VGUARD_3m.keras",
+      "progress": "VGUARD_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "VGUARD_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "VGUARD_5m.keras",
+      "progress": "VGUARD_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

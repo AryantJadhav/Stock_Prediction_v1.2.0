@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-16T05:16:54.774424+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "1c051645-c515-40d9-aeaf-9ca1f1984d8d",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "BLUESTARCO",
+  "timeframes": {
+    "15m": {
+      "model": "BLUESTARCO_15m.keras",
+      "progress": "BLUESTARCO_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "BLUESTARCO_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "BLUESTARCO_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "BLUESTARCO_3m.keras",
+      "progress": "BLUESTARCO_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "BLUESTARCO_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "BLUESTARCO_5m.keras",
+      "progress": "BLUESTARCO_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

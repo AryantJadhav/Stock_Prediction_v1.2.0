@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "TATAINVEST",
+  "model": "TATAINVEST_3m",
+  "timeframe": "3m",
+  "train_windows": 96338,
+  "test_loss": 0.5237483978271484,
+  "test_accuracy": 0.58005291223526,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.706020388536257,
+    "NEUTRAL": 0.4079767591557408,
+    "BULLISH": 3.5836030204962244
+  },
+  "confusion_matrix": [
+    [
+      763,
+      844,
+      670
+    ],
+    [
+      3798,
+      9811,
+      1325
+    ],
+    [
+      669,
+      791,
+      610
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2277,
+      "predicted": 5230,
+      "precision": 0.1459,
+      "recall": 0.3351,
+      "f1": 0.2033
+    },
+    "NEUTRAL": {
+      "support": 14934,
+      "predicted": 11446,
+      "precision": 0.8572,
+      "recall": 0.657,
+      "f1": 0.7438
+    },
+    "BULLISH": {
+      "support": 2070,
+      "predicted": 2605,
+      "precision": 0.2342,
+      "recall": 0.2947,
+      "f1": 0.261
+    }
+  },
+  "balanced_accuracy": 0.4289,
+  "macro_f1": 0.4027,
+  "trivial_macro_f1": 0.291,
+  "test_samples": 19281,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

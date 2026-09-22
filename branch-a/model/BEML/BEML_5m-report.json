@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BEML",
+  "model": "BEML_5m",
+  "timeframe": "5m",
+  "train_windows": 72246,
+  "test_loss": 0.4515429437160492,
+  "test_accuracy": 0.5591896176338196,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.708581711843437,
+    "NEUTRAL": 0.4406506742786042,
+    "BULLISH": 2.7667738970588234
+  },
+  "confusion_matrix": [
+    [
+      700,
+      542,
+      680
+    ],
+    [
+      3079,
+      6740,
+      931
+    ],
+    [
+      577,
+      566,
+      647
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1922,
+      "predicted": 4356,
+      "precision": 0.1607,
+      "recall": 0.3642,
+      "f1": 0.223
+    },
+    "NEUTRAL": {
+      "support": 10750,
+      "predicted": 7848,
+      "precision": 0.8588,
+      "recall": 0.627,
+      "f1": 0.7248
+    },
+    "BULLISH": {
+      "support": 1790,
+      "predicted": 2258,
+      "precision": 0.2865,
+      "recall": 0.3615,
+      "f1": 0.3197
+    }
+  },
+  "balanced_accuracy": 0.4509,
+  "macro_f1": 0.4225,
+  "trivial_macro_f1": 0.2843,
+  "test_samples": 14462,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

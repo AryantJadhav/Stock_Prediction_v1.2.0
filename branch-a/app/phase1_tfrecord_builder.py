@@ -37,7 +37,7 @@ from .tactical_features import (
     series_indicators, sigma_series, slice_indicators, tactical_features,
     volatility_label, window_sequence,
 )
-from .tfrecord_builder import load_ohlcv, raw_window_hash, resample_ohlcv, split_for_index
+from .tfrecord_builder import load_ohlcv, purged_split, raw_window_hash, resample_ohlcv
 
 GAF_CHANNELS = len(GAF_CHANNEL_NAMES)
 FEATURE_COUNT = len(TACTICAL_FEATURE_NAMES)
@@ -47,51 +47,6 @@ SEQUENCE_CHANNELS = len(SEQUENCE_CHANNEL_NAMES)
 def floats_feature(values) -> tf.train.Feature:
     return tf.train.Feature(float_list=tf.train.FloatList(value=[float(v) for v in values]))
 
-
-TRAIN_END = 0.70
-VALIDATION_END = 0.85
-
-
-def purged_split(index: int, total: int, window_size: int, horizon: int,
-                 embargo_fraction: float = 0.01) -> str | None:
-    """Chronological split with purging and an embargo. None means DROP.
-
-    The problem this fixes, concretely. Windows are built with stride 1, so
-    window i and window i+1 share 59 of 60 bars. A plain chronological cut at
-    70% therefore puts near-identical windows on both sides of the boundary.
-    Worse, window i is labelled from bar i + window_size - 1 + horizon, so the
-    last (window_size + horizon) training windows are labelled using bars that
-    belong to validation. The model is scored on data it partly trained on, and
-    every metric is optimistic by an unknown amount.
-
-    Purging drops any window whose INPUT BARS OR LABEL BAR reach past its
-    split's boundary. The embargo drops a further buffer, because volatility
-    clusters -- bars either side of a cut are correlated even when they do not
-    literally overlap, so adjacency alone leaks information.
-
-    Cost: roughly 2 x (window_size + horizon + embargo) windows per boundary,
-    about 250 of 37,000 at 15m. Under 1% of the data to make the remainder
-    trustworthy.
-
-    Reference: Lopez de Prado, Advances in Financial Machine Learning, ch. 7.
-    """
-    train_end = int(total * TRAIN_END)
-    validation_end = int(total * VALIDATION_END)
-    embargo = max(1, int(total * embargo_fraction))
-    # A window's information reaches this many indices beyond its own start.
-    reach = window_size + horizon
-
-    if index < train_end:
-        # Purge training windows whose label bar lands in validation.
-        return None if index + reach > train_end else "train"
-    if index < validation_end:
-        # Embargo immediately after the boundary, then purge at the far end.
-        if index < train_end + embargo:
-            return None
-        return None if index + reach > validation_end else "validation"
-    if index < validation_end + embargo:
-        return None
-    return "test"
 
 
 def state_path(output: Path, timeframe: str, symbol: str) -> Path:

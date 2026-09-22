@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "HAL",
+  "model": "HAL_5m",
+  "timeframe": "5m",
+  "train_windows": 75569,
+  "test_loss": 0.725561261177063,
+  "test_accuracy": 0.5437599420547485,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7126498671835737,
+    "NEUTRAL": 0.4429575442113469,
+    "BULLISH": 2.675198244123478
+  },
+  "confusion_matrix": [
+    [
+      937,
+      690,
+      475
+    ],
+    [
+      3755,
+      6839,
+      651
+    ],
+    [
+      860,
+      471,
+      450
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2102,
+      "predicted": 5552,
+      "precision": 0.1688,
+      "recall": 0.4458,
+      "f1": 0.2448
+    },
+    "NEUTRAL": {
+      "support": 11245,
+      "predicted": 8000,
+      "precision": 0.8549,
+      "recall": 0.6082,
+      "f1": 0.7107
+    },
+    "BULLISH": {
+      "support": 1781,
+      "predicted": 1576,
+      "precision": 0.2855,
+      "recall": 0.2527,
+      "f1": 0.2681
+    }
+  },
+  "balanced_accuracy": 0.4356,
+  "macro_f1": 0.4079,
+  "trivial_macro_f1": 0.2843,
+  "test_samples": 15128,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

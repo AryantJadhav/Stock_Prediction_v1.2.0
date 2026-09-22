@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "APOLLOHOSP",
+  "model": "APOLLOHOSP_3m",
+  "timeframe": "3m",
+  "train_windows": 129865,
+  "test_loss": 0.4273347854614258,
+  "test_accuracy": 0.6245430111885071,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.754937525191455,
+    "NEUTRAL": 0.443964692046822,
+    "BULLISH": 2.600212237706231
+  },
+  "confusion_matrix": [
+    [
+      981,
+      1458,
+      449
+    ],
+    [
+      4425,
+      14803,
+      947
+    ],
+    [
+      934,
+      1544,
+      446
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2888,
+      "predicted": 6340,
+      "precision": 0.1547,
+      "recall": 0.3397,
+      "f1": 0.2126
+    },
+    "NEUTRAL": {
+      "support": 20175,
+      "predicted": 17805,
+      "precision": 0.8314,
+      "recall": 0.7337,
+      "f1": 0.7795
+    },
+    "BULLISH": {
+      "support": 2924,
+      "predicted": 1842,
+      "precision": 0.2421,
+      "recall": 0.1525,
+      "f1": 0.1872
+    }
+  },
+  "balanced_accuracy": 0.4086,
+  "macro_f1": 0.3931,
+  "trivial_macro_f1": 0.2914,
+  "test_samples": 25987,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

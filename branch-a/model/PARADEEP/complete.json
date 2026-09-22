@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-26T05:58:03.813455+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "2066f61d-b4b7-4566-8f59-f0ec208e1849",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "PARADEEP",
+  "timeframes": {
+    "15m": {
+      "model": "PARADEEP_15m.keras",
+      "progress": "PARADEEP_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "PARADEEP_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "PARADEEP_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "PARADEEP_3m.keras",
+      "progress": "PARADEEP_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "PARADEEP_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "PARADEEP_5m.keras",
+      "progress": "PARADEEP_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

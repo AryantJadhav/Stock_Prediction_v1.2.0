@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "LODHA",
+  "model": "LODHA_15m",
+  "timeframe": "15m",
+  "train_windows": 19149,
+  "test_loss": 0.416585773229599,
+  "test_accuracy": 0.7140998840332031,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.15990099009901,
+    "NEUTRAL": 0.43368664220682157,
+    "BULLISH": 2.647449191206968
+  },
+  "confusion_matrix": [
+    [
+      119,
+      191,
+      221
+    ],
+    [
+      209,
+      2427,
+      275
+    ],
+    [
+      75,
+      128,
+      199
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 531,
+      "predicted": 403,
+      "precision": 0.2953,
+      "recall": 0.2241,
+      "f1": 0.2548
+    },
+    "NEUTRAL": {
+      "support": 2911,
+      "predicted": 2746,
+      "precision": 0.8838,
+      "recall": 0.8337,
+      "f1": 0.8581
+    },
+    "BULLISH": {
+      "support": 402,
+      "predicted": 695,
+      "precision": 0.2863,
+      "recall": 0.495,
+      "f1": 0.3628
+    }
+  },
+  "balanced_accuracy": 0.5176,
+  "macro_f1": 0.4919,
+  "trivial_macro_f1": 0.2873,
+  "test_samples": 3844,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

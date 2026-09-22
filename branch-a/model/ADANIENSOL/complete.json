@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-14T15:52:47.622489+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "51d9546b-69b7-4a41-b846-c8209af49149",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "ADANIENSOL",
+  "timeframes": {
+    "15m": {
+      "model": "ADANIENSOL_15m.keras",
+      "progress": "ADANIENSOL_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "ADANIENSOL_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "ADANIENSOL_1h.keras",
+      "progress": "ADANIENSOL_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "ADANIENSOL_3m.keras",
+      "progress": "ADANIENSOL_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "ADANIENSOL_45m.keras",
+      "progress": "ADANIENSOL_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "ADANIENSOL_5m.keras",
+      "progress": "ADANIENSOL_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

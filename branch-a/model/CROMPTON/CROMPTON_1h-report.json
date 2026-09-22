@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CROMPTON",
+  "model": "CROMPTON_1h",
+  "timeframe": "1h",
+  "train_windows": 5955,
+  "test_loss": 0.4721846878528595,
+  "test_accuracy": 0.5917012691497803,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.664429530201342,
+    "NEUTRAL": 0.44596719838238597,
+    "BULLISH": 2.6152832674571806
+  },
+  "confusion_matrix": [
+    [
+      154,
+      32,
+      44
+    ],
+    [
+      219,
+      523,
+      107
+    ],
+    [
+      72,
+      18,
+      36
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 230,
+      "predicted": 445,
+      "precision": 0.3461,
+      "recall": 0.6696,
+      "f1": 0.4563
+    },
+    "NEUTRAL": {
+      "support": 849,
+      "predicted": 573,
+      "precision": 0.9127,
+      "recall": 0.616,
+      "f1": 0.7356
+    },
+    "BULLISH": {
+      "support": 126,
+      "predicted": 187,
+      "precision": 0.1925,
+      "recall": 0.2857,
+      "f1": 0.23
+    }
+  },
+  "balanced_accuracy": 0.5238,
+  "macro_f1": 0.474,
+  "trivial_macro_f1": 0.2756,
+  "test_samples": 1205,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

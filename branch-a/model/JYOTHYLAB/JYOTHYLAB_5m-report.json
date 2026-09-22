@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "JYOTHYLAB",
+  "model": "JYOTHYLAB_5m",
+  "timeframe": "5m",
+  "train_windows": 65218,
+  "test_loss": 0.44124093651771545,
+  "test_accuracy": 0.5567468404769897,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8630756398437156,
+    "NEUTRAL": 0.43470841915121944,
+    "BULLISH": 2.8544292717086837
+  },
+  "confusion_matrix": [
+    [
+      680,
+      520,
+      340
+    ],
+    [
+      3508,
+      6316,
+      320
+    ],
+    [
+      644,
+      456,
+      274
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1540,
+      "predicted": 4832,
+      "precision": 0.1407,
+      "recall": 0.4416,
+      "f1": 0.2134
+    },
+    "NEUTRAL": {
+      "support": 10144,
+      "predicted": 7292,
+      "precision": 0.8662,
+      "recall": 0.6226,
+      "f1": 0.7245
+    },
+    "BULLISH": {
+      "support": 1374,
+      "predicted": 934,
+      "precision": 0.2934,
+      "recall": 0.1994,
+      "f1": 0.2374
+    }
+  },
+  "balanced_accuracy": 0.4212,
+  "macro_f1": 0.3918,
+  "trivial_macro_f1": 0.2915,
+  "test_samples": 13058,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

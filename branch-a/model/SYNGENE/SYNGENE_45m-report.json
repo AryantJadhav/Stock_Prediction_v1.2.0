@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "SYNGENE",
+  "model": "SYNGENE_45m",
+  "timeframe": "45m",
+  "train_windows": 6839,
+  "test_loss": 0.4843294322490692,
+  "test_accuracy": 0.629254162311554,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.807471264367816,
+    "NEUTRAL": 0.44489981785063754,
+    "BULLISH": 2.5245478036175713
+  },
+  "confusion_matrix": [
+    [
+      47,
+      76,
+      71
+    ],
+    [
+      86,
+      747,
+      177
+    ],
+    [
+      34,
+      68,
+      75
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 194,
+      "predicted": 167,
+      "precision": 0.2814,
+      "recall": 0.2423,
+      "f1": 0.2604
+    },
+    "NEUTRAL": {
+      "support": 1010,
+      "predicted": 891,
+      "precision": 0.8384,
+      "recall": 0.7396,
+      "f1": 0.7859
+    },
+    "BULLISH": {
+      "support": 177,
+      "predicted": 323,
+      "precision": 0.2322,
+      "recall": 0.4237,
+      "f1": 0.3
+    }
+  },
+  "balanced_accuracy": 0.4685,
+  "macro_f1": 0.4488,
+  "trivial_macro_f1": 0.2816,
+  "test_samples": 1381,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

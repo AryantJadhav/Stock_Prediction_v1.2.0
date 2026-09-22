@@ -13,6 +13,8 @@ import numpy as np
 import pandas as pd
 import tensorflow as tf
 
+from .duplicate_bars import resolve_duplicate_bars
+from .splits import TRAIN_END, VALIDATION_END, purged_split, split_for_index
 from .features import direction_label, gaf_channels
 
 TABLE_NAME = re.compile(r"^[A-Za-z0-9_]{1,64}$")
@@ -84,9 +86,28 @@ def validate_ohlcv(frame: pd.DataFrame) -> pd.DataFrame:
     # rest, rather than failing the whole table over it.
     duplicate_count = int(result["timestamp"].duplicated().sum())
     if duplicate_count:
-        print(f"  dropped {duplicate_count} duplicate-timestamp rows "
-              f"(kept first occurrence of each)", flush=True)
-        result = result.drop_duplicates(subset="timestamp", keep="first").reset_index(drop=True)
+        # NOT keep="first". The two copies of a duplicated session carry
+        # DIFFERENT prices -- one is split/bonus adjusted, the other is not --
+        # and Branch B measured that ~37% of cases need the LOWER-priced copy.
+        # Keeping the first arbitrarily injects a price discontinuity that never
+        # happened, which is especially damaging here: GAF windows are
+        # normalised by their own min and max, so one spurious jump sets the
+        # scale for its entire window. resolve_duplicate_bars picks the copy
+        # that joins the surrounding sessions continuously.
+        result, report = resolve_duplicate_bars(result)
+        print(f"  resolved {duplicate_count} duplicate-timestamp rows across "
+              f"{report['duplicate_sessions']} session(s) "
+              f"(dropped {report['rows_dropped']}, by {report.get('resolved_by', {})})",
+              flush=True)
+        remaining = int(result["timestamp"].duplicated().sum())
+        if remaining:
+            # A session with no neighbour on either side cannot be judged and
+            # falls through the rules above. Say so rather than leave repeated
+            # timestamps to corrupt window construction silently.
+            print(f"  warning: {remaining} duplicate timestamps could not be "
+                  f"resolved; dropping the later copies", flush=True)
+            result = result.drop_duplicates(subset="timestamp", keep="first")
+        result = result.reset_index(drop=True)
 
     if result.empty:
         raise ValueError("OHLCV data is empty")
@@ -147,11 +168,6 @@ class ShardedWriter:
             self.writer.close()
 
 
-def split_for_index(index: int, total: int) -> str:
-    ratio = index / total
-    return "train" if ratio < 0.70 else "validation" if ratio < 0.85 else "test"
-
-
 def raw_window_hash(window: np.ndarray) -> bytes:
     return hashlib.blake2b(np.ascontiguousarray(window).tobytes(), digest_size=16).digest()
 
@@ -165,7 +181,7 @@ def write_timeframe(frame: pd.DataFrame, symbol: str, timeframe: str, output: Pa
     closes = bars["close"].to_numpy(dtype=np.float64)
     timestamps = pd.to_datetime(bars["timestamp"])
     seen: set[bytes] = set()
-    written = duplicates = 0
+    written = duplicates = purged = 0
     final_start = len(bars) - window_size - horizon_bars
     for start in range(final_start + 1):
         end = start + window_size
@@ -174,6 +190,13 @@ def write_timeframe(frame: pd.DataFrame, symbol: str, timeframe: str, output: Pa
             duplicates += 1
             continue
         seen.add(hash_value)
+
+        # DROP windows that straddle a split boundary (see purged_split).
+        split = purged_split(start, final_start + 1, window_size, horizon_bars)
+        if split is None:
+            purged += 1
+            continue
+
         image = gaf_channels(closes[start:end]).astype(np.float16)
         label = direction_label(closes[end - 1], closes[end - 1 + horizon_bars], threshold)
         window_end = timestamps.iloc[end - 1]
@@ -183,11 +206,12 @@ def write_timeframe(frame: pd.DataFrame, symbol: str, timeframe: str, output: Pa
             "symbol": bytes_feature(symbol.upper().encode()), "timeframe": bytes_feature(timeframe.encode()),
             "window_end_unix": int_feature(int(window_end.timestamp())),
         }))
-        writers[split_for_index(start, final_start + 1)].write(example.SerializeToString())
+        writers[split].write(example.SerializeToString())
         written += 1
     for writer in writers.values():
         writer.close()
-    return {"symbol": symbol, "timeframe": timeframe, "written": written, "duplicates": duplicates}
+    return {"symbol": symbol, "timeframe": timeframe, "written": written,
+            "duplicates": duplicates, "purged": purged}
 
 
 def main() -> None:

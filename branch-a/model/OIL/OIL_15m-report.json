@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "OIL",
+  "model": "OIL_15m",
+  "timeframe": "15m",
+  "train_windows": 24518,
+  "test_loss": 0.3861451745033264,
+  "test_accuracy": 0.7020540833473206,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.1949439666406048,
+    "NEUTRAL": 0.43043485893857203,
+    "BULLISH": 2.748962888216168
+  },
+  "confusion_matrix": [
+    [
+      169,
+      151,
+      274
+    ],
+    [
+      527,
+      3022,
+      200
+    ],
+    [
+      159,
+      154,
+      261
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 594,
+      "predicted": 855,
+      "precision": 0.1977,
+      "recall": 0.2845,
+      "f1": 0.2333
+    },
+    "NEUTRAL": {
+      "support": 3749,
+      "predicted": 3327,
+      "precision": 0.9083,
+      "recall": 0.8061,
+      "f1": 0.8542
+    },
+    "BULLISH": {
+      "support": 574,
+      "predicted": 735,
+      "precision": 0.3551,
+      "recall": 0.4547,
+      "f1": 0.3988
+    }
+  },
+  "balanced_accuracy": 0.5151,
+  "macro_f1": 0.4954,
+  "trivial_macro_f1": 0.2884,
+  "test_samples": 4917,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

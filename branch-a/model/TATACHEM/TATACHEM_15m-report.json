@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "TATACHEM",
+  "model": "TATACHEM_15m",
+  "timeframe": "15m",
+  "train_windows": 25684,
+  "test_loss": 0.3837865889072418,
+  "test_accuracy": 0.6800621151924133,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.954221302047389,
+    "NEUTRAL": 0.43595749736904643,
+    "BULLISH": 2.7196103346039813
+  },
+  "confusion_matrix": [
+    [
+      279,
+      165,
+      236
+    ],
+    [
+      727,
+      2981,
+      175
+    ],
+    [
+      204,
+      141,
+      243
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 680,
+      "predicted": 1210,
+      "precision": 0.2306,
+      "recall": 0.4103,
+      "f1": 0.2952
+    },
+    "NEUTRAL": {
+      "support": 3883,
+      "predicted": 3287,
+      "precision": 0.9069,
+      "recall": 0.7677,
+      "f1": 0.8315
+    },
+    "BULLISH": {
+      "support": 588,
+      "predicted": 654,
+      "precision": 0.3716,
+      "recall": 0.4133,
+      "f1": 0.3913
+    }
+  },
+  "balanced_accuracy": 0.5304,
+  "macro_f1": 0.506,
+  "trivial_macro_f1": 0.2865,
+  "test_samples": 5151,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

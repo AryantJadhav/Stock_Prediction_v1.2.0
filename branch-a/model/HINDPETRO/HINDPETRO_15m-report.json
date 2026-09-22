@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "HINDPETRO",
+  "model": "HINDPETRO_15m",
+  "timeframe": "15m",
+  "train_windows": 25874,
+  "test_loss": 0.39435213804244995,
+  "test_accuracy": 0.7039892077445984,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.737989417989418,
+    "NEUTRAL": 0.44057349134995233,
+    "BULLISH": 2.739728928420161
+  },
+  "confusion_matrix": [
+    [
+      210,
+      180,
+      226
+    ],
+    [
+      345,
+      3185,
+      397
+    ],
+    [
+      187,
+      201,
+      258
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 616,
+      "predicted": 742,
+      "precision": 0.283,
+      "recall": 0.3409,
+      "f1": 0.3093
+    },
+    "NEUTRAL": {
+      "support": 3927,
+      "predicted": 3566,
+      "precision": 0.8932,
+      "recall": 0.8111,
+      "f1": 0.8501
+    },
+    "BULLISH": {
+      "support": 646,
+      "predicted": 881,
+      "precision": 0.2928,
+      "recall": 0.3994,
+      "f1": 0.3379
+    }
+  },
+  "balanced_accuracy": 0.5171,
+  "macro_f1": 0.4991,
+  "trivial_macro_f1": 0.2872,
+  "test_samples": 5189,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "OLECTRA",
+  "model": "OLECTRA_3m",
+  "timeframe": "3m",
+  "train_windows": 109441,
+  "test_loss": 0.48170629143714905,
+  "test_accuracy": 0.6005844473838806,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8402626388456347,
+    "NEUTRAL": 0.42944816571901695,
+    "BULLISH": 3.1313590844062946
+  },
+  "confusion_matrix": [
+    [
+      1258,
+      1230,
+      409
+    ],
+    [
+      4443,
+      11442,
+      591
+    ],
+    [
+      1026,
+      1049,
+      454
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2897,
+      "predicted": 6727,
+      "precision": 0.187,
+      "recall": 0.4342,
+      "f1": 0.2614
+    },
+    "NEUTRAL": {
+      "support": 16476,
+      "predicted": 13721,
+      "precision": 0.8339,
+      "recall": 0.6945,
+      "f1": 0.7578
+    },
+    "BULLISH": {
+      "support": 2529,
+      "predicted": 1454,
+      "precision": 0.3122,
+      "recall": 0.1795,
+      "f1": 0.228
+    }
+  },
+  "balanced_accuracy": 0.4361,
+  "macro_f1": 0.4157,
+  "trivial_macro_f1": 0.2862,
+  "test_samples": 21902,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

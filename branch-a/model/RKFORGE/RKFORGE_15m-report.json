@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "RKFORGE",
+  "model": "RKFORGE_15m",
+  "timeframe": "15m",
+  "train_windows": 14929,
+  "test_loss": 0.4661533832550049,
+  "test_accuracy": 0.6265421509742737,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.1455962916139906,
+    "NEUTRAL": 0.43713398922464275,
+    "BULLISH": 2.5350653761249786
+  },
+  "confusion_matrix": [
+    [
+      261,
+      125,
+      63
+    ],
+    [
+      574,
+      1571,
+      69
+    ],
+    [
+      167,
+      122,
+      47
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 449,
+      "predicted": 1002,
+      "precision": 0.2605,
+      "recall": 0.5813,
+      "f1": 0.3598
+    },
+    "NEUTRAL": {
+      "support": 2214,
+      "predicted": 1818,
+      "precision": 0.8641,
+      "recall": 0.7096,
+      "f1": 0.7793
+    },
+    "BULLISH": {
+      "support": 336,
+      "predicted": 179,
+      "precision": 0.2626,
+      "recall": 0.1399,
+      "f1": 0.1825
+    }
+  },
+  "balanced_accuracy": 0.4769,
+  "macro_f1": 0.4405,
+  "trivial_macro_f1": 0.2831,
+  "test_samples": 2999,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

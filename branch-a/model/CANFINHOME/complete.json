@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-16T11:29:01.566580+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "13a91aa1-1bbb-4516-a976-649181b2fba0",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "CANFINHOME",
+  "timeframes": {
+    "15m": {
+      "model": "CANFINHOME_15m.keras",
+      "progress": "CANFINHOME_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "CANFINHOME_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "CANFINHOME_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "CANFINHOME_3m.keras",
+      "progress": "CANFINHOME_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "CANFINHOME_45m.keras",
+      "progress": "CANFINHOME_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "CANFINHOME_5m.keras",
+      "progress": "CANFINHOME_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "VBL",
+  "model": "VBL_1h",
+  "timeframe": "1h",
+  "train_windows": 5650,
+  "test_loss": 0.5106543302536011,
+  "test_accuracy": 0.3715035021305084,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7901234567901234,
+    "NEUTRAL": 0.4667492771581991,
+    "BULLISH": 2.00354609929078
+  },
+  "confusion_matrix": [
+    [
+      56,
+      70,
+      52
+    ],
+    [
+      264,
+      310,
+      229
+    ],
+    [
+      46,
+      58,
+      59
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 178,
+      "predicted": 366,
+      "precision": 0.153,
+      "recall": 0.3146,
+      "f1": 0.2059
+    },
+    "NEUTRAL": {
+      "support": 803,
+      "predicted": 438,
+      "precision": 0.7078,
+      "recall": 0.3861,
+      "f1": 0.4996
+    },
+    "BULLISH": {
+      "support": 163,
+      "predicted": 340,
+      "precision": 0.1735,
+      "recall": 0.362,
+      "f1": 0.2346
+    }
+  },
+  "balanced_accuracy": 0.3542,
+  "macro_f1": 0.3134,
+  "trivial_macro_f1": 0.275,
+  "test_samples": 1144,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

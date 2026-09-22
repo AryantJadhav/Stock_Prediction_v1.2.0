@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-18T12:34:51.619805+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "d9c0dbe8-886d-42e2-8270-ff17c4437080",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "DEVYANI",
+  "timeframes": {
+    "15m": {
+      "model": "DEVYANI_15m.keras",
+      "progress": "DEVYANI_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "DEVYANI_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "DEVYANI_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "DEVYANI_3m.keras",
+      "progress": "DEVYANI_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "DEVYANI_45m.keras",
+      "progress": "DEVYANI_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "DEVYANI_5m.keras",
+      "progress": "DEVYANI_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

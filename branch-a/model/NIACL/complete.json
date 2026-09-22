@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-25T22:59:47.907112+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "7653ef03-1adc-4cd8-8b2f-34d8d396d820",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "NIACL",
+  "timeframes": {
+    "15m": {
+      "model": "NIACL_15m.keras",
+      "progress": "NIACL_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "NIACL_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "NIACL_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "NIACL_3m.keras",
+      "progress": "NIACL_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "NIACL_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "NIACL_5m.keras",
+      "progress": "NIACL_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

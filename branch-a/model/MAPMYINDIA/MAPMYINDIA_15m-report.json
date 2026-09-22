@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "MAPMYINDIA",
+  "model": "MAPMYINDIA_15m",
+  "timeframe": "15m",
+  "train_windows": 12711,
+  "test_loss": 0.47477987408638,
+  "test_accuracy": 0.6588419675827026,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7747216764898495,
+    "NEUTRAL": 0.43586050817817096,
+    "BULLISH": 2.896103896103896
+  },
+  "confusion_matrix": [
+    [
+      163,
+      125,
+      132
+    ],
+    [
+      233,
+      1454,
+      177
+    ],
+    [
+      101,
+      104,
+      67
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 420,
+      "predicted": 497,
+      "precision": 0.328,
+      "recall": 0.3881,
+      "f1": 0.3555
+    },
+    "NEUTRAL": {
+      "support": 1864,
+      "predicted": 1683,
+      "precision": 0.8639,
+      "recall": 0.78,
+      "f1": 0.8198
+    },
+    "BULLISH": {
+      "support": 272,
+      "predicted": 376,
+      "precision": 0.1782,
+      "recall": 0.2463,
+      "f1": 0.2068
+    }
+  },
+  "balanced_accuracy": 0.4715,
+  "macro_f1": 0.4607,
+  "trivial_macro_f1": 0.2811,
+  "test_samples": 2556,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

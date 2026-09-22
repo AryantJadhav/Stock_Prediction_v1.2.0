@@ -57,6 +57,14 @@ def run_production_inference(
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     cfg = config or BranchCConfig()
+    # Head width must match the checkpoint's horizon count, or load_state_dict
+    # fails on a shape mismatch. Read it from the checkpoint itself rather than
+    # assuming the config matches the weights on disk.
+    _probe = torch.load(model_checkpoint_path, map_location="cpu", weights_only=False)
+    _state = _probe.get("model_state_dict", _probe.get("state_dict", _probe))
+    _w = _state.get("head.return_head.weight")
+    if _w is not None:
+        cfg.model.output_dim = int(_w.shape[0])
     model = MultiTimeframeTLSTM(cfg.model)
     model.to(device)
     load_checkpoint(ckpt_path, model, device=device)
@@ -142,6 +150,9 @@ def main():
     parser.add_argument("--config", default=None, help="Path to config YAML")
     parser.add_argument("--data-root", default=None, help="Path to data directory")
     parser.add_argument("--limit-stocks", type=int, default=None, help="Limit number of stocks")
+    parser.add_argument("--feature-cache", default=None,
+                        help="Prebuilt memmap feature cache directory; without it "
+                             "the in-memory path needs ~22.7 GB of RAM")
     parser.add_argument("--cpu", action="store_true", help="Force CPU execution")
     args = parser.parse_args()
 
@@ -154,7 +165,9 @@ def main():
     print(f"Target checkpoint: {args.checkpoint}")
     print(f"Output directory: {args.output_dir}")
 
-    _, _, test_ds = prepare_lazy_multi_timeframe_datasets(cfg, limit_stocks=args.limit_stocks)
+    _, _, test_ds = prepare_lazy_multi_timeframe_datasets(
+        cfg, limit_stocks=args.limit_stocks,
+        feature_cache=getattr(args, 'feature_cache', None))
     run_production_inference(
         model_checkpoint_path=args.checkpoint,
         dataset=test_ds,

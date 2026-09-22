@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BSE",
+  "model": "BSE_45m",
+  "timeframe": "45m",
+  "train_windows": 7593,
+  "test_loss": 0.4892449378967285,
+  "test_accuracy": 0.62467360496521,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.869614512471655,
+    "NEUTRAL": 0.4456770558196866,
+    "BULLISH": 2.4525193798449614
+  },
+  "confusion_matrix": [
+    [
+      69,
+      51,
+      99
+    ],
+    [
+      176,
+      754,
+      182
+    ],
+    [
+      40,
+      27,
+      134
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 219,
+      "predicted": 285,
+      "precision": 0.2421,
+      "recall": 0.3151,
+      "f1": 0.2738
+    },
+    "NEUTRAL": {
+      "support": 1112,
+      "predicted": 832,
+      "precision": 0.9062,
+      "recall": 0.6781,
+      "f1": 0.7757
+    },
+    "BULLISH": {
+      "support": 201,
+      "predicted": 415,
+      "precision": 0.3229,
+      "recall": 0.6667,
+      "f1": 0.4351
+    }
+  },
+  "balanced_accuracy": 0.5533,
+  "macro_f1": 0.4949,
+  "trivial_macro_f1": 0.2804,
+  "test_samples": 1532,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

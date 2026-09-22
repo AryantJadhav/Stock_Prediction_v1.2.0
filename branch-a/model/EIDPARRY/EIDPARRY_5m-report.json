@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "EIDPARRY",
+  "model": "EIDPARRY_5m",
+  "timeframe": "5m",
+  "train_windows": 66405,
+  "test_loss": 0.4324210286140442,
+  "test_accuracy": 0.5417073965072632,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6282355734979816,
+    "NEUTRAL": 0.44606331741329625,
+    "BULLISH": 2.647727272727273
+  },
+  "confusion_matrix": [
+    [
+      631,
+      452,
+      633
+    ],
+    [
+      3172,
+      6066,
+      694
+    ],
+    [
+      609,
+      533,
+      505
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1716,
+      "predicted": 4412,
+      "precision": 0.143,
+      "recall": 0.3677,
+      "f1": 0.2059
+    },
+    "NEUTRAL": {
+      "support": 9932,
+      "predicted": 7051,
+      "precision": 0.8603,
+      "recall": 0.6108,
+      "f1": 0.7144
+    },
+    "BULLISH": {
+      "support": 1647,
+      "predicted": 1832,
+      "precision": 0.2757,
+      "recall": 0.3066,
+      "f1": 0.2903
+    }
+  },
+  "balanced_accuracy": 0.4284,
+  "macro_f1": 0.4035,
+  "trivial_macro_f1": 0.2851,
+  "test_samples": 13295,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

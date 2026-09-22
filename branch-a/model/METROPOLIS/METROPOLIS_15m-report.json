@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "METROPOLIS",
+  "model": "METROPOLIS_15m",
+  "timeframe": "15m",
+  "train_windows": 18607,
+  "test_loss": 0.43600577116012573,
+  "test_accuracy": 0.6797857880592346,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.984760988129612,
+    "NEUTRAL": 0.4371534630203928,
+    "BULLISH": 2.6494375622953155
+  },
+  "confusion_matrix": [
+    [
+      103,
+      144,
+      231
+    ],
+    [
+      234,
+      2218,
+      352
+    ],
+    [
+      77,
+      158,
+      218
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 478,
+      "predicted": 414,
+      "precision": 0.2488,
+      "recall": 0.2155,
+      "f1": 0.2309
+    },
+    "NEUTRAL": {
+      "support": 2804,
+      "predicted": 2520,
+      "precision": 0.8802,
+      "recall": 0.791,
+      "f1": 0.8332
+    },
+    "BULLISH": {
+      "support": 453,
+      "predicted": 801,
+      "precision": 0.2722,
+      "recall": 0.4812,
+      "f1": 0.3477
+    }
+  },
+  "balanced_accuracy": 0.4959,
+  "macro_f1": 0.4706,
+  "trivial_macro_f1": 0.2859,
+  "test_samples": 3735,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

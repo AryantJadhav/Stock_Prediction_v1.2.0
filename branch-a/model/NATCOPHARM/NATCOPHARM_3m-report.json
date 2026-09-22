@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "NATCOPHARM",
+  "model": "NATCOPHARM_3m",
+  "timeframe": "3m",
+  "train_windows": 123269,
+  "test_loss": 0.452434778213501,
+  "test_accuracy": 0.5602399706840515,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8398415002188586,
+    "NEUTRAL": 0.43081315900758743,
+    "BULLISH": 3.0611388412923093
+  },
+  "confusion_matrix": [
+    [
+      1227,
+      1140,
+      636
+    ],
+    [
+      6152,
+      12016,
+      799
+    ],
+    [
+      1073,
+      1048,
+      577
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3003,
+      "predicted": 8452,
+      "precision": 0.1452,
+      "recall": 0.4086,
+      "f1": 0.2142
+    },
+    "NEUTRAL": {
+      "support": 18967,
+      "predicted": 14204,
+      "precision": 0.846,
+      "recall": 0.6335,
+      "f1": 0.7245
+    },
+    "BULLISH": {
+      "support": 2698,
+      "predicted": 2012,
+      "precision": 0.2868,
+      "recall": 0.2139,
+      "f1": 0.245
+    }
+  },
+  "balanced_accuracy": 0.4187,
+  "macro_f1": 0.3946,
+  "trivial_macro_f1": 0.2898,
+  "test_samples": 24668,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

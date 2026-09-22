@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "TATACOMM",
+  "model": "TATACOMM_5m",
+  "timeframe": "5m",
+  "train_windows": 73104,
+  "test_loss": 0.4365502595901489,
+  "test_accuracy": 0.5903375744819641,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.692596685082873,
+    "NEUTRAL": 0.4433770014556041,
+    "BULLISH": 2.6795689465581702
+  },
+  "confusion_matrix": [
+    [
+      508,
+      724,
+      654
+    ],
+    [
+      2602,
+      7533,
+      823
+    ],
+    [
+      471,
+      721,
+      598
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1886,
+      "predicted": 3581,
+      "precision": 0.1419,
+      "recall": 0.2694,
+      "f1": 0.1858
+    },
+    "NEUTRAL": {
+      "support": 10958,
+      "predicted": 8978,
+      "precision": 0.8391,
+      "recall": 0.6874,
+      "f1": 0.7557
+    },
+    "BULLISH": {
+      "support": 1790,
+      "predicted": 2075,
+      "precision": 0.2882,
+      "recall": 0.3341,
+      "f1": 0.3094
+    }
+  },
+  "balanced_accuracy": 0.4303,
+  "macro_f1": 0.417,
+  "trivial_macro_f1": 0.2855,
+  "test_samples": 14634,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

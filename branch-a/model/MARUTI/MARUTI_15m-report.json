@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "MARUTI",
+  "model": "MARUTI_15m",
+  "timeframe": "15m",
+  "train_windows": 25881,
+  "test_loss": 0.5370198488235474,
+  "test_accuracy": 0.7770712971687317,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.921435827971554,
+    "NEUTRAL": 0.43916717572795766,
+    "BULLISH": 2.626979293544458
+  },
+  "confusion_matrix": [
+    [
+      125,
+      285,
+      189
+    ],
+    [
+      154,
+      3731,
+      98
+    ],
+    [
+      148,
+      283,
+      177
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 599,
+      "predicted": 427,
+      "precision": 0.2927,
+      "recall": 0.2087,
+      "f1": 0.2437
+    },
+    "NEUTRAL": {
+      "support": 3983,
+      "predicted": 4299,
+      "precision": 0.8679,
+      "recall": 0.9367,
+      "f1": 0.901
+    },
+    "BULLISH": {
+      "support": 608,
+      "predicted": 464,
+      "precision": 0.3815,
+      "recall": 0.2911,
+      "f1": 0.3302
+    }
+  },
+  "balanced_accuracy": 0.4788,
+  "macro_f1": 0.4916,
+  "trivial_macro_f1": 0.2895,
+  "test_samples": 5190,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "PETRONET",
+  "model": "PETRONET_15m",
+  "timeframe": "15m",
+  "train_windows": 25557,
+  "test_loss": 0.4630815088748932,
+  "test_accuracy": 0.73848557472229,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8848628513376227,
+    "NEUTRAL": 0.4355762347888332,
+    "BULLISH": 2.7967826657912016
+  },
+  "confusion_matrix": [
+    [
+      207,
+      271,
+      171
+    ],
+    [
+      247,
+      3408,
+      206
+    ],
+    [
+      174,
+      271,
+      169
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 649,
+      "predicted": 628,
+      "precision": 0.3296,
+      "recall": 0.319,
+      "f1": 0.3242
+    },
+    "NEUTRAL": {
+      "support": 3861,
+      "predicted": 3950,
+      "precision": 0.8628,
+      "recall": 0.8827,
+      "f1": 0.8726
+    },
+    "BULLISH": {
+      "support": 614,
+      "predicted": 546,
+      "precision": 0.3095,
+      "recall": 0.2752,
+      "f1": 0.2914
+    }
+  },
+  "balanced_accuracy": 0.4923,
+  "macro_f1": 0.4961,
+  "trivial_macro_f1": 0.2865,
+  "test_samples": 5124,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

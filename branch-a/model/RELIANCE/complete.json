@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-26T22:16:59.874950+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "4abfe3e1-c220-4159-8793-46a3e9081362",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "RELIANCE",
+  "timeframes": {
+    "15m": {
+      "model": "RELIANCE_15m.keras",
+      "progress": "RELIANCE_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "RELIANCE_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "RELIANCE_1h.keras",
+      "progress": "RELIANCE_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "RELIANCE_3m.keras",
+      "progress": "RELIANCE_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "RELIANCE_45m.keras",
+      "progress": "RELIANCE_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "RELIANCE_5m.keras",
+      "progress": "RELIANCE_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

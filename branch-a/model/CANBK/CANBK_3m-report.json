@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CANBK",
+  "model": "CANBK_3m",
+  "timeframe": "3m",
+  "train_windows": 129860,
+  "test_loss": 0.4719506502151489,
+  "test_accuracy": 0.5486242175102234,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.691622103386809,
+    "NEUTRAL": 0.4455606907460208,
+    "BULLISH": 2.603396082676771
+  },
+  "confusion_matrix": [
+    [
+      1104,
+      1565,
+      885
+    ],
+    [
+      4817,
+      12135,
+      2068
+    ],
+    [
+      1003,
+      1391,
+      1017
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3554,
+      "predicted": 6924,
+      "precision": 0.1594,
+      "recall": 0.3106,
+      "f1": 0.2107
+    },
+    "NEUTRAL": {
+      "support": 19020,
+      "predicted": 15091,
+      "precision": 0.8041,
+      "recall": 0.638,
+      "f1": 0.7115
+    },
+    "BULLISH": {
+      "support": 3411,
+      "predicted": 3970,
+      "precision": 0.2562,
+      "recall": 0.2982,
+      "f1": 0.2756
+    }
+  },
+  "balanced_accuracy": 0.4156,
+  "macro_f1": 0.3993,
+  "trivial_macro_f1": 0.2817,
+  "test_samples": 25985,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

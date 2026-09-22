@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-16T13:02:35.684439+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "9923b6a7-719a-4847-9712-f545bccd09c0",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "CARTRADE",
+  "timeframes": {
+    "15m": {
+      "model": "CARTRADE_15m.keras",
+      "progress": "CARTRADE_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "CARTRADE_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "CARTRADE_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "CARTRADE_3m.keras",
+      "progress": "CARTRADE_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "CARTRADE_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "CARTRADE_5m.keras",
+      "progress": "CARTRADE_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

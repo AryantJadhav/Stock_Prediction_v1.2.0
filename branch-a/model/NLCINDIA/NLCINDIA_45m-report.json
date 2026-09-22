@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "NLCINDIA",
+  "model": "NLCINDIA_45m",
+  "timeframe": "45m",
+  "train_windows": 6373,
+  "test_loss": 0.5496906042098999,
+  "test_accuracy": 0.3190993666648865,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.76246207195492,
+    "NEUTRAL": 0.4475107085176603,
+    "BULLISH": 2.4788020225593153
+  },
+  "confusion_matrix": [
+    [
+      49,
+      26,
+      108
+    ],
+    [
+      170,
+      243,
+      504
+    ],
+    [
+      41,
+      28,
+      119
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 183,
+      "predicted": 260,
+      "precision": 0.1885,
+      "recall": 0.2678,
+      "f1": 0.2212
+    },
+    "NEUTRAL": {
+      "support": 917,
+      "predicted": 297,
+      "precision": 0.8182,
+      "recall": 0.265,
+      "f1": 0.4003
+    },
+    "BULLISH": {
+      "support": 188,
+      "predicted": 731,
+      "precision": 0.1628,
+      "recall": 0.633,
+      "f1": 0.259
+    }
+  },
+  "balanced_accuracy": 0.3886,
+  "macro_f1": 0.2935,
+  "trivial_macro_f1": 0.2772,
+  "test_samples": 1288,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

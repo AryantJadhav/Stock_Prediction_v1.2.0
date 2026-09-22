@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-09-01T08:55:47.072753+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "9543979e-2870-4c26-8e22-1f828e225f36",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "ULTRACEMCO",
+  "timeframes": {
+    "15m": {
+      "model": "ULTRACEMCO_15m.keras",
+      "progress": "ULTRACEMCO_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "ULTRACEMCO_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "ULTRACEMCO_1h.keras",
+      "progress": "ULTRACEMCO_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "ULTRACEMCO_3m.keras",
+      "progress": "ULTRACEMCO_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "ULTRACEMCO_45m.keras",
+      "progress": "ULTRACEMCO_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "ULTRACEMCO_5m.keras",
+      "progress": "ULTRACEMCO_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

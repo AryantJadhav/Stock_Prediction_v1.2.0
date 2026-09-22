@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "TENNIND",
+  "model": "TENNIND_3m",
+  "timeframe": "3m",
+  "train_windows": 7945,
+  "test_loss": 0.49698254466056824,
+  "test_accuracy": 0.585776686668396,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.643047238855622,
+    "NEUTRAL": 0.4469760900140647,
+    "BULLISH": 2.6015062213490503
+  },
+  "confusion_matrix": [
+    [
+      60,
+      92,
+      22
+    ],
+    [
+      323,
+      862,
+      51
+    ],
+    [
+      75,
+      101,
+      17
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 174,
+      "predicted": 458,
+      "precision": 0.131,
+      "recall": 0.3448,
+      "f1": 0.1899
+    },
+    "NEUTRAL": {
+      "support": 1236,
+      "predicted": 1055,
+      "precision": 0.8171,
+      "recall": 0.6974,
+      "f1": 0.7525
+    },
+    "BULLISH": {
+      "support": 193,
+      "predicted": 90,
+      "precision": 0.1889,
+      "recall": 0.0881,
+      "f1": 0.1201
+    }
+  },
+  "balanced_accuracy": 0.3768,
+  "macro_f1": 0.3542,
+  "trivial_macro_f1": 0.2902,
+  "test_samples": 1603,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

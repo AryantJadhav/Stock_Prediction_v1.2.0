@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "FINCABLES",
+  "model": "FINCABLES_3m",
+  "timeframe": "3m",
+  "train_windows": 117522,
+  "test_loss": 0.44429224729537964,
+  "test_accuracy": 0.5461542010307312,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.826203015655436,
+    "NEUTRAL": 0.43383981571719676,
+    "BULLISH": 2.931088664421998
+  },
+  "confusion_matrix": [
+    [
+      465,
+      1036,
+      1328
+    ],
+    [
+      2767,
+      11046,
+      4288
+    ],
+    [
+      382,
+      873,
+      1334
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2829,
+      "predicted": 3614,
+      "precision": 0.1287,
+      "recall": 0.1644,
+      "f1": 0.1443
+    },
+    "NEUTRAL": {
+      "support": 18101,
+      "predicted": 12955,
+      "precision": 0.8526,
+      "recall": 0.6102,
+      "f1": 0.7114
+    },
+    "BULLISH": {
+      "support": 2589,
+      "predicted": 6950,
+      "precision": 0.1919,
+      "recall": 0.5153,
+      "f1": 0.2797
+    }
+  },
+  "balanced_accuracy": 0.43,
+  "macro_f1": 0.3785,
+  "trivial_macro_f1": 0.2899,
+  "test_samples": 23519,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

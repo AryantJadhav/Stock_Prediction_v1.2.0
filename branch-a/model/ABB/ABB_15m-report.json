@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "ABB",
+  "model": "ABB_15m",
+  "timeframe": "15m",
+  "train_windows": 23578,
+  "test_loss": 0.47177642583847046,
+  "test_accuracy": 0.46817508339881897,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.579367684060825,
+    "NEUTRAL": 0.462940056154405,
+    "BULLISH": 2.211404989682986
+  },
+  "confusion_matrix": [
+    [
+      245,
+      171,
+      273
+    ],
+    [
+      867,
+      1713,
+      809
+    ],
+    [
+      242,
+      153,
+      256
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 689,
+      "predicted": 1354,
+      "precision": 0.1809,
+      "recall": 0.3556,
+      "f1": 0.2398
+    },
+    "NEUTRAL": {
+      "support": 3389,
+      "predicted": 2037,
+      "precision": 0.8409,
+      "recall": 0.5055,
+      "f1": 0.6314
+    },
+    "BULLISH": {
+      "support": 651,
+      "predicted": 1338,
+      "precision": 0.1913,
+      "recall": 0.3932,
+      "f1": 0.2574
+    }
+  },
+  "balanced_accuracy": 0.4181,
+  "macro_f1": 0.3762,
+  "trivial_macro_f1": 0.2783,
+  "test_samples": 4729,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

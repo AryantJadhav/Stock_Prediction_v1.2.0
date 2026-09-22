@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-26T04:23:04.448104+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "d143a764-6118-4fd0-9093-73c8bdaccd8b",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "OLECTRA",
+  "timeframes": {
+    "15m": {
+      "model": "OLECTRA_15m.keras",
+      "progress": "OLECTRA_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "OLECTRA_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "OLECTRA_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "OLECTRA_3m.keras",
+      "progress": "OLECTRA_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "OLECTRA_45m.keras",
+      "progress": "OLECTRA_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "OLECTRA_5m.keras",
+      "progress": "OLECTRA_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

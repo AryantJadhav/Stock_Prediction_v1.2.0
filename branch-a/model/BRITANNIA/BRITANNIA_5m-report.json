@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BRITANNIA",
+  "model": "BRITANNIA_5m",
+  "timeframe": "5m",
+  "train_windows": 77843,
+  "test_loss": 0.44350484013557434,
+  "test_accuracy": 0.6647628545761108,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6888773747841106,
+    "NEUTRAL": 0.44597412716418594,
+    "BULLISH": 2.5919155595511603
+  },
+  "confusion_matrix": [
+    [
+      336,
+      1015,
+      600
+    ],
+    [
+      549,
+      9460,
+      1516
+    ],
+    [
+      378,
+      1166,
+      563
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1951,
+      "predicted": 1263,
+      "precision": 0.266,
+      "recall": 0.1722,
+      "f1": 0.2091
+    },
+    "NEUTRAL": {
+      "support": 11525,
+      "predicted": 11641,
+      "precision": 0.8126,
+      "recall": 0.8208,
+      "f1": 0.8167
+    },
+    "BULLISH": {
+      "support": 2107,
+      "predicted": 2679,
+      "precision": 0.2102,
+      "recall": 0.2672,
+      "f1": 0.2353
+    }
+  },
+  "balanced_accuracy": 0.4201,
+  "macro_f1": 0.4204,
+  "trivial_macro_f1": 0.2834,
+  "test_samples": 15583,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

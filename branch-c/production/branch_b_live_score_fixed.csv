@@ -1,0 +1,2 @@
+horizon,bars_ahead,minutes_ahead,scored,pooled_ic,band_coverage_pct,mean_ic,median_ic,t_raw,t_overlap_adjusted,pct_positive,n_dates
+h3,3,45,140150,-0.001896,39.0,-0.002124,-0.007022,-0.481,-0.278,46.6,601

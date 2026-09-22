@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ZENTEC",
+  "model": "ZENTEC_5m",
+  "timeframe": "5m",
+  "train_windows": 61427,
+  "test_loss": 0.46310219168663025,
+  "test_accuracy": 0.5709407329559326,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.973521154032336,
+    "NEUTRAL": 0.43301752456682036,
+    "BULLISH": 2.82228348265564
+  },
+  "confusion_matrix": [
+    [
+      595,
+      534,
+      361
+    ],
+    [
+      2808,
+      6001,
+      482
+    ],
+    [
+      665,
+      427,
+      426
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1490,
+      "predicted": 4068,
+      "precision": 0.1463,
+      "recall": 0.3993,
+      "f1": 0.2141
+    },
+    "NEUTRAL": {
+      "support": 9291,
+      "predicted": 6962,
+      "precision": 0.862,
+      "recall": 0.6459,
+      "f1": 0.7384
+    },
+    "BULLISH": {
+      "support": 1518,
+      "predicted": 1269,
+      "precision": 0.3357,
+      "recall": 0.2806,
+      "f1": 0.3057
+    }
+  },
+  "balanced_accuracy": 0.4419,
+  "macro_f1": 0.4194,
+  "trivial_macro_f1": 0.2869,
+  "test_samples": 12299,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

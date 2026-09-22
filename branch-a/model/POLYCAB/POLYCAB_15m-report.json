@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "POLYCAB",
+  "model": "POLYCAB_15m",
+  "timeframe": "15m",
+  "train_windows": 25490,
+  "test_loss": 0.4806655943393707,
+  "test_accuracy": 0.778516948223114,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.3229044453135184,
+    "NEUTRAL": 0.43233433402873184,
+    "BULLISH": 2.5904471544715446
+  },
+  "confusion_matrix": [
+    [
+      63,
+      256,
+      248
+    ],
+    [
+      58,
+      3592,
+      229
+    ],
+    [
+      69,
+      272,
+      324
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 567,
+      "predicted": 190,
+      "precision": 0.3316,
+      "recall": 0.1111,
+      "f1": 0.1664
+    },
+    "NEUTRAL": {
+      "support": 3879,
+      "predicted": 4120,
+      "precision": 0.8718,
+      "recall": 0.926,
+      "f1": 0.8981
+    },
+    "BULLISH": {
+      "support": 665,
+      "predicted": 801,
+      "precision": 0.4045,
+      "recall": 0.4872,
+      "f1": 0.442
+    }
+  },
+  "balanced_accuracy": 0.5081,
+  "macro_f1": 0.5022,
+  "trivial_macro_f1": 0.2877,
+  "test_samples": 5111,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "HINDALCO",
+  "model": "HINDALCO_5m",
+  "timeframe": "5m",
+  "train_windows": 77871,
+  "test_loss": 0.4325275123119354,
+  "test_accuracy": 0.5626764297485352,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5157007171932544,
+    "NEUTRAL": 0.45920461380603617,
+    "BULLISH": 2.353949396934796
+  },
+  "confusion_matrix": [
+    [
+      838,
+      778,
+      307
+    ],
+    [
+      3752,
+      7423,
+      272
+    ],
+    [
+      931,
+      777,
+      510
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1923,
+      "predicted": 5521,
+      "precision": 0.1518,
+      "recall": 0.4358,
+      "f1": 0.2251
+    },
+    "NEUTRAL": {
+      "support": 11447,
+      "predicted": 8978,
+      "precision": 0.8268,
+      "recall": 0.6485,
+      "f1": 0.7269
+    },
+    "BULLISH": {
+      "support": 2218,
+      "predicted": 1089,
+      "precision": 0.4683,
+      "recall": 0.2299,
+      "f1": 0.3084
+    }
+  },
+  "balanced_accuracy": 0.4381,
+  "macro_f1": 0.4201,
+  "trivial_macro_f1": 0.2823,
+  "test_samples": 15588,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ZYDUSLIFE",
+  "model": "ZYDUSLIFE_3m",
+  "timeframe": "3m",
+  "train_windows": 129790,
+  "test_loss": 0.4691551625728607,
+  "test_accuracy": 0.4513495862483978,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.552559639703424,
+    "NEUTRAL": 0.4527584462700365,
+    "BULLISH": 2.5027960970342087
+  },
+  "confusion_matrix": [
+    [
+      646,
+      960,
+      1660
+    ],
+    [
+      3912,
+      9493,
+      5967
+    ],
+    [
+      658,
+      1092,
+      1583
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3266,
+      "predicted": 5216,
+      "precision": 0.1238,
+      "recall": 0.1978,
+      "f1": 0.1523
+    },
+    "NEUTRAL": {
+      "support": 19372,
+      "predicted": 11545,
+      "precision": 0.8223,
+      "recall": 0.49,
+      "f1": 0.6141
+    },
+    "BULLISH": {
+      "support": 3333,
+      "predicted": 9210,
+      "precision": 0.1719,
+      "recall": 0.4749,
+      "f1": 0.2524
+    }
+  },
+  "balanced_accuracy": 0.3876,
+  "macro_f1": 0.3396,
+  "trivial_macro_f1": 0.2848,
+  "test_samples": 25971,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

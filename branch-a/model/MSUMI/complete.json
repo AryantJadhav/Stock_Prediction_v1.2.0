@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-25T15:45:55.018099+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "6847b34c-758e-41c5-970d-23a594e2205e",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "MSUMI",
+  "timeframes": {
+    "15m": {
+      "model": "MSUMI_15m.keras",
+      "progress": "MSUMI_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "MSUMI_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "MSUMI_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "MSUMI_3m.keras",
+      "progress": "MSUMI_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "MSUMI_45m.keras",
+      "progress": "MSUMI_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "MSUMI_5m.keras",
+      "progress": "MSUMI_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

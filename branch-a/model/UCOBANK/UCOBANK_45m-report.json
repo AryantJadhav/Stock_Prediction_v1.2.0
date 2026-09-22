@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "UCOBANK",
+  "model": "UCOBANK_45m",
+  "timeframe": "45m",
+  "train_windows": 6939,
+  "test_loss": 0.626180112361908,
+  "test_accuracy": 0.6145610213279724,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.613559322033898,
+    "NEUTRAL": 0.4526418786692759,
+    "BULLISH": 2.45021186440678
+  },
+  "confusion_matrix": [
+    [
+      39,
+      165,
+      21
+    ],
+    [
+      101,
+      801,
+      79
+    ],
+    [
+      26,
+      148,
+      21
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 225,
+      "predicted": 166,
+      "precision": 0.2349,
+      "recall": 0.1733,
+      "f1": 0.1995
+    },
+    "NEUTRAL": {
+      "support": 981,
+      "predicted": 1114,
+      "precision": 0.719,
+      "recall": 0.8165,
+      "f1": 0.7647
+    },
+    "BULLISH": {
+      "support": 195,
+      "predicted": 121,
+      "precision": 0.1736,
+      "recall": 0.1077,
+      "f1": 0.1329
+    }
+  },
+  "balanced_accuracy": 0.3658,
+  "macro_f1": 0.3657,
+  "trivial_macro_f1": 0.2746,
+  "test_samples": 1401,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

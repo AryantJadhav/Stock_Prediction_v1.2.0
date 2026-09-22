@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BAJAJFINSV",
+  "model": "BAJAJFINSV_5m",
+  "timeframe": "5m",
+  "train_windows": 77890,
+  "test_loss": 0.44124504923820496,
+  "test_accuracy": 0.5559261441230774,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.5357294006576163,
+    "NEUTRAL": 0.4533971314147341,
+    "BULLISH": 2.499598857546292
+  },
+  "confusion_matrix": [
+    [
+      728,
+      807,
+      543
+    ],
+    [
+      3379,
+      7367,
+      664
+    ],
+    [
+      734,
+      797,
+      573
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2078,
+      "predicted": 4841,
+      "precision": 0.1504,
+      "recall": 0.3503,
+      "f1": 0.2104
+    },
+    "NEUTRAL": {
+      "support": 11410,
+      "predicted": 8971,
+      "precision": 0.8212,
+      "recall": 0.6457,
+      "f1": 0.7229
+    },
+    "BULLISH": {
+      "support": 2104,
+      "predicted": 1780,
+      "precision": 0.3219,
+      "recall": 0.2723,
+      "f1": 0.2951
+    }
+  },
+  "balanced_accuracy": 0.4228,
+  "macro_f1": 0.4095,
+  "trivial_macro_f1": 0.2817,
+  "test_samples": 15592,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

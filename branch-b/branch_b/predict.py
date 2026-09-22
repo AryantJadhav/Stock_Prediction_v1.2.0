@@ -32,12 +32,21 @@ from pytorch_forecasting import TemporalFusionTransformer, TimeSeriesDataSet
 
 from branch_b.config import DailyConfig
 from branch_b.daily import (
-    filter_sufficient_history, prepare_daily_frame
+    DAILY_TARGET, filter_sufficient_history, prepare_daily_frame
 )
 
 MODEL_VERSION = "518-relative-v1"
 FEATURE_VERSION = "v1.2.0"
-REQUIRED_HORIZONS = [1, 2, 5, 10]
+# Horizons in BARS, read from the environment so one code path serves every
+# timeframe. The project rule is 3x the bar period: a 15m model answers "what
+# happens in the next 45 minutes" (3 bars), because a forecast reaching only one
+# bar ahead has expired before ticks are ingested, features computed, the model
+# run and an order placed.
+#
+# Default stays [1, 2, 5, 10] so the existing daily checkpoint and its stored
+# predictions keep their meaning.
+REQUIRED_HORIZONS = [int(h) for h in
+                     os.environ.get("BRANCH_B_HORIZONS", "1,2,5,10").split(",")]
 
 
 def sha256_file(path: Path) -> str:
@@ -193,6 +202,40 @@ def run_production_inference(
     quantiles = list(model.loss.quantiles)
     print(f"[model] Loaded TFT model. Target: {ds_params.get('target')} | Quantiles: {quantiles}")
 
+    # Companies the GroupNormalizer never saw have no centre or scale, so the
+    # model cannot express a value for them. This is NOT the same as having too
+    # little history: a stock that listed after the chronological train/val
+    # boundary has thousands of bars, all of them in validation or test. On the
+    # 15m corpus that was 50 of 529 companies (train ends 2024-06-07), and they
+    # came back as forecasts of exactly Rs.0 -- a number that looks like data.
+    # They are excluded and reported instead.
+    _norm = getattr(ds_params.get("target_normalizer"), "norm_", None)
+    unnormalised: set[str] = set()
+    if isinstance(_norm, dict) and "company_id" in _norm:
+        _codes = set(_norm["company_id"].index)
+        _classes = dict(ds_params["categorical_encoders"]["company_id"].classes_)
+        present = set(prepared["company_id"].astype(str).unique())
+        unnormalised = {c for c in present
+                        if _classes.get(c) is None or _classes[c] not in _codes}
+    if unnormalised:
+        before = len(prepared)
+        prepared = prepared[~prepared["company_id"].astype(str).isin(unnormalised)].copy()
+        print(f"[model] EXCLUDED {len(unnormalised)} companies with no normalizer "
+              f"entry (absent from the training split): {before:,} -> "
+              f"{len(prepared):,} rows. e.g. {sorted(unnormalised)[:6]}", flush=True)
+        # Carried into the same reporting path as INSUFFICIENT_HISTORY, so the
+        # assembler sees an explicit "no forecast" row rather than silence.
+        for company in unnormalised:
+            exclusion_reasons[company] = (
+                "NO_TRAINING_HISTORY: company is absent from the model's training "
+                "split (listed after the chronological train/validation boundary), "
+                "so the target normalizer has no scale for it")
+        excluded_companies = sorted(set(excluded_companies) | unnormalised)
+        if prepared.empty:
+            raise ValueError(
+                "Every company in this corpus is absent from the model's training "
+                "split; there is nothing this checkpoint can forecast.")
+
     # 5. Construct TimeSeriesDataSet
     if start_date is not None:
         lookback = config.max_encoder_length + config.max_prediction_length
@@ -254,8 +297,44 @@ def run_production_inference(
     else:
         regime_lkp = {}
 
-    # Cumulative Daily Quantile Forecasts
-    pred_cum = np.cumsum(pred, axis=1)  # shape (N, 10, Q)
+    # How the horizon axis is read depends on WHAT was forecast.
+    #
+    #   target "close"        -- each step is a PRICE LEVEL. Step h is read
+    #                            directly. A np.cumsum lived here, which is
+    #                            right for returns and wrong for levels: it
+    #                            summed steps 1..h into roughly h times the real
+    #                            price (a 45-min forecast came out at a median
+    #                            of Rs.903 for a Rs.301 stock).
+    #   target "close_return" -- each step is that BAR's return, so the return
+    #                            over h bars is their running sum. Summing
+    #                            simple returns approximates compounding; at
+    #                            intraday magnitudes (~0.001 per bar) the error
+    #                            is far below the model's own.
+    if DAILY_TARGET == "close_return":
+        pred_ret = np.cumsum(pred, axis=1)          # cumulative return, (N,H,Q)
+        pred_level = None                            # derived from the anchor below
+    else:
+        pred_level = pred                            # rupees, (N,H,Q)
+        pred_ret = None
+
+    # Anchor close: the last OBSERVED bar of each window, at fc_tidx. Forecast
+    # prices are divided by it to produce the returns downstream consumers
+    # (assembler, scoring, plots) actually want.
+    close_lkp = (prepared.drop_duplicates(["company_id", "time_idx"])
+                 .set_index(["company_id", "time_idx"])["close"])
+    anchor_close = pd.MultiIndex.from_arrays(
+        [decoded_idx["company_id"].values, decoded_idx["fc_tidx"].values]
+    ).map(close_lkp).to_numpy(dtype="float64")
+    missing_anchor = int(np.isnan(anchor_close).sum())
+    if missing_anchor:
+        print(f"[predict] WARNING: {missing_anchor:,} of {N:,} windows have no "
+              "observed close at their anchor bar; their returns will be NaN.",
+              flush=True)
+    # Guard against a zero/absent anchor turning a finite price into an
+    # infinite return -- NaN is honest, inf silently poisons every downstream
+    # mean and rank.
+    safe_anchor = np.where(
+        np.isfinite(anchor_close) & (anchor_close > 0), anchor_close, np.nan)
 
     # 9. Format Production Output & Compute Isolated Ranks/Percentiles
     print("[format] Formatting multi-horizon output records & computing cross-sectional ranks ...", flush=True)
@@ -265,24 +344,47 @@ def run_production_inference(
         h_idx = h - 1
         h_str = f"h{h}"
 
-        # Extract horizon forecasts
-        q10_arr = pred_cum[:, h_idx, 0]
-        q25_arr = pred_cum[:, h_idx, 1]
-        q50_arr = pred_cum[:, h_idx, 2]
-        q75_arr = pred_cum[:, h_idx, 3]
-        q90_arr = pred_cum[:, h_idx, 4]
-        iqr_arr = q90_arr - q10_arr
+        # Price and return at this horizon, per quantile. Whichever the model
+        # forecast directly is the authoritative one; the other is derived from
+        # it through the anchor close.
+        #
+        # The `relative_return_*` names are kept because the assembler's schema
+        # requires them, but they are SIMPLE returns -- nothing market-relative
+        # is subtracted. Scoring must compare them to a plain forward return.
+        if pred_ret is not None:
+            r10_arr, r25_arr = pred_ret[:, h_idx, 0], pred_ret[:, h_idx, 1]
+            r50_arr, r75_arr = pred_ret[:, h_idx, 2], pred_ret[:, h_idx, 3]
+            r90_arr = pred_ret[:, h_idx, 4]
+            c10_arr, c25_arr = safe_anchor * (1 + r10_arr), safe_anchor * (1 + r25_arr)
+            c50_arr, c75_arr = safe_anchor * (1 + r50_arr), safe_anchor * (1 + r75_arr)
+            c90_arr = safe_anchor * (1 + r90_arr)
+        else:
+            c10_arr, c25_arr = pred_level[:, h_idx, 0], pred_level[:, h_idx, 1]
+            c50_arr, c75_arr = pred_level[:, h_idx, 2], pred_level[:, h_idx, 3]
+            c90_arr = pred_level[:, h_idx, 4]
+            r10_arr = c10_arr / safe_anchor - 1.0
+            r25_arr = c25_arr / safe_anchor - 1.0
+            r50_arr = c50_arr / safe_anchor - 1.0
+            r75_arr = c75_arr / safe_anchor - 1.0
+            r90_arr = c90_arr / safe_anchor - 1.0
+        iqr_arr = r90_arr - r10_arr
 
         df_h = pd.DataFrame({
             "company_id": decoded_idx["company_id"].values,
             "prediction_timestamp": decoded_idx["fc_date"].values,
             "model_version": MODEL_VERSION,
             "horizon": h_str,
-            "relative_return_q10": q10_arr,
-            "relative_return_q25": q25_arr,
-            "relative_return_q50": q50_arr,
-            "relative_return_q75": q75_arr,
-            "relative_return_q90": q90_arr,
+            "anchor_close": safe_anchor,
+            "close_q10": c10_arr,
+            "close_q25": c25_arr,
+            "close_q50": c50_arr,
+            "close_q75": c75_arr,
+            "close_q90": c90_arr,
+            "relative_return_q10": r10_arr,
+            "relative_return_q25": r25_arr,
+            "relative_return_q50": r50_arr,
+            "relative_return_q75": r75_arr,
+            "relative_return_q90": r90_arr,
             "uncertainty_iqr": iqr_arr,
             "fc_tidx": decoded_idx["fc_tidx"].values,
         })
@@ -290,7 +392,13 @@ def run_production_inference(
 
 
         # SECTION 7 MANDATE: Calculate Cross-Sectional Rank & Percentile STRICTLY isolated per (date, horizon)
-        df_h["cross_sectional_rank"] = df_h.groupby("prediction_timestamp")["relative_return_q50"].rank(ascending=False, method="first").astype(int)
+        # Nullable Int64, not int: a window whose anchor close is missing has a
+        # NaN return and therefore no rank. Casting straight to int raised
+        # IntCastingNaNError; ranking such a row anyway would invent an ordering
+        # the model never expressed.
+        df_h["cross_sectional_rank"] = (
+            df_h.groupby("prediction_timestamp")["relative_return_q50"]
+            .rank(ascending=False, method="first").astype("Int64"))
         grp_counts = df_h.groupby("prediction_timestamp")["relative_return_q50"].transform("count")
         df_h["cross_sectional_percentile"] = np.where(grp_counts > 1, (grp_counts - df_h["cross_sectional_rank"]) / (grp_counts - 1), 1.0)
         df_h["sector"] = df_h["company_id"].map(stock_sector)
@@ -332,6 +440,9 @@ def run_production_inference(
              "prediction_timestamp": as_of,
              "model_version": MODEL_VERSION,
              "horizon": f"h{h}",
+             "anchor_close": np.nan,
+             "close_q10": np.nan, "close_q25": np.nan, "close_q50": np.nan,
+             "close_q75": np.nan, "close_q90": np.nan,
              "relative_return_q10": np.nan, "relative_return_q25": np.nan,
              "relative_return_q50": np.nan, "relative_return_q75": np.nan,
              "relative_return_q90": np.nan, "uncertainty_iqr": np.nan,

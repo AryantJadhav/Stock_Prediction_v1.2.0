@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ASTERDM",
+  "model": "ASTERDM_15m",
+  "timeframe": "15m",
+  "train_windows": 17428,
+  "test_loss": 0.393838495016098,
+  "test_accuracy": 0.7328571677207947,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9745690390851682,
+    "NEUTRAL": 0.44016770217709755,
+    "BULLISH": 2.5513102034841166
+  },
+  "confusion_matrix": [
+    [
+      172,
+      136,
+      111
+    ],
+    [
+      273,
+      2310,
+      105
+    ],
+    [
+      181,
+      129,
+      83
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 419,
+      "predicted": 626,
+      "precision": 0.2748,
+      "recall": 0.4105,
+      "f1": 0.3292
+    },
+    "NEUTRAL": {
+      "support": 2688,
+      "predicted": 2575,
+      "precision": 0.8971,
+      "recall": 0.8594,
+      "f1": 0.8778
+    },
+    "BULLISH": {
+      "support": 393,
+      "predicted": 299,
+      "precision": 0.2776,
+      "recall": 0.2112,
+      "f1": 0.2399
+    }
+  },
+  "balanced_accuracy": 0.4937,
+  "macro_f1": 0.4823,
+  "trivial_macro_f1": 0.2896,
+  "test_samples": 3500,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

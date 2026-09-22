@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "RAMCOCEM",
+  "model": "RAMCOCEM_5m",
+  "timeframe": "5m",
+  "train_windows": 69378,
+  "test_loss": 0.4344712495803833,
+  "test_accuracy": 0.5460436344146729,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.665206868733433,
+    "NEUTRAL": 0.44894393539369465,
+    "BULLISH": 2.5167047556861464
+  },
+  "confusion_matrix": [
+    [
+      459,
+      454,
+      769
+    ],
+    [
+      2806,
+      6530,
+      1063
+    ],
+    [
+      628,
+      585,
+      595
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1682,
+      "predicted": 3893,
+      "precision": 0.1179,
+      "recall": 0.2729,
+      "f1": 0.1647
+    },
+    "NEUTRAL": {
+      "support": 10399,
+      "predicted": 7569,
+      "precision": 0.8627,
+      "recall": 0.6279,
+      "f1": 0.7268
+    },
+    "BULLISH": {
+      "support": 1808,
+      "predicted": 2427,
+      "precision": 0.2452,
+      "recall": 0.3291,
+      "f1": 0.281
+    }
+  },
+  "balanced_accuracy": 0.41,
+  "macro_f1": 0.3908,
+  "trivial_macro_f1": 0.2854,
+  "test_samples": 13889,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

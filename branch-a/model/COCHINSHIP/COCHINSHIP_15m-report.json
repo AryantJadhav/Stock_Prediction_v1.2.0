@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "COCHINSHIP",
+  "model": "COCHINSHIP_15m",
+  "timeframe": "15m",
+  "train_windows": 20841,
+  "test_loss": 0.5859993100166321,
+  "test_accuracy": 0.7431851029396057,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.033624454148472,
+    "NEUTRAL": 0.4342417802225278,
+    "BULLISH": 2.7211124167645906
+  },
+  "confusion_matrix": [
+    [
+      187,
+      145,
+      178
+    ],
+    [
+      286,
+      2751,
+      190
+    ],
+    [
+      158,
+      117,
+      170
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 510,
+      "predicted": 631,
+      "precision": 0.2964,
+      "recall": 0.3667,
+      "f1": 0.3278
+    },
+    "NEUTRAL": {
+      "support": 3227,
+      "predicted": 3013,
+      "precision": 0.913,
+      "recall": 0.8525,
+      "f1": 0.8817
+    },
+    "BULLISH": {
+      "support": 445,
+      "predicted": 538,
+      "precision": 0.316,
+      "recall": 0.382,
+      "f1": 0.3459
+    }
+  },
+  "balanced_accuracy": 0.5337,
+  "macro_f1": 0.5185,
+  "trivial_macro_f1": 0.2904,
+  "test_samples": 4182,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

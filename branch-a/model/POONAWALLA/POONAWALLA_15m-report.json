@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "POONAWALLA",
+  "model": "POONAWALLA_15m",
+  "timeframe": "15m",
+  "train_windows": 21132,
+  "test_loss": 0.42253774404525757,
+  "test_accuracy": 0.7219339609146118,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.919187733112308,
+    "NEUTRAL": 0.43735253942630076,
+    "BULLISH": 2.695752009184845
+  },
+  "confusion_matrix": [
+    [
+      264,
+      190,
+      97
+    ],
+    [
+      391,
+      2658,
+      161
+    ],
+    [
+      193,
+      147,
+      139
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 551,
+      "predicted": 848,
+      "precision": 0.3113,
+      "recall": 0.4791,
+      "f1": 0.3774
+    },
+    "NEUTRAL": {
+      "support": 3210,
+      "predicted": 2995,
+      "precision": 0.8875,
+      "recall": 0.828,
+      "f1": 0.8567
+    },
+    "BULLISH": {
+      "support": 479,
+      "predicted": 397,
+      "precision": 0.3501,
+      "recall": 0.2902,
+      "f1": 0.3174
+    }
+  },
+  "balanced_accuracy": 0.5324,
+  "macro_f1": 0.5172,
+  "trivial_macro_f1": 0.2872,
+  "test_samples": 4240,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

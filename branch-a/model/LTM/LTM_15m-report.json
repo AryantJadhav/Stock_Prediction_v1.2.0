@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "LTM",
+  "model": "LTM_15m",
+  "timeframe": "15m",
+  "train_windows": 25664,
+  "test_loss": 0.3452959358692169,
+  "test_accuracy": 0.7314940690994263,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.075005990893841,
+    "NEUTRAL": 0.4314655099947883,
+    "BULLISH": 2.8002182214948173
+  },
+  "confusion_matrix": [
+    [
+      139,
+      145,
+      299
+    ],
+    [
+      426,
+      3315,
+      245
+    ],
+    [
+      138,
+      129,
+      311
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 583,
+      "predicted": 703,
+      "precision": 0.1977,
+      "recall": 0.2384,
+      "f1": 0.2162
+    },
+    "NEUTRAL": {
+      "support": 3986,
+      "predicted": 3589,
+      "precision": 0.9237,
+      "recall": 0.8317,
+      "f1": 0.8752
+    },
+    "BULLISH": {
+      "support": 578,
+      "predicted": 855,
+      "precision": 0.3637,
+      "recall": 0.5381,
+      "f1": 0.4341
+    }
+  },
+  "balanced_accuracy": 0.5361,
+  "macro_f1": 0.5085,
+  "trivial_macro_f1": 0.291,
+  "test_samples": 5147,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

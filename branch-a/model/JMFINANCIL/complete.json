@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-24T10:06:48.194669+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "2ffd6d43-0884-4fb9-8aeb-42f8ce9da5ec",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "JMFINANCIL",
+  "timeframes": {
+    "15m": {
+      "model": "JMFINANCIL_15m.keras",
+      "progress": "JMFINANCIL_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "JMFINANCIL_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "JMFINANCIL_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "JMFINANCIL_3m.keras",
+      "progress": "JMFINANCIL_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "JMFINANCIL_45m.keras",
+      "progress": "JMFINANCIL_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "JMFINANCIL_5m.keras",
+      "progress": "JMFINANCIL_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

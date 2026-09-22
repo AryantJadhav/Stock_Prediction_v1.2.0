@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-26T15:51:59.311762+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "ba084adb-6c30-4699-9b8a-eb6cd629eb23",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "PPLPHARMA",
+  "timeframes": {
+    "15m": {
+      "model": "PPLPHARMA_15m.keras",
+      "progress": "PPLPHARMA_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "PPLPHARMA_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "PPLPHARMA_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "PPLPHARMA_3m.keras",
+      "progress": "PPLPHARMA_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "PPLPHARMA_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "PPLPHARMA_5m.keras",
+      "progress": "PPLPHARMA_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

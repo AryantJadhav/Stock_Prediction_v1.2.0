@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "BANKINDIA",
+  "model": "BANKINDIA_5m",
+  "timeframe": "5m",
+  "train_windows": 77113,
+  "test_loss": 0.46263089776039124,
+  "test_accuracy": 0.5503659844398499,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.665042336270952,
+    "NEUTRAL": 0.44042172837813914,
+    "BULLISH": 2.82310086033315
+  },
+  "confusion_matrix": [
+    [
+      885,
+      615,
+      499
+    ],
+    [
+      3661,
+      6999,
+      638
+    ],
+    [
+      786,
+      742,
+      612
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1999,
+      "predicted": 5332,
+      "precision": 0.166,
+      "recall": 0.4427,
+      "f1": 0.2414
+    },
+    "NEUTRAL": {
+      "support": 11298,
+      "predicted": 8356,
+      "precision": 0.8376,
+      "recall": 0.6195,
+      "f1": 0.7122
+    },
+    "BULLISH": {
+      "support": 2140,
+      "predicted": 1749,
+      "precision": 0.3499,
+      "recall": 0.286,
+      "f1": 0.3147
+    }
+  },
+  "balanced_accuracy": 0.4494,
+  "macro_f1": 0.4228,
+  "trivial_macro_f1": 0.2817,
+  "test_samples": 15437,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

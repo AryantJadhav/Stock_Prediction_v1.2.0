@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "MANKIND",
+  "model": "MANKIND_5m",
+  "timeframe": "5m",
+  "train_windows": 37339,
+  "test_loss": 0.4673185348510742,
+  "test_accuracy": 0.6241143941879272,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.763395500296033,
+    "NEUTRAL": 0.4416882548469901,
+    "BULLISH": 2.6731815578465064
+  },
+  "confusion_matrix": [
+    [
+      138,
+      439,
+      355
+    ],
+    [
+      257,
+      4110,
+      1132
+    ],
+    [
+      121,
+      508,
+      421
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 932,
+      "predicted": 516,
+      "precision": 0.2674,
+      "recall": 0.1481,
+      "f1": 0.1906
+    },
+    "NEUTRAL": {
+      "support": 5499,
+      "predicted": 5057,
+      "precision": 0.8127,
+      "recall": 0.7474,
+      "f1": 0.7787
+    },
+    "BULLISH": {
+      "support": 1050,
+      "predicted": 1908,
+      "precision": 0.2206,
+      "recall": 0.401,
+      "f1": 0.2847
+    }
+  },
+  "balanced_accuracy": 0.4322,
+  "macro_f1": 0.418,
+  "trivial_macro_f1": 0.2824,
+  "test_samples": 7481,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

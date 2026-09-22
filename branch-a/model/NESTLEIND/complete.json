@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-25T20:31:57.688164+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "392e17e3-b43e-4586-8353-794821e1cbf6",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "NESTLEIND",
+  "timeframes": {
+    "15m": {
+      "model": "NESTLEIND_15m.keras",
+      "progress": "NESTLEIND_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "NESTLEIND_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "NESTLEIND_1h.keras",
+      "progress": "NESTLEIND_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "NESTLEIND_3m.keras",
+      "progress": "NESTLEIND_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "NESTLEIND_45m.keras",
+      "progress": "NESTLEIND_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "NESTLEIND_5m.keras",
+      "progress": "NESTLEIND_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CAPLIPOINT",
+  "model": "CAPLIPOINT_5m",
+  "timeframe": "5m",
+  "train_windows": 57618,
+  "test_loss": 0.48774540424346924,
+  "test_accuracy": 0.5993759036064148,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7016458010972006,
+    "NEUTRAL": 0.4396474762504292,
+    "BULLISH": 2.8144783118405625
+  },
+  "confusion_matrix": [
+    [
+      667,
+      499,
+      319
+    ],
+    [
+      2411,
+      5949,
+      234
+    ],
+    [
+      621,
+      538,
+      299
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1485,
+      "predicted": 3699,
+      "precision": 0.1803,
+      "recall": 0.4492,
+      "f1": 0.2573
+    },
+    "NEUTRAL": {
+      "support": 8594,
+      "predicted": 6986,
+      "precision": 0.8516,
+      "recall": 0.6922,
+      "f1": 0.7637
+    },
+    "BULLISH": {
+      "support": 1458,
+      "predicted": 852,
+      "precision": 0.3509,
+      "recall": 0.2051,
+      "f1": 0.2589
+    }
+  },
+  "balanced_accuracy": 0.4488,
+  "macro_f1": 0.4266,
+  "trivial_macro_f1": 0.2846,
+  "test_samples": 11537,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

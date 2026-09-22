@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "AWL",
+  "model": "AWL_15m",
+  "timeframe": "15m",
+  "train_windows": 17775,
+  "test_loss": 0.4476712942123413,
+  "test_accuracy": 0.7475483417510986,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.0091416962925344,
+    "NEUTRAL": 0.4242749731471536,
+    "BULLISH": 3.21835958718088
+  },
+  "confusion_matrix": [
+    [
+      105,
+      146,
+      184
+    ],
+    [
+      112,
+      2413,
+      212
+    ],
+    [
+      67,
+      180,
+      150
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 435,
+      "predicted": 284,
+      "precision": 0.3697,
+      "recall": 0.2414,
+      "f1": 0.2921
+    },
+    "NEUTRAL": {
+      "support": 2737,
+      "predicted": 2739,
+      "precision": 0.881,
+      "recall": 0.8816,
+      "f1": 0.8813
+    },
+    "BULLISH": {
+      "support": 397,
+      "predicted": 546,
+      "precision": 0.2747,
+      "recall": 0.3778,
+      "f1": 0.3181
+    }
+  },
+  "balanced_accuracy": 0.5003,
+  "macro_f1": 0.4972,
+  "trivial_macro_f1": 0.2894,
+  "test_samples": 3569,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

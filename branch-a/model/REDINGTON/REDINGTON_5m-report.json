@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "REDINGTON",
+  "model": "REDINGTON_5m",
+  "timeframe": "5m",
+  "train_windows": 74713,
+  "test_loss": 0.4570237994194031,
+  "test_accuracy": 0.6007622480392456,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8364844343204254,
+    "NEUTRAL": 0.4348354954923495,
+    "BULLISH": 2.8757890685142415
+  },
+  "confusion_matrix": [
+    [
+      648,
+      751,
+      529
+    ],
+    [
+      2399,
+      7854,
+      981
+    ],
+    [
+      647,
+      664,
+      483
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1928,
+      "predicted": 3694,
+      "precision": 0.1754,
+      "recall": 0.3361,
+      "f1": 0.2305
+    },
+    "NEUTRAL": {
+      "support": 11234,
+      "predicted": 9269,
+      "precision": 0.8473,
+      "recall": 0.6991,
+      "f1": 0.7661
+    },
+    "BULLISH": {
+      "support": 1794,
+      "predicted": 1993,
+      "precision": 0.2423,
+      "recall": 0.2692,
+      "f1": 0.2551
+    }
+  },
+  "balanced_accuracy": 0.4348,
+  "macro_f1": 0.4172,
+  "trivial_macro_f1": 0.286,
+  "test_samples": 14956,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

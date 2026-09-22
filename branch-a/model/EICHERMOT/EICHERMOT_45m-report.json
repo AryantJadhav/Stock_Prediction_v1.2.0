@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "EICHERMOT",
+  "model": "EICHERMOT_45m",
+  "timeframe": "45m",
+  "train_windows": 8205,
+  "test_loss": 0.45352596044540405,
+  "test_accuracy": 0.6910520195960999,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.715988083416087,
+    "NEUTRAL": 0.44327390599675853,
+    "BULLISH": 2.6605058365758754
+  },
+  "confusion_matrix": [
+    [
+      77,
+      54,
+      34
+    ],
+    [
+      148,
+      989,
+      123
+    ],
+    [
+      92,
+      60,
+      77
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 165,
+      "predicted": 317,
+      "precision": 0.2429,
+      "recall": 0.4667,
+      "f1": 0.3195
+    },
+    "NEUTRAL": {
+      "support": 1260,
+      "predicted": 1103,
+      "precision": 0.8966,
+      "recall": 0.7849,
+      "f1": 0.8371
+    },
+    "BULLISH": {
+      "support": 229,
+      "predicted": 234,
+      "precision": 0.3291,
+      "recall": 0.3362,
+      "f1": 0.3326
+    }
+  },
+  "balanced_accuracy": 0.5293,
+  "macro_f1": 0.4964,
+  "trivial_macro_f1": 0.2883,
+  "test_samples": 1654,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

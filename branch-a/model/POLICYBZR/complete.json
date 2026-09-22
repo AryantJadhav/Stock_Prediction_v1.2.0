@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-26T13:08:49.150416+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "7f5ca5d6-1069-43de-b924-0ef82000ed8a",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "POLICYBZR",
+  "timeframes": {
+    "15m": {
+      "model": "POLICYBZR_15m.keras",
+      "progress": "POLICYBZR_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "POLICYBZR_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "POLICYBZR_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "POLICYBZR_3m.keras",
+      "progress": "POLICYBZR_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "POLICYBZR_45m.keras",
+      "progress": "POLICYBZR_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "POLICYBZR_5m.keras",
+      "progress": "POLICYBZR_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

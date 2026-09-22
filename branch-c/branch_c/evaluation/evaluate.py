@@ -37,11 +37,22 @@ def evaluate_model(
             targets = batch_dev["target"]
 
             outputs = model(batch_dev)
-            preds = outputs["return_pred"].squeeze(-1).cpu().numpy()
+            # Multi-horizon models emit (batch, n_horizons). This legacy
+            # evaluator is single-horizon by construction, so it scores the
+            # REFERENCE horizon (the last one, 1d) rather than pooling six
+            # different quantities into one correlation. Per-horizon numbers
+            # come from the cross-sectional evaluator, not here.
+            rp = outputs["return_pred"]
+            if rp.dim() > 1 and rp.shape[-1] > 1:
+                rp = rp[..., -1]
+            preds = rp.reshape(-1).cpu().numpy()
             sims = outputs["memory_similarity_score"].squeeze(-1).cpu().numpy()
 
             all_preds.extend(preds)
-            all_actuals.extend(targets.squeeze(-1).cpu().numpy())
+            tg = targets
+            if tg.dim() > 1 and tg.shape[-1] > 1:
+                tg = tg[..., -1]          # same reference horizon as preds
+            all_actuals.extend(tg.reshape(-1).cpu().numpy())
             all_similarity_scores.extend(sims)
 
             if "timestamp" in batch:

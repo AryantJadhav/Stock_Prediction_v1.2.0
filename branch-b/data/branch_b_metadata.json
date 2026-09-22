@@ -1,0 +1,112 @@
+{
+  "model_version": "518-relative-v1",
+  "feature_version": "v1.2.0",
+  "model_path": "models\\tf_1h_ret.ckpt",
+  "data_path": "data\\testsplit_1h.parquet",
+  "output_path": "data\\testsplit_pred_1h.parquet",
+  "model_checksum": "788dff2cc253cec0a7dafb4b1605c48d5827e420cddcffa9a10cf91684e4b498",
+  "dataset_checksum": "e8342cd8b6d639e502723fa4df6ceb775c5defb26b0dc254bbde2abeb61ed496",
+  "inference_timestamp": "2026-09-07T03:39:12.228336+00:00",
+  "inference_duration_seconds": 397.2791781425476,
+  "device_used": "cuda",
+  "eligible_stocks_count": 528,
+  "excluded_stocks_count": 51,
+  "total_stocks_reported": 528,
+  "coverage": {
+    "served": 528,
+    "insufficient_history": 51,
+    "reasons": {
+      "pwl": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "cpplus": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "iks": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "bajajhfl": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "lgeindia": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "atherenerg": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "ntpcgreen": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "jainrec": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "iciciamc": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "sailife": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "premierene": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "tatacap": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "sagility": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "canhlife": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "tennind": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "meesho": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "ablbl": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "hyundai": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "hext": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "jswcement": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "enrin": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "itchotels": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "anthem": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "lenskart": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "aegisvopak": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "tmcv": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "groww": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "nivabupa": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "abdl": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "vmm": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "hdbfs": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "afcons": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "akums": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "urbanco": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "piramalfin": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "olaelec": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "igil": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "emmvee": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "godigit": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "ventive": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "belrise": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "emcure": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "swiggy": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "agarwaleye": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "travelfood": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "waareeener": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "theleela": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "onesource": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "firstcry": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "pinelabs": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it",
+      "acmesolar": "NO_TRAINING_HISTORY: company is absent from the model's training split (listed after the chronological train/validation boundary), so the target normalizer has no scale for it"
+    }
+  },
+  "total_prediction_rows": 185588,
+  "horizons": [
+    "h3"
+  ],
+  "quantiles": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "data_validation": {
+    "status": "PASSED",
+    "validation_timestamp": "2026-09-07T03:32:35.129163+00:00",
+    "total_input_rows": 1242642,
+    "total_input_companies": 528,
+    "date_range": [
+      "2024-11-01 09:00:00",
+      "2026-08-04 15:00:00"
+    ],
+    "issues": [],
+    "warnings": [
+      "1 companies have < 100 days of history and will be excluded"
+    ]
+  },
+  "quantile_validation": {
+    "total_prediction_points": 1901430,
+    "nan_count": 0,
+    "inf_count": 0,
+    "quantile_crossing_count": 10,
+    "quantile_crossing_pct": 0.00013147999137491255,
+    "quantiles_evaluated": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ],
+    "is_valid": true
+  }
+}

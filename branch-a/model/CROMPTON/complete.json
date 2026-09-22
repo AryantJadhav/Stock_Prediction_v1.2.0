@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-17T06:34:36.608565+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "6df78844-2705-476b-9578-0d3baa501463",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "CROMPTON",
+  "timeframes": {
+    "15m": {
+      "model": "CROMPTON_15m.keras",
+      "progress": "CROMPTON_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "CROMPTON_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "CROMPTON_1h.keras",
+      "progress": "CROMPTON_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "CROMPTON_3m.keras",
+      "progress": "CROMPTON_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "CROMPTON_45m.keras",
+      "progress": "CROMPTON_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "CROMPTON_5m.keras",
+      "progress": "CROMPTON_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

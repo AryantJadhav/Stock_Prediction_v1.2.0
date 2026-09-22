@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-20T00:30:58.400121+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "770af5f8-e983-44ea-8fe3-6837aeb77fcf",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "HDFCBANK",
+  "timeframes": {
+    "15m": {
+      "model": "HDFCBANK_15m.keras",
+      "progress": "HDFCBANK_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "HDFCBANK_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "HDFCBANK_1h.keras",
+      "progress": "HDFCBANK_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "HDFCBANK_3m.keras",
+      "progress": "HDFCBANK_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "HDFCBANK_45m.keras",
+      "progress": "HDFCBANK_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "HDFCBANK_5m.keras",
+      "progress": "HDFCBANK_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

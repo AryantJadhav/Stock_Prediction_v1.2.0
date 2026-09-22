@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "AGARWALEYE",
+  "model": "AGARWALEYE_3m",
+  "timeframe": "3m",
+  "train_windows": 16064,
+  "test_loss": 0.48104867339134216,
+  "test_accuracy": 0.6176015138626099,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.837661190602367,
+    "NEUTRAL": 0.43704429208836654,
+    "BULLISH": 2.7816450216450215
+  },
+  "confusion_matrix": [
+    [
+      174,
+      213,
+      13
+    ],
+    [
+      538,
+      1807,
+      110
+    ],
+    [
+      129,
+      231,
+      12
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 400,
+      "predicted": 841,
+      "precision": 0.2069,
+      "recall": 0.435,
+      "f1": 0.2804
+    },
+    "NEUTRAL": {
+      "support": 2455,
+      "predicted": 2251,
+      "precision": 0.8028,
+      "recall": 0.736,
+      "f1": 0.768
+    },
+    "BULLISH": {
+      "support": 372,
+      "predicted": 135,
+      "precision": 0.0889,
+      "recall": 0.0323,
+      "f1": 0.0473
+    }
+  },
+  "balanced_accuracy": 0.4011,
+  "macro_f1": 0.3652,
+  "trivial_macro_f1": 0.288,
+  "test_samples": 3227,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

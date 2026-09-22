@@ -105,7 +105,19 @@ def main() -> None:
                              "omitting it reproduces the previous behaviour exactly.")
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--num-workers", type=int, default=4)
+    parser.add_argument("--window-stride", type=int, default=1,
+                        help="keep every Nth training window; 1 = every bar "
+                             "(original behaviour). Cuts near-duplicate windows "
+                             "that dominate intraday corpora.")
     parser.add_argument("--learning-rate", type=float, default=None)
+    parser.add_argument("--hidden-size", type=int, default=None,
+                        help="TFT width. Defaults to ModelConfig's 48, which is "
+                             "narrow for a 90-bar encoder over ~20 features. On "
+                             "the 45m run the model collapsed to a per-stock "
+                             "constant: 93.6%% of forecast variance was explained "
+                             "by a per-stock mean, and only 6.4%% responded to the "
+                             "input at all. Too little capacity is one of the "
+                             "standard causes of that, so it is worth varying.")
     parser.add_argument("--precision", default=None,
                         help="Defaults to ModelConfig.precision. Never 16-mixed: fp16 overflows "
                              "on raw NSE prices, see config.py.")
@@ -125,7 +137,16 @@ def main() -> None:
         max_epochs=args.epochs, output_dir=args.output.parent,
         **({"learning_rate": args.learning_rate} if args.learning_rate is not None else {}),
         **({"precision": args.precision} if args.precision else {}),
+        **({"hidden_size": args.hidden_size} if args.hidden_size is not None else {}),
     )
+
+    # State the target in the FIRST line of the log. It is env-selected, so a
+    # forgotten BRANCH_B_TARGET silently trains the price target again -- a
+    # mistake worth 14 hours of GPU time, and one that is otherwise invisible
+    # until inference. Printing it makes the run self-documenting.
+    from .daily import DAILY_TARGET, DAILY_TARGET_TRANSFORM
+    print(f"[daily] TARGET = {DAILY_TARGET!r}  (normalizer transformation: "
+          f"{DAILY_TARGET_TRANSFORM!r})", flush=True)
 
     print(f"[daily] reading {args.data}", flush=True)
     corpus = pd.read_parquet(args.data)
@@ -148,8 +169,33 @@ def main() -> None:
 
     loader_kwargs = {"pin_memory": torch.cuda.is_available(),
                      "persistent_workers": model_config.num_workers > 0}
-    train_loader = training.to_dataloader(train=True, batch_size=model_config.batch_size,
-                                          num_workers=model_config.num_workers, **loader_kwargs)
+
+    if args.window_stride > 1:
+        # WINDOW SUBSAMPLING.
+        #
+        # The dataset emits one window per bar, so consecutive windows share
+        # encoder_days - 1 of their bars -- at 90 days that is 98.9% identical.
+        # On daily data the redundancy is affordable; at 3m it is not: 83.8M
+        # rows produce ~49M windows and a measured 14.5 hours PER EPOCH.
+        #
+        # Taking every Nth window keeps the same span of market history and the
+        # same encoder depth, and discards only near-duplicates. This is the
+        # technique Branch C already uses (4 anchors per session).
+        #
+        # It is a real trade: fewer distinct situations are seen. Stride 1
+        # preserves the original behaviour exactly.
+        from torch.utils.data import DataLoader, Subset
+        keep = list(range(0, len(training), args.window_stride))
+        print(f"[daily] window stride {args.window_stride}: "
+              f"{len(training):,} -> {len(keep):,} training windows", flush=True)
+        train_loader = DataLoader(
+            Subset(training, keep), batch_size=model_config.batch_size, shuffle=True,
+            num_workers=model_config.num_workers,
+            collate_fn=training._collate_fn, **loader_kwargs)
+    else:
+        train_loader = training.to_dataloader(
+            train=True, batch_size=model_config.batch_size,
+            num_workers=model_config.num_workers, **loader_kwargs)
     val_loader = validation.to_dataloader(train=False, batch_size=model_config.batch_size * 2,
                                           num_workers=model_config.num_workers, **loader_kwargs)
 

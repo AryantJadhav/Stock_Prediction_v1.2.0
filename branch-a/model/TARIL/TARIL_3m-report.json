@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "TARIL",
+  "model": "TARIL_3m",
+  "timeframe": "3m",
+  "train_windows": 81117,
+  "test_loss": 0.5185226798057556,
+  "test_accuracy": 0.5552133917808533,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.286217792902285,
+    "NEUTRAL": 0.4227485928705441,
+    "BULLISH": 3.0282226453130248
+  },
+  "confusion_matrix": [
+    [
+      817,
+      899,
+      457
+    ],
+    [
+      3474,
+      7798,
+      849
+    ],
+    [
+      741,
+      802,
+      400
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2173,
+      "predicted": 5032,
+      "precision": 0.1624,
+      "recall": 0.376,
+      "f1": 0.2268
+    },
+    "NEUTRAL": {
+      "support": 12121,
+      "predicted": 9499,
+      "precision": 0.8209,
+      "recall": 0.6433,
+      "f1": 0.7214
+    },
+    "BULLISH": {
+      "support": 1943,
+      "predicted": 1706,
+      "precision": 0.2345,
+      "recall": 0.2059,
+      "f1": 0.2192
+    }
+  },
+  "balanced_accuracy": 0.4084,
+  "macro_f1": 0.3891,
+  "trivial_macro_f1": 0.285,
+  "test_samples": 16237,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

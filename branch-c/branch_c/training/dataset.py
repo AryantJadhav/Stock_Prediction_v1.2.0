@@ -10,12 +10,52 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional, Tuple
 
 import bisect
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
 from torch.utils.data import Dataset, DataLoader
 
 from branch_c.config import TIMEFRAMES, SequenceConfig
+
+
+def _raise_fd_limit(headroom: int = 4096) -> None:
+    """Raise the open-file soft limit to cover one memmap pair per timeframe.
+
+    The cache holds 2 arrays x 7 timeframes per stock, so a 528-stock corpus
+    needs ~7,400 descriptors -- well past the usual 1024 soft limit, and the
+    failure (OSError 24) lands mid-epoch inside a DataLoader worker rather than
+    at startup. Raising it here means callers cannot forget to; the soft limit
+    moves up to the hard limit without privileges, and workers inherit it.
+
+    No-op on Windows, which has no RLIMIT_NOFILE.
+    """
+    try:
+        import resource
+    except ImportError:  # Windows
+        return
+    soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+    want = min(hard, max(soft, 65536 + headroom))
+    if want > soft:
+        try:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (want, hard))
+        except (ValueError, OSError):
+            pass  # best effort: a low limit surfaces as OSError 24 with context
+
+
+# Bar durations in nanoseconds. A bar is only usable once start + span has
+# elapsed, because its timestamp marks the START of the period it covers.
+# "1d" spans the whole session, so the current day's daily bar is never
+# admissible at an intraday moment.
+TIMEFRAME_SPAN_NS = {
+    "1m": np.timedelta64(1, "m").astype("timedelta64[ns]"),
+    "3m": np.timedelta64(3, "m").astype("timedelta64[ns]"),
+    "5m": np.timedelta64(5, "m").astype("timedelta64[ns]"),
+    "15m": np.timedelta64(15, "m").astype("timedelta64[ns]"),
+    "45m": np.timedelta64(45, "m").astype("timedelta64[ns]"),
+    "1h": np.timedelta64(60, "m").astype("timedelta64[ns]"),
+    "1d": np.timedelta64(1, "D").astype("timedelta64[ns]"),
+}
 
 
 class LazyMultiTimeframeDataset(Dataset):
@@ -37,16 +77,48 @@ class LazyMultiTimeframeDataset(Dataset):
             sample_indices: List of (stock_id, prediction_timestamp, target, direction_target)
             seq_cfg: Sequence length configuration per timeframe
         """
+        _raise_fd_limit()
         self.stock_data = stock_data
         self.sample_indices = sample_indices
         self.seq_lens = seq_cfg.as_dict()
+        # Opened memmaps are per-process state, never pickled. See __getstate__.
+        self._opened: Dict[str, Dict[str, Tuple[np.ndarray, np.ndarray]]] = {}
+
+    def _arrays(self, stock: str) -> Dict[str, Tuple[np.ndarray, np.ndarray]]:
+        """Return {tf: (timestamps, features)}, opening memmaps on first use.
+
+        Entries may be either arrays (in-memory path) or (ts_path, feat_path)
+        string pairs (cache path). Paths are opened lazily and per process:
+        Windows spawns DataLoader workers, so the dataset is pickled to each
+        one, and pickling open memmaps pushes the whole 22 GB corpus through a
+        pipe -- which fails with OSError 22. Holding paths keeps the pickle
+        tiny and lets every worker map the files itself.
+        """
+        cached = self._opened.get(stock)
+        if cached is not None:
+            return cached
+        entry = self.stock_data[stock]
+        first = next(iter(entry.values()))
+        if isinstance(first[0], (str, Path)):
+            entry = {tf: (np.load(ts, mmap_mode="r"), np.load(ft, mmap_mode="r"))
+                     for tf, (ts, ft) in entry.items()}
+        self._opened[stock] = entry
+        return entry
+
+    def __getstate__(self) -> Dict[str, Any]:
+        state = self.__dict__.copy()
+        state["_opened"] = {}  # handles do not survive the pipe; reopen per worker
+        return state
+
+    def __setstate__(self, state: Dict[str, Any]) -> None:
+        self.__dict__.update(state)
 
     def __len__(self) -> int:
         return len(self.sample_indices)
 
     def __getitem__(self, idx: int) -> Dict[str, torch.Tensor]:
         stock, pred_ts, target_val, dir_class = self.sample_indices[idx]
-        stock_tfs = self.stock_data[stock]
+        stock_tfs = self._arrays(stock)
 
         item: Dict[str, torch.Tensor] = {}
         assessment_parts: List[np.ndarray] = []
@@ -55,9 +127,22 @@ class LazyMultiTimeframeDataset(Dataset):
             target_seq_len = self.seq_lens[tf]
             tf_ts_arr, tf_feats = stock_tfs[tf]
 
-            # Binary search for the latest bar at or before pred_ts
-            # bisect_right returns insertion point
-            end_pos = bisect.bisect_right(tf_ts_arr, pred_ts)
+            # A bar's timestamp is its START (resampled with label="left"), so
+            # a bar stamped 10:00 on the 1h series contains data through 11:00.
+            # Selecting bars stamped <= pred_ts therefore hands the model data
+            # from AFTER the prediction moment -- and for the 1d series that is
+            # the entire current session including its close.
+            #
+            # With daily anchors this was harmless: knowing today's close to
+            # predict five days out is information you genuinely have. With
+            # INTRADAY anchors it is lookahead, and it showed up as a per-date
+            # IC of 0.67 with 100% positive dates -- the model reading the
+            # answer rather than forecasting it.
+            #
+            # So a bar is admissible only once it has CLOSED: start + period
+            # must be <= pred_ts.
+            cutoff = pred_ts - TIMEFRAME_SPAN_NS.get(tf, 0)
+            end_pos = bisect.bisect_right(tf_ts_arr, cutoff)
 
             if end_pos <= 0:
                 # No data available before timestamp, return zeros
@@ -81,9 +166,17 @@ class LazyMultiTimeframeDataset(Dataset):
             np.nan_to_num(np.concatenate(assessment_parts), nan=0.0, posinf=0.0, neginf=0.0)
         ).float()
 
-        clean_target = 0.0 if (np.isnan(target_val) or np.isinf(target_val)) else float(np.clip(target_val, -0.9, 2.0))
-        item["target"] = torch.tensor([clean_target], dtype=torch.float32)
-        item["direction_target"] = torch.tensor(dir_class, dtype=torch.long)
+        # Targets are now a VECTOR -- one forward return per horizon -- with a
+        # mask marking horizons that could not be measured (e.g. a 60-minute
+        # move that would have crossed the session close). The mask is what
+        # stops an unmeasurable horizon being trained on as if it were zero.
+        target_arr = np.atleast_1d(np.asarray(target_val, dtype=np.float32))
+        dir_arr = np.atleast_1d(np.asarray(dir_class)).astype(np.int64)
+        valid = np.isfinite(target_arr) & (dir_arr >= 0)
+        clean = np.where(valid, np.clip(np.nan_to_num(target_arr), -0.9, 2.0), 0.0)
+        item["target"] = torch.from_numpy(clean.astype(np.float32))
+        item["direction_target"] = torch.from_numpy(np.where(valid, dir_arr, 0))
+        item["target_mask"] = torch.from_numpy(valid.astype(np.float32))
         item["timestamp"] = str(pred_ts)
         item["stock_id"] = str(stock)
 

@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "RECLTD",
+  "model": "RECLTD_45m",
+  "timeframe": "45m",
+  "train_windows": 8165,
+  "test_loss": 0.4394281804561615,
+  "test_accuracy": 0.6848816275596619,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.668300653594771,
+    "NEUTRAL": 0.45819304152637486,
+    "BULLISH": 2.2586445366528354
+  },
+  "confusion_matrix": [
+    [
+      95,
+      89,
+      84
+    ],
+    [
+      136,
+      947,
+      97
+    ],
+    [
+      60,
+      53,
+      86
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 268,
+      "predicted": 291,
+      "precision": 0.3265,
+      "recall": 0.3545,
+      "f1": 0.3399
+    },
+    "NEUTRAL": {
+      "support": 1180,
+      "predicted": 1089,
+      "precision": 0.8696,
+      "recall": 0.8025,
+      "f1": 0.8347
+    },
+    "BULLISH": {
+      "support": 199,
+      "predicted": 267,
+      "precision": 0.3221,
+      "recall": 0.4322,
+      "f1": 0.3691
+    }
+  },
+  "balanced_accuracy": 0.5297,
+  "macro_f1": 0.5146,
+  "trivial_macro_f1": 0.2783,
+  "test_samples": 1647,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

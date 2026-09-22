@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CASTROLIND",
+  "model": "CASTROLIND_45m",
+  "timeframe": "45m",
+  "train_windows": 6953,
+  "test_loss": 0.9794586896896362,
+  "test_accuracy": 0.5840455889701843,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.701243201243201,
+    "NEUTRAL": 0.4450204813108039,
+    "BULLISH": 2.6129274708756105
+  },
+  "confusion_matrix": [
+    [
+      65,
+      65,
+      70
+    ],
+    [
+      165,
+      685,
+      182
+    ],
+    [
+      38,
+      64,
+      70
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 200,
+      "predicted": 268,
+      "precision": 0.2425,
+      "recall": 0.325,
+      "f1": 0.2778
+    },
+    "NEUTRAL": {
+      "support": 1032,
+      "predicted": 814,
+      "precision": 0.8415,
+      "recall": 0.6638,
+      "f1": 0.7421
+    },
+    "BULLISH": {
+      "support": 172,
+      "predicted": 322,
+      "precision": 0.2174,
+      "recall": 0.407,
+      "f1": 0.2834
+    }
+  },
+  "balanced_accuracy": 0.4653,
+  "macro_f1": 0.4344,
+  "trivial_macro_f1": 0.2824,
+  "test_samples": 1404,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

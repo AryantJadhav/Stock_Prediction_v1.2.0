@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "PAYTM",
+  "model": "PAYTM_45m",
+  "timeframe": "45m",
+  "train_windows": 5948,
+  "test_loss": 0.5716244578361511,
+  "test_accuracy": 0.727348268032074,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.877600387034349,
+    "NEUTRAL": 0.4420661464139725,
+    "BULLISH": 2.561584840654608
+  },
+  "confusion_matrix": [
+    [
+      31,
+      137,
+      7
+    ],
+    [
+      49,
+      841,
+      6
+    ],
+    [
+      20,
+      109,
+      3
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 175,
+      "predicted": 100,
+      "precision": 0.31,
+      "recall": 0.1771,
+      "f1": 0.2255
+    },
+    "NEUTRAL": {
+      "support": 896,
+      "predicted": 1087,
+      "precision": 0.7737,
+      "recall": 0.9386,
+      "f1": 0.8482
+    },
+    "BULLISH": {
+      "support": 132,
+      "predicted": 16,
+      "precision": 0.1875,
+      "recall": 0.0227,
+      "f1": 0.0405
+    }
+  },
+  "balanced_accuracy": 0.3795,
+  "macro_f1": 0.3714,
+  "trivial_macro_f1": 0.2846,
+  "test_samples": 1203,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

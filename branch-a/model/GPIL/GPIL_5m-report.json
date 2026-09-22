@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "GPIL",
+  "model": "GPIL_5m",
+  "timeframe": "5m",
+  "train_windows": 60045,
+  "test_loss": 0.47812607884407043,
+  "test_accuracy": 0.5755634903907776,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.828575466365178,
+    "NEUTRAL": 0.44100473724798944,
+    "BULLISH": 2.6391086497890295
+  },
+  "confusion_matrix": [
+    [
+      506,
+      577,
+      412
+    ],
+    [
+      1460,
+      6017,
+      1454
+    ],
+    [
+      505,
+      695,
+      397
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 1495,
+      "predicted": 2471,
+      "precision": 0.2048,
+      "recall": 0.3385,
+      "f1": 0.2552
+    },
+    "NEUTRAL": {
+      "support": 8931,
+      "predicted": 7289,
+      "precision": 0.8255,
+      "recall": 0.6737,
+      "f1": 0.7419
+    },
+    "BULLISH": {
+      "support": 1597,
+      "predicted": 2263,
+      "precision": 0.1754,
+      "recall": 0.2486,
+      "f1": 0.2057
+    }
+  },
+  "balanced_accuracy": 0.4203,
+  "macro_f1": 0.4009,
+  "trivial_macro_f1": 0.2841,
+  "test_samples": 12023,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

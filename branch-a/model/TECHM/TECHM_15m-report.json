@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "TECHM",
+  "model": "TECHM_15m",
+  "timeframe": "15m",
+  "train_windows": 25888,
+  "test_loss": 0.42825713753700256,
+  "test_accuracy": 0.7767289280891418,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8860646599777033,
+    "NEUTRAL": 0.43759296822177146,
+    "BULLISH": 2.7153345919865743
+  },
+  "confusion_matrix": [
+    [
+      170,
+      289,
+      204
+    ],
+    [
+      124,
+      3685,
+      126
+    ],
+    [
+      143,
+      273,
+      177
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 663,
+      "predicted": 437,
+      "precision": 0.389,
+      "recall": 0.2564,
+      "f1": 0.3091
+    },
+    "NEUTRAL": {
+      "support": 3935,
+      "predicted": 4247,
+      "precision": 0.8677,
+      "recall": 0.9365,
+      "f1": 0.9008
+    },
+    "BULLISH": {
+      "support": 593,
+      "predicted": 507,
+      "precision": 0.3491,
+      "recall": 0.2985,
+      "f1": 0.3218
+    }
+  },
+  "balanced_accuracy": 0.4971,
+  "macro_f1": 0.5106,
+  "trivial_macro_f1": 0.2875,
+  "test_samples": 5191,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

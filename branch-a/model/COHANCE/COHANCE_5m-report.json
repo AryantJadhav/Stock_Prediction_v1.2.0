@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "COHANCE",
+  "model": "COHANCE_5m",
+  "timeframe": "5m",
+  "train_windows": 73023,
+  "test_loss": 0.4478256404399872,
+  "test_accuracy": 0.6333287954330444,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9126480794543497,
+    "NEUTRAL": 0.43785864618373477,
+    "BULLISH": 2.6822038567493114
+  },
+  "confusion_matrix": [
+    [
+      917,
+      888,
+      198
+    ],
+    [
+      1796,
+      8123,
+      993
+    ],
+    [
+      722,
+      763,
+      218
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2003,
+      "predicted": 3435,
+      "precision": 0.267,
+      "recall": 0.4578,
+      "f1": 0.3373
+    },
+    "NEUTRAL": {
+      "support": 10912,
+      "predicted": 9774,
+      "precision": 0.8311,
+      "recall": 0.7444,
+      "f1": 0.7854
+    },
+    "BULLISH": {
+      "support": 1703,
+      "predicted": 1409,
+      "precision": 0.1547,
+      "recall": 0.128,
+      "f1": 0.1401
+    }
+  },
+  "balanced_accuracy": 0.4434,
+  "macro_f1": 0.4209,
+  "trivial_macro_f1": 0.2849,
+  "test_samples": 14618,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-18T20:04:46.036137+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "09f01371-9987-4833-b912-b85070315054",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "EMAMILTD",
+  "timeframes": {
+    "15m": {
+      "model": "EMAMILTD_15m.keras",
+      "progress": "EMAMILTD_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "EMAMILTD_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "EMAMILTD_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "EMAMILTD_3m.keras",
+      "progress": "EMAMILTD_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "EMAMILTD_45m.keras",
+      "progress": "EMAMILTD_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "EMAMILTD_5m.keras",
+      "progress": "EMAMILTD_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

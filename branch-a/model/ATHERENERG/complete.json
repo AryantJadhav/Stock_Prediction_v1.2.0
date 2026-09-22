@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-15T11:49:48.793443+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "963004e8-d047-4b72-bd7b-ff861021b96e",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "ATHERENERG",
+  "timeframes": {
+    "15m": {
+      "model": null,
+      "progress": "ATHERENERG_15m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1d": {
+      "model": null,
+      "progress": "ATHERENERG_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "ATHERENERG_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "ATHERENERG_3m.keras",
+      "progress": "ATHERENERG_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "ATHERENERG_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "ATHERENERG_5m.keras",
+      "progress": "ATHERENERG_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

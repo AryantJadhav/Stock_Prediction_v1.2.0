@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CREDITACC",
+  "model": "CREDITACC_15m",
+  "timeframe": "15m",
+  "train_windows": 18825,
+  "test_loss": 0.4136508107185364,
+  "test_accuracy": 0.7300873398780823,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.7282608695652173,
+    "NEUTRAL": 0.4377397976979421,
+    "BULLISH": 2.865296803652968
+  },
+  "confusion_matrix": [
+    [
+      229,
+      193,
+      50
+    ],
+    [
+      321,
+      2443,
+      83
+    ],
+    [
+      193,
+      180,
+      87
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 472,
+      "predicted": 743,
+      "precision": 0.3082,
+      "recall": 0.4852,
+      "f1": 0.377
+    },
+    "NEUTRAL": {
+      "support": 2847,
+      "predicted": 2816,
+      "precision": 0.8675,
+      "recall": 0.8581,
+      "f1": 0.8628
+    },
+    "BULLISH": {
+      "support": 460,
+      "predicted": 220,
+      "precision": 0.3955,
+      "recall": 0.1891,
+      "f1": 0.2559
+    }
+  },
+  "balanced_accuracy": 0.5108,
+  "macro_f1": 0.4986,
+  "trivial_macro_f1": 0.2864,
+  "test_samples": 3779,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

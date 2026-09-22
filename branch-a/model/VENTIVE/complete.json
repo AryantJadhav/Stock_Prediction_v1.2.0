@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-09-01T13:15:20.511302+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "963db716-1127-4d59-b64f-0bcc5abe744a",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "VENTIVE",
+  "timeframes": {
+    "15m": {
+      "model": null,
+      "progress": "VENTIVE_15m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1d": {
+      "model": null,
+      "progress": "VENTIVE_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "VENTIVE_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "VENTIVE_3m.keras",
+      "progress": "VENTIVE_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "VENTIVE_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "VENTIVE_5m.keras",
+      "progress": "VENTIVE_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

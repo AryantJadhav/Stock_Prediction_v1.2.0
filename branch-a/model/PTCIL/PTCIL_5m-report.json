@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "PTCIL",
+  "model": "PTCIL_5m",
+  "timeframe": "5m",
+  "train_windows": 14220,
+  "test_loss": 0.5821108818054199,
+  "test_accuracy": 0.6419320702552795,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.540192926045016,
+    "NEUTRAL": 0.4552876764960138,
+    "BULLISH": 2.4395265054040145
+  },
+  "confusion_matrix": [
+    [
+      174,
+      198,
+      56
+    ],
+    [
+      288,
+      1572,
+      163
+    ],
+    [
+      130,
+      188,
+      88
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 428,
+      "predicted": 592,
+      "precision": 0.2939,
+      "recall": 0.4065,
+      "f1": 0.3412
+    },
+    "NEUTRAL": {
+      "support": 2023,
+      "predicted": 1958,
+      "precision": 0.8029,
+      "recall": 0.7771,
+      "f1": 0.7898
+    },
+    "BULLISH": {
+      "support": 406,
+      "predicted": 307,
+      "precision": 0.2866,
+      "recall": 0.2167,
+      "f1": 0.2468
+    }
+  },
+  "balanced_accuracy": 0.4668,
+  "macro_f1": 0.4593,
+  "trivial_macro_f1": 0.2764,
+  "test_samples": 2857,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

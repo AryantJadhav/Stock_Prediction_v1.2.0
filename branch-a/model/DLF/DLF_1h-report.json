@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "DLF",
+  "model": "DLF_1h",
+  "timeframe": "1h",
+  "train_windows": 6122,
+  "test_loss": 0.5020490288734436,
+  "test_accuracy": 0.6033925414085388,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.6331182795698926,
+    "NEUTRAL": 0.4564228733318422,
+    "BULLISH": 2.3295281582952816
+  },
+  "confusion_matrix": [
+    [
+      47,
+      61,
+      102
+    ],
+    [
+      100,
+      644,
+      150
+    ],
+    [
+      22,
+      56,
+      56
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 210,
+      "predicted": 169,
+      "precision": 0.2781,
+      "recall": 0.2238,
+      "f1": 0.248
+    },
+    "NEUTRAL": {
+      "support": 894,
+      "predicted": 761,
+      "precision": 0.8463,
+      "recall": 0.7204,
+      "f1": 0.7782
+    },
+    "BULLISH": {
+      "support": 134,
+      "predicted": 308,
+      "precision": 0.1818,
+      "recall": 0.4179,
+      "f1": 0.2534
+    }
+  },
+  "balanced_accuracy": 0.454,
+  "macro_f1": 0.4265,
+  "trivial_macro_f1": 0.2795,
+  "test_samples": 1238,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

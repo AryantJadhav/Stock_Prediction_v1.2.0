@@ -18,7 +18,7 @@ import pandas as pd
 import tensorflow as tf
 
 from .features import direction_label, gaf_channels
-from .tfrecord_builder import ShardedWriter, load_ohlcv, raw_window_hash, resample_ohlcv, split_for_index
+from .tfrecord_builder import ShardedWriter, load_ohlcv, purged_split, raw_window_hash, resample_ohlcv
 
 MAX_INDEX_MEMBERSHIPS = 12
 
@@ -103,7 +103,7 @@ def write_timeframe(frame: pd.DataFrame, symbol: str, context: CompanyContext, t
     closes = bars["close"].to_numpy(dtype=np.float64)
     timestamps = pd.to_datetime(bars["timestamp"])
     seen: set[bytes] = set()
-    written = duplicates = 0
+    written = duplicates = purged = 0
     final_start = len(bars) - window_size - horizon_bars
     for start in range(final_start + 1):
         end = start + window_size
@@ -112,6 +112,16 @@ def write_timeframe(frame: pd.DataFrame, symbol: str, context: CompanyContext, t
             duplicates += 1
             continue
         seen.add(window_hash)
+
+        # Purged split: a window whose input bars or label bar reach past its
+        # split's boundary is DROPPED, not assigned. Without this the last
+        # (window_size + horizon) windows of each split are labelled from the
+        # next split's bars and every metric is optimistic by an unknown amount.
+        split = purged_split(start, final_start + 1, window_size, horizon_bars)
+        if split is None:
+            purged += 1
+            continue
+
         window_end = timestamps.iloc[end - 1]
         image = gaf_channels(closes[start:end]).astype(np.float16)
         example = tf.train.Example(features=tf.train.Features(feature={
@@ -123,11 +133,12 @@ def write_timeframe(frame: pd.DataFrame, symbol: str, context: CompanyContext, t
             "market_cap_bucket": ints_feature([context.market_cap_bucket]), "index_ids": ints_feature(context.index_ids_on(window_end)),
             "window_end_unix": ints_feature([int(window_end.timestamp())]),
         }))
-        writers[split_for_index(start, final_start + 1)].write(example.SerializeToString())
+        writers[split].write(example.SerializeToString())
         written += 1
     for writer in writers.values():
         writer.close()
-    return {"symbol": symbol, "timeframe": timeframe, "written": written, "duplicates": duplicates}
+    return {"symbol": symbol, "timeframe": timeframe, "written": written,
+            "duplicates": duplicates, "purged": purged}
 
 
 def main() -> None:

@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-18T18:27:49.846238+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "a760f394-a7ec-4e33-bc8c-bd0760b30b35",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "EIHOTEL",
+  "timeframes": {
+    "15m": {
+      "model": "EIHOTEL_15m.keras",
+      "progress": "EIHOTEL_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "EIHOTEL_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "EIHOTEL_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "EIHOTEL_3m.keras",
+      "progress": "EIHOTEL_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "EIHOTEL_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "EIHOTEL_5m.keras",
+      "progress": "EIHOTEL_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

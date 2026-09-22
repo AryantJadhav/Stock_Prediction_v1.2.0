@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "GRASIM",
+  "model": "GRASIM_5m",
+  "timeframe": "5m",
+  "train_windows": 77840,
+  "test_loss": 0.42872485518455505,
+  "test_accuracy": 0.5732254981994629,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.578935162177385,
+    "NEUTRAL": 0.45692817939009717,
+    "BULLISH": 2.3600751925292585
+  },
+  "confusion_matrix": [
+    [
+      742,
+      755,
+      569
+    ],
+    [
+      3202,
+      7631,
+      709
+    ],
+    [
+      672,
+      743,
+      559
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2066,
+      "predicted": 4616,
+      "precision": 0.1607,
+      "recall": 0.3591,
+      "f1": 0.2221
+    },
+    "NEUTRAL": {
+      "support": 11542,
+      "predicted": 9129,
+      "precision": 0.8359,
+      "recall": 0.6612,
+      "f1": 0.7383
+    },
+    "BULLISH": {
+      "support": 1974,
+      "predicted": 1837,
+      "precision": 0.3043,
+      "recall": 0.2832,
+      "f1": 0.2934
+    }
+  },
+  "balanced_accuracy": 0.4345,
+  "macro_f1": 0.4179,
+  "trivial_macro_f1": 0.2837,
+  "test_samples": 15582,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

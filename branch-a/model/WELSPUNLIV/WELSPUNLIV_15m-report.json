@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "WELSPUNLIV",
+  "model": "WELSPUNLIV_15m",
+  "timeframe": "15m",
+  "train_windows": 21693,
+  "test_loss": 0.44628509879112244,
+  "test_accuracy": 0.6394761204719543,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.57514245014245,
+    "NEUTRAL": 0.45515201107824005,
+    "BULLISH": 2.4119412941961307
+  },
+  "confusion_matrix": [
+    [
+      141,
+      229,
+      235
+    ],
+    [
+      518,
+      2415,
+      292
+    ],
+    [
+      108,
+      187,
+      227
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 605,
+      "predicted": 767,
+      "precision": 0.1838,
+      "recall": 0.2331,
+      "f1": 0.2055
+    },
+    "NEUTRAL": {
+      "support": 3225,
+      "predicted": 2831,
+      "precision": 0.8531,
+      "recall": 0.7488,
+      "f1": 0.7976
+    },
+    "BULLISH": {
+      "support": 522,
+      "predicted": 754,
+      "precision": 0.3011,
+      "recall": 0.4349,
+      "f1": 0.3558
+    }
+  },
+  "balanced_accuracy": 0.4723,
+  "macro_f1": 0.453,
+  "trivial_macro_f1": 0.2838,
+  "test_samples": 4352,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

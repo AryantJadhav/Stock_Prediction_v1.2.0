@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CHOLAHLDNG",
+  "model": "CHOLAHLDNG_3m",
+  "timeframe": "3m",
+  "train_windows": 86596,
+  "test_loss": 0.47827401757240295,
+  "test_accuracy": 0.5834872126579285,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.8388408077629164,
+    "NEUTRAL": 0.4368901669946017,
+    "BULLISH": 2.786767072150351
+  },
+  "confusion_matrix": [
+    [
+      753,
+      1042,
+      375
+    ],
+    [
+      3428,
+      9081,
+      404
+    ],
+    [
+      877,
+      1093,
+      279
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 2170,
+      "predicted": 5058,
+      "precision": 0.1489,
+      "recall": 0.347,
+      "f1": 0.2084
+    },
+    "NEUTRAL": {
+      "support": 12913,
+      "predicted": 11216,
+      "precision": 0.8096,
+      "recall": 0.7032,
+      "f1": 0.7527
+    },
+    "BULLISH": {
+      "support": 2249,
+      "predicted": 1058,
+      "precision": 0.2637,
+      "recall": 0.1241,
+      "f1": 0.1687
+    }
+  },
+  "balanced_accuracy": 0.3914,
+  "macro_f1": 0.3766,
+  "trivial_macro_f1": 0.2846,
+  "test_samples": 17332,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

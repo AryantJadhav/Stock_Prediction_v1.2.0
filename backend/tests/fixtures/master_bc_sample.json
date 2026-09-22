@@ -1,0 +1,71 @@
+{
+ "status": 200,
+ "message": "master",
+ "timestamp": "2026-08-06T18:45:16+05:30",
+ "data": [
+  {
+   "lotSize": 0,
+   "multiplier": 0,
+   "companyName": "HOUSING AND URBAN DEVELOPMENT CORPORATION LTD TAX FREE, SECURED, REDEEMABLE, NON-CONVERTIBLE DEBENTURES \u00fb SERIES II: 7.51% PER ANNUM (FOR CATEGORY I, II & III) & 8.01% PER ANNUM (FOR CATEGORY IV)",
+   "strike": 0,
+   "industry": "NA",
+   "tickSize": 0.01,
+   "instType": "N5",
+   "optionType": "",
+   "indices": "0",
+   "groupName": "NA",
+   "scripCode": 90249,
+   "expiry": null,
+   "tradingSymbol": "HUDCON5",
+   "isinCode": "INE031A07865"
+  },
+  {
+   "lotSize": 0,
+   "multiplier": 0,
+   "companyName": "RELIANCE INDUSTRIES LTD",
+   "strike": 0,
+   "industry": "Refineries",
+   "tickSize": 0.05,
+   "instType": "EQ",
+   "optionType": "",
+   "indices": "999901,999902,999903,999904,999915,999925,999926,999927,999928,999929,999931,999937,999940,999943,999948,999964",
+   "groupName": "NA",
+   "scripCode": 500325,
+   "expiry": null,
+   "tradingSymbol": "RELIANCE",
+   "isinCode": "INE002A01018"
+  },
+  {
+   "lotSize": 0,
+   "multiplier": 0,
+   "companyName": "MAHINDRA & MAHINDRA LTD",
+   "strike": 0,
+   "industry": "Auto - Cars & Jeeps",
+   "tickSize": 0.05,
+   "instType": "EQ",
+   "optionType": "",
+   "indices": "999901,999902,999903,999904,999913,999926,999927,999928,999929,999931,999937,999943,999948,999964",
+   "groupName": "NA",
+   "scripCode": 500520,
+   "expiry": null,
+   "tradingSymbol": "M&M",
+   "isinCode": "INE101A01026"
+  },
+  {
+   "lotSize": 0,
+   "multiplier": 0,
+   "companyName": "TATA CONSULTANCY SERV LT",
+   "strike": 0,
+   "industry": "IT Consulting & Software",
+   "tickSize": 0.05,
+   "instType": "EQ",
+   "optionType": "",
+   "indices": "999901,999902,999903,999904,999905,999911,999925,999926,999927,999928,999929,999931,999937,999943,999948,999964",
+   "groupName": "NA",
+   "scripCode": 532540,
+   "expiry": null,
+   "tradingSymbol": "TCS",
+   "isinCode": "INE467B01029"
+  }
+ ]
+}

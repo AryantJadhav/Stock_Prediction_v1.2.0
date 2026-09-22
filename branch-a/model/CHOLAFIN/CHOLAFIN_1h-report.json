@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CHOLAFIN",
+  "model": "CHOLAFIN_1h",
+  "timeframe": "1h",
+  "train_windows": 6107,
+  "test_loss": 0.6258775591850281,
+  "test_accuracy": 0.5700404644012451,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.65406345067362,
+    "NEUTRAL": 0.45459282417746016,
+    "BULLISH": 2.3615622583139984
+  },
+  "confusion_matrix": [
+    [
+      63,
+      44,
+      76
+    ],
+    [
+      177,
+      565,
+      152
+    ],
+    [
+      47,
+      35,
+      76
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 183,
+      "predicted": 287,
+      "precision": 0.2195,
+      "recall": 0.3443,
+      "f1": 0.2681
+    },
+    "NEUTRAL": {
+      "support": 894,
+      "predicted": 644,
+      "precision": 0.8773,
+      "recall": 0.632,
+      "f1": 0.7347
+    },
+    "BULLISH": {
+      "support": 158,
+      "predicted": 304,
+      "precision": 0.25,
+      "recall": 0.481,
+      "f1": 0.329
+    }
+  },
+  "balanced_accuracy": 0.4858,
+  "macro_f1": 0.4439,
+  "trivial_macro_f1": 0.2799,
+  "test_samples": 1235,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

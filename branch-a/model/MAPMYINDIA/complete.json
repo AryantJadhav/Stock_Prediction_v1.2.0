@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-25T07:26:56.109866+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "0183ae84-ba98-4e59-bfb1-77668addce4f",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "MAPMYINDIA",
+  "timeframes": {
+    "15m": {
+      "model": "MAPMYINDIA_15m.keras",
+      "progress": "MAPMYINDIA_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "MAPMYINDIA_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "MAPMYINDIA_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "MAPMYINDIA_3m.keras",
+      "progress": "MAPMYINDIA_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "MAPMYINDIA_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "MAPMYINDIA_5m.keras",
+      "progress": "MAPMYINDIA_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

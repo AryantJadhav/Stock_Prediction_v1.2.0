@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-15T09:42:59.866966+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "ab4569cf-6939-4ee2-98db-890299d1a08f",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "ASIANPAINT",
+  "timeframes": {
+    "15m": {
+      "model": "ASIANPAINT_15m.keras",
+      "progress": "ASIANPAINT_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "ASIANPAINT_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": "ASIANPAINT_1h.keras",
+      "progress": "ASIANPAINT_1h.progress.json",
+      "status": "complete"
+    },
+    "3m": {
+      "model": "ASIANPAINT_3m.keras",
+      "progress": "ASIANPAINT_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "ASIANPAINT_45m.keras",
+      "progress": "ASIANPAINT_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "ASIANPAINT_5m.keras",
+      "progress": "ASIANPAINT_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

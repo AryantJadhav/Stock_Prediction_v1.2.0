@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-25T16:52:40.280908+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "74ed70fe-ffef-463e-80a0-ae765043e3ad",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "NATCOPHARM",
+  "timeframes": {
+    "15m": {
+      "model": "NATCOPHARM_15m.keras",
+      "progress": "NATCOPHARM_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "NATCOPHARM_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "NATCOPHARM_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "NATCOPHARM_3m.keras",
+      "progress": "NATCOPHARM_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "NATCOPHARM_45m.keras",
+      "progress": "NATCOPHARM_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "NATCOPHARM_5m.keras",
+      "progress": "NATCOPHARM_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

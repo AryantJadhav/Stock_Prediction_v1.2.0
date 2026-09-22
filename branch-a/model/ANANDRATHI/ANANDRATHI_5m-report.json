@@ -1,0 +1,65 @@
+{
+  "experiment": "full",
+  "symbol": "ANANDRATHI",
+  "model": "ANANDRATHI_5m",
+  "timeframe": "5m",
+  "train_windows": 35009,
+  "test_loss": 0.48211386799812317,
+  "test_accuracy": 0.6792587041854858,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9057934926958833,
+    "NEUTRAL": 0.44036477987421385,
+    "BULLISH": 2.5972995029304844
+  },
+  "confusion_matrix": [
+    [
+      171,
+      537,
+      169
+    ],
+    [
+      542,
+      4417,
+      267
+    ],
+    [
+      190,
+      545,
+      177
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 877,
+      "predicted": 903,
+      "precision": 0.1894,
+      "recall": 0.195,
+      "f1": 0.1921
+    },
+    "NEUTRAL": {
+      "support": 5226,
+      "predicted": 5499,
+      "precision": 0.8032,
+      "recall": 0.8452,
+      "f1": 0.8237
+    },
+    "BULLISH": {
+      "support": 912,
+      "predicted": 613,
+      "precision": 0.2887,
+      "recall": 0.1941,
+      "f1": 0.2321
+    }
+  },
+  "balanced_accuracy": 0.4114,
+  "macro_f1": 0.416,
+  "trivial_macro_f1": 0.2846,
+  "test_samples": 7015,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

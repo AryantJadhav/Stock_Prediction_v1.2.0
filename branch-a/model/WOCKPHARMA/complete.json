@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-09-01T17:45:52.580284+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "0889eaf5-0f5c-4a3e-8fcf-994104655eca",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "WOCKPHARMA",
+  "timeframes": {
+    "15m": {
+      "model": "WOCKPHARMA_15m.keras",
+      "progress": "WOCKPHARMA_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "WOCKPHARMA_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "WOCKPHARMA_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "WOCKPHARMA_3m.keras",
+      "progress": "WOCKPHARMA_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": "WOCKPHARMA_45m.keras",
+      "progress": "WOCKPHARMA_45m.progress.json",
+      "status": "complete"
+    },
+    "5m": {
+      "model": "WOCKPHARMA_5m.keras",
+      "progress": "WOCKPHARMA_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

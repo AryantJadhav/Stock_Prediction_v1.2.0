@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "PCBL",
+  "model": "PCBL_45m",
+  "timeframe": "45m",
+  "train_windows": 6394,
+  "test_loss": 0.5532995462417603,
+  "test_accuracy": 0.6292569637298584,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.9037238873751137,
+    "NEUTRAL": 0.4460722757081066,
+    "BULLISH": 2.416477702191988
+  },
+  "confusion_matrix": [
+    [
+      25,
+      81,
+      75
+    ],
+    [
+      54,
+      719,
+      172
+    ],
+    [
+      30,
+      67,
+      69
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 181,
+      "predicted": 109,
+      "precision": 0.2294,
+      "recall": 0.1381,
+      "f1": 0.1724
+    },
+    "NEUTRAL": {
+      "support": 945,
+      "predicted": 867,
+      "precision": 0.8293,
+      "recall": 0.7608,
+      "f1": 0.7936
+    },
+    "BULLISH": {
+      "support": 166,
+      "predicted": 316,
+      "precision": 0.2184,
+      "recall": 0.4157,
+      "f1": 0.2863
+    }
+  },
+  "balanced_accuracy": 0.4382,
+  "macro_f1": 0.4174,
+  "trivial_macro_f1": 0.2816,
+  "test_samples": 1292,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

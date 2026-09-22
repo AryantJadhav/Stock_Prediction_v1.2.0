@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "HUDCO",
+  "model": "HUDCO_15m",
+  "timeframe": "15m",
+  "train_windows": 22523,
+  "test_loss": 0.4390881657600403,
+  "test_accuracy": 0.7248782515525818,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 3.189323137921269,
+    "NEUTRAL": 0.4292548122736802,
+    "BULLISH": 2.8024138360084607
+  },
+  "confusion_matrix": [
+    [
+      239,
+      186,
+      150
+    ],
+    [
+      420,
+      2886,
+      110
+    ],
+    [
+      245,
+      132,
+      150
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 575,
+      "predicted": 904,
+      "precision": 0.2644,
+      "recall": 0.4157,
+      "f1": 0.3232
+    },
+    "NEUTRAL": {
+      "support": 3416,
+      "predicted": 3204,
+      "precision": 0.9007,
+      "recall": 0.8448,
+      "f1": 0.8719
+    },
+    "BULLISH": {
+      "support": 527,
+      "predicted": 410,
+      "precision": 0.3659,
+      "recall": 0.2846,
+      "f1": 0.3202
+    }
+  },
+  "balanced_accuracy": 0.515,
+  "macro_f1": 0.5051,
+  "trivial_macro_f1": 0.287,
+  "test_samples": 4518,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

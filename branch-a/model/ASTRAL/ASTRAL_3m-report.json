@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "ASTRAL",
+  "model": "ASTRAL_3m",
+  "timeframe": "3m",
+  "train_windows": 127948,
+  "test_loss": 0.47816866636276245,
+  "test_accuracy": 0.45102328062057495,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.611396848722345,
+    "NEUTRAL": 0.44674892981096237,
+    "BULLISH": 2.640825593395253
+  },
+  "confusion_matrix": [
+    [
+      1430,
+      942,
+      1057
+    ],
+    [
+      7189,
+      9141,
+      2427
+    ],
+    [
+      1471,
+      970,
+      977
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 3429,
+      "predicted": 10090,
+      "precision": 0.1417,
+      "recall": 0.417,
+      "f1": 0.2116
+    },
+    "NEUTRAL": {
+      "support": 18757,
+      "predicted": 11053,
+      "precision": 0.827,
+      "recall": 0.4873,
+      "f1": 0.6133
+    },
+    "BULLISH": {
+      "support": 3418,
+      "predicted": 4461,
+      "precision": 0.219,
+      "recall": 0.2858,
+      "f1": 0.248
+    }
+  },
+  "balanced_accuracy": 0.3967,
+  "macro_f1": 0.3576,
+  "trivial_macro_f1": 0.2819,
+  "test_samples": 25604,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}

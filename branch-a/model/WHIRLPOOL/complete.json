@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-09-01T16:41:56.427929+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "c06a8c8a-a62c-436b-8a7b-c3824bde42a5",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "WHIRLPOOL",
+  "timeframes": {
+    "15m": {
+      "model": "WHIRLPOOL_15m.keras",
+      "progress": "WHIRLPOOL_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "WHIRLPOOL_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "WHIRLPOOL_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "WHIRLPOOL_3m.keras",
+      "progress": "WHIRLPOOL_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "WHIRLPOOL_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "WHIRLPOOL_5m.keras",
+      "progress": "WHIRLPOOL_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

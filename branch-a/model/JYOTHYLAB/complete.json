@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-08-24T14:46:48.277248+00:00",
+  "epochs": 20,
+  "experiment": "test_100k",
+  "max_rows": 0,
+  "run_id": "8cfa857e-6808-4e47-934a-37f4f87fefd9",
+  "schema": "branch-a-model-completion-v1",
+  "status": "complete",
+  "symbol": "JYOTHYLAB",
+  "timeframes": {
+    "15m": {
+      "model": "JYOTHYLAB_15m.keras",
+      "progress": "JYOTHYLAB_15m.progress.json",
+      "status": "complete"
+    },
+    "1d": {
+      "model": null,
+      "progress": "JYOTHYLAB_1d.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "1h": {
+      "model": null,
+      "progress": "JYOTHYLAB_1h.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "3m": {
+      "model": "JYOTHYLAB_3m.keras",
+      "progress": "JYOTHYLAB_3m.progress.json",
+      "status": "complete"
+    },
+    "45m": {
+      "model": null,
+      "progress": "JYOTHYLAB_45m.progress.json",
+      "status": "skipped-insufficient-data"
+    },
+    "5m": {
+      "model": "JYOTHYLAB_5m.keras",
+      "progress": "JYOTHYLAB_5m.progress.json",
+      "status": "complete"
+    }
+  }
+}

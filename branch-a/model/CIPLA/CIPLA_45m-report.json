@@ -1,0 +1,65 @@
+{
+  "experiment": "test_100k",
+  "symbol": "CIPLA",
+  "model": "CIPLA_45m",
+  "timeframe": "45m",
+  "train_windows": 8206,
+  "test_loss": 0.454590767621994,
+  "test_accuracy": 0.6686819791793823,
+  "majority_baseline_accuracy": null,
+  "beats_baseline": null,
+  "class_weights": {
+    "BEARISH": 2.944384642985289,
+    "NEUTRAL": 0.44132515865332905,
+    "BULLISH": 2.535063330244053
+  },
+  "confusion_matrix": [
+    [
+      119,
+      73,
+      43
+    ],
+    [
+      192,
+      949,
+      80
+    ],
+    [
+      84,
+      76,
+      38
+    ]
+  ],
+  "confusion_matrix_rows": "actual",
+  "confusion_matrix_columns": "predicted",
+  "per_class": {
+    "BEARISH": {
+      "support": 235,
+      "predicted": 395,
+      "precision": 0.3013,
+      "recall": 0.5064,
+      "f1": 0.3778
+    },
+    "NEUTRAL": {
+      "support": 1221,
+      "predicted": 1098,
+      "precision": 0.8643,
+      "recall": 0.7772,
+      "f1": 0.8185
+    },
+    "BULLISH": {
+      "support": 198,
+      "predicted": 161,
+      "precision": 0.236,
+      "recall": 0.1919,
+      "f1": 0.2117
+    }
+  },
+  "balanced_accuracy": 0.4918,
+  "macro_f1": 0.4693,
+  "trivial_macro_f1": 0.2831,
+  "test_samples": 1654,
+  "head": "attention",
+  "degenerate": false,
+  "degenerate_reasons": []
+}
