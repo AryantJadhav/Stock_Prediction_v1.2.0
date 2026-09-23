@@ -21,6 +21,7 @@ from .api import ingest as ingest_api
 from .api import live as live_api
 from .api import market as market_api
 from .api import portfolio as portfolio_api
+from .api import prediction as prediction_api
 from .api import sharekhan as sharekhan_api
 from .auth.clerk import ClerkVerifier
 from .auth.sessions import SessionStore
@@ -39,11 +40,13 @@ from .ingest.reconcile import Reconciler
 from .ingest.store import MarketStore
 from .ingest.universe import Universe
 from .market.candles import CandleBuilder
+from .market.catchup import TodayCatchup
 from .market.clock import MarketClock
 from .market.history import HistoryReader
 from .market.hub import MarketHub
 from .market.service import CandleService
 from .market.timeframes import now_ist
+from .prediction.client import PredictionClient
 from .storage.cipher import CredentialCipher
 from .storage.credentials import CredentialStore
 from .storage.supabase import SupabaseClient
@@ -134,6 +137,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
         store = MarketStore(db)
         app.state.store = store
+        # Fills in today's gap before this process started watching a symbol, from Sharekhan's own
+        # trailing intraday window -- set on the hub now that the pieces it needs all exist.
+        app.state.hub.catchup = TodayCatchup(client=app.state.sharekhan, session=app.state.broker,
+                                             store=store, builder=app.state.builder)
         app.state.probe = IntervalProbe(app.state.sharekhan, store, credentials)
         app.state.ingest = HistoricalIngest(
             client=app.state.sharekhan, store=store, probe=app.state.probe, credentials=credentials,
@@ -141,6 +148,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.universe = Universe(store, db)
         app.state.recorder = LiveBarRecorder(feed=app.state.feed, builder=app.state.builder,
                                              resolver=app.state.resolver, store=store, db=db, now=now_ist)
+        # A chart subscription is also enough to make a symbol's intraday history durable across a
+        # restart -- no separate visit to the Data page needed.
+        app.state.hub.recorder = app.state.recorder
         app.state.reconciler = Reconciler(
             store=store, ingest=app.state.ingest, probe=app.state.probe, clock=app.state.clock, now=now_ist,
             broker_usable=lambda: app.state.broker.usable, scrip_of=scrip_of, company_id_of=company_id_of,
@@ -150,6 +160,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.hub.start()
         app.state.recorder.start()
         app.state.reconciler.start()
+
+        app.state.prediction = PredictionClient(http, settings.prediction_service_url)
         log.info("Ready: supabase=%s encryption=%s", supabase.configured, cipher.configured)
         try:
             yield
@@ -176,6 +188,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(portfolio_api.router)
     for router in ingest_api.build_routers():
         app.include_router(router)
+    app.include_router(prediction_api.router)
 
     @app.middleware("http")
     async def no_store_for_pages(request: Request, call_next):

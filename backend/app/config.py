@@ -58,6 +58,12 @@ class Settings(BaseSettings):
     # Daily feed-quality reports (reconciliation/<date>.json) are written here.
     data_dir: Path = BACKEND_DIR / "data"
 
+    # Where the prediction panel's proxy looks. No model is designated production-ready yet (see the
+    # per-branch status docs at the repo root); this is left pointed at a sensible local default so
+    # the panel shows an honest "not reachable" until a real service is running here.
+    prediction_service_url: str = Field("http://127.0.0.1:8100",
+                                        validation_alias=AliasChoices("PREDICTION_SERVICE_URL", "prediction_service_url"))
+
 
 def load_settings() -> Settings:
     return Settings()

@@ -88,6 +88,30 @@ class FakeHistory:
         return list(self.stored), None if self.stored else f"No stored history for {symbol}."
 
 
+class FakeCatchup:
+    """Records what it was asked to backfill; `preload_with` optionally seeds the builder itself, as
+    a real fetch would, so its effect on the very next snapshot can be checked."""
+
+    def __init__(self, builder: CandleBuilder | None = None, preload_with=None):
+        self.calls: list[tuple[str, str, str]] = []
+        self._builder, self._preload_with = builder, preload_with
+
+    async def ensure(self, key, exchange, scrip):
+        self.calls.append((key, exchange, scrip))
+        if self._builder is not None and self._preload_with is not None:
+            self._builder.preload(key, self._preload_with)
+
+
+class FakeRecorder:
+    """Records which symbols a chart subscription asked it to start recording."""
+
+    def __init__(self):
+        self.added: list[str] = []
+
+    async def add_symbol(self, symbol):
+        self.added.append(symbol)
+
+
 @dataclass
 class Env:
     hub: MarketHub
@@ -237,6 +261,61 @@ async def test_subscribe_with_no_history_says_so(env):
     screen.send({"type": "subscribe", "symbol": "TCS", "timeframe": "5m"})
     snap = await screen.frame("snapshot")
     assert snap["candles"] == [] and snap["note"] == "No stored history for TCS." and snap["quote"] is None
+
+
+# ---------------------------------------------------------------- today catch-up
+
+async def test_subscribe_asks_the_catchup_to_fill_todays_gap_before_building_the_snapshot(env):
+    env.hub.catchup = catchup = FakeCatchup()
+    screen = await connect(env)
+    screen.send({"type": "subscribe", "symbol": "reliance", "exchange": "nc", "timeframe": "1m"})
+    await screen.frame("snapshot")
+    assert catchup.calls == [("NC2885", "NC", "2885")]
+
+
+async def test_a_catchup_that_fills_the_builder_shows_up_in_the_very_first_snapshot(env):
+    from app.market.candles import Candle
+    filled = [Candle(datetime(2026, 9, 9, 9, 15), 100, 101, 99, 100.5, 500, 4)]
+    env.hub.catchup = FakeCatchup(env.builder, preload_with=filled)
+    screen = await connect(env)
+    screen.send({"type": "subscribe", "symbol": "RELIANCE", "timeframe": "1m"})
+    snap = await screen.frame("snapshot")
+    assert [c["iso"] for c in snap["candles"]] == ["2026-09-09T09:15"] and snap["sources"]["live"] == 1
+
+
+async def test_no_catchup_configured_behaves_exactly_as_before(env):
+    assert env.hub.catchup is None      # the default; nothing above changes without opting in
+    screen = await connect(env)
+    screen.send({"type": "subscribe", "symbol": "TCS", "timeframe": "5m"})
+    snap = await screen.frame("snapshot")
+    assert snap["candles"] == []
+
+
+# ----------------------------------------------------------------- recording
+
+async def test_subscribing_to_a_chart_also_starts_recording_it(env):
+    env.hub.recorder = recorder = FakeRecorder()
+    screen = await connect(env)
+    screen.send({"type": "subscribe", "symbol": "reliance", "exchange": "nc", "timeframe": "1m"})
+    await screen.frame("snapshot")
+    assert recorder.added == ["RELIANCE"]
+
+
+async def test_re_subscribing_to_a_refreshed_chart_asks_again_the_recorder_itself_is_idempotent(env):
+    env.hub.recorder = recorder = FakeRecorder()
+    screen = await connect(env)
+    screen.send({"type": "subscribe", "id": "a", "symbol": "RELIANCE", "timeframe": "1m"})
+    await screen.frame("snapshot", id="a")
+    screen.send({"type": "subscribe", "id": "b", "symbol": "RELIANCE", "timeframe": "5m"})
+    await screen.frame("snapshot", id="b")
+    assert recorder.added == ["RELIANCE", "RELIANCE"]
+
+
+async def test_no_recorder_configured_behaves_exactly_as_before(env):
+    assert env.hub.recorder is None
+    screen = await connect(env)
+    screen.send({"type": "subscribe", "symbol": "RELIANCE", "timeframe": "1m"})
+    await screen.frame("snapshot")   # must not raise
 
 
 @pytest.mark.parametrize("message,phrase", [

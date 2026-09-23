@@ -111,6 +111,24 @@ class LiveBarRecorder:
             await asyncio.to_thread(self._save_watchlist, sorted(keys.values()))
         return {"recording": sorted(keys.values()), "unresolved": missing}
 
+    async def add_symbol(self, symbol: str) -> None:
+        """Add one symbol to the recorded set without disturbing the rest of it. Called automatically
+        whenever a chart subscribes (`market/hub.py`), so simply looking at a stock is enough to make
+        its intraday history durable across a restart -- no separate visit to the Data page needed.
+        A symbol already recorded costs nothing beyond the membership check below."""
+        clean = (symbol or "").strip().upper()
+        if not clean or clean in self._by_key.values():
+            return
+        if len(self._by_key) >= MAX_SYMBOLS:
+            return                                   # silently capped; the explicit list can still be curated
+        key = await self._resolver.key_for(clean, "NC")
+        if not key:
+            return
+        self._by_key[key] = clean
+        self._feed.watch(OWNER, list(self._by_key))
+        await self._restore({key: clean})
+        await asyncio.to_thread(self._save_watchlist, sorted(self._by_key.values()))
+
     def _save_watchlist(self, symbols: list[str]) -> None:
         self._db.execute(_WATCHLIST)
         self._db.execute("DELETE FROM live_watchlist")

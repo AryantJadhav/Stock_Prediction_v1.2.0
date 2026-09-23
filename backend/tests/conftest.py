@@ -113,6 +113,14 @@ def make_client(keys, enc_key, fake_supabase, monkeypatch):
         self._loaded = True
     monkeypatch.setattr(LiveBarRecorder, "_load_saved", no_saved_symbols)
 
+    # A chart subscription also asks the recorder to add the symbol (so its bars survive a
+    # restart), which is the same dead-port cost as above. No test here exercises that recording
+    # behaviour itself -- it has its own suite in test_livebars_reconcile.py and test_hub.py against
+    # fakes -- so it is a no-op here rather than paying ~2s per subscribe.
+    async def no_add_symbol(self, symbol):
+        return None
+    monkeypatch.setattr(LiveBarRecorder, "add_symbol", no_add_symbol)
+
     def build(*, supabase: FakeSupabase | None = None, encryption_key: str | None = None,
               sharekhan=None) -> TestClient:
         # MySQL points at a dead port: no test may touch the real market database

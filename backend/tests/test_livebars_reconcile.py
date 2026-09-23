@@ -249,6 +249,49 @@ async def test_recording_nothing_releases_the_lease():
     assert feed.leases["recorder"] == [] and db.watchlist == []
 
 
+# ============================================================ add_symbol
+
+async def test_add_symbol_extends_the_set_without_disturbing_what_is_already_recorded():
+    recorder, _, feed, _, db, _ = make()
+    await recorder.set_symbols(["RELIANCE"])
+    await recorder.add_symbol("tcs")                     # lower-case, as a chart subscription would pass it
+    assert recorder.symbols() == ["RELIANCE", "TCS"]
+    assert set(feed.leases["recorder"]) == {"NC2885", "NC11536"}
+    assert sorted(db.watchlist) == ["RELIANCE", "TCS"]
+
+
+async def test_add_symbol_is_a_no_op_once_the_symbol_is_already_recorded():
+    recorder, _, feed, _, db, _ = make()
+    await recorder.set_symbols(["RELIANCE"])
+    db.watchlist = ["poisoned: a second write would show up here"]   # set_symbols already wrote the real list
+    await recorder.add_symbol("RELIANCE")
+    assert recorder.symbols() == ["RELIANCE"] and db.watchlist == ["poisoned: a second write would show up here"]
+
+
+async def test_add_symbol_ignores_a_symbol_the_master_does_not_resolve():
+    recorder, _, feed, _, db, _ = make()
+    await recorder.add_symbol("NOPE")
+    assert recorder.symbols() == [] and db.watchlist == []
+
+
+async def test_add_symbol_is_capped_at_the_same_limit_as_set_symbols(monkeypatch):
+    import app.ingest.livebars as lb
+    recorder, _, feed, _, db, _ = make(known={f"S{i}": str(i) for i in range(3)})
+    monkeypatch.setattr(lb, "MAX_SYMBOLS", 2)
+    await recorder.set_symbols(["S0", "S1"])
+    await recorder.add_symbol("S2")
+    assert recorder.symbols() == ["S0", "S1"]
+
+
+async def test_add_symbol_restores_todays_bars_already_saved_for_it():
+    store, db = FakeStore(), FakeDb()
+    row = ("TCS", datetime(2026, 9, 21, 9, 15), 100, 101, 99, 100.5, 500, 4)
+    store.live[("TCS", row[1])] = row
+    recorder, builder, feed, _, _, clock = make(store=store, db=db, clock=Clock(datetime(2026, 9, 21, 9, 30)))
+    await recorder.add_symbol("TCS")
+    assert [c.time.strftime("%H:%M") for c in builder.minute_candles("NC11536")] == ["09:15"]
+
+
 # ============================================================= reconciler
 
 MINUTES = ["9:15:0", "9:16:0", "9:17:0"]

@@ -279,3 +279,32 @@ export interface SessionStatus {
   buffer: RecorderStatus & { bars: number }
   reconciliation: { doneToday: boolean; lastReport: ReconciliationReport | null }
 }
+
+// ---- prediction panel (plumbing only: no model is designated production-ready yet)
+
+export interface PredictionStatus {
+  serviceUrl: string
+  available: boolean
+  /** The model's own /health body when reachable; a plain sentence when it is not. */
+  detail: unknown
+}
+
+/** Shaped exactly like the model service's own response (snake_case): the backend proxies it
+ * unchanged apart from stripping `embedding`, so a real model can be pointed at with no UI change. */
+export interface Prediction {
+  symbol: string
+  timeframe: string
+  window_end: string
+  bars_used: number
+  bars_available: number
+  last_close: number
+  pattern: string
+  pattern_reason: string
+  horizon_bars: number
+  direction: string
+  confidence: number
+  probabilities: Record<string, number>
+  confidence_calibrated: boolean
+  experiment: string
+  generated_at: string
+}
