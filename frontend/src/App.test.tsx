@@ -49,6 +49,7 @@ const okRoutes = () => ({
   'GET /api/portfolio/holdings': { rows: [], customerId: '1' },
   'GET /api/portfolio/positions': { rows: [], customerId: '1' },
   'POST /api/live/watch': { prices: {}, watching: 0, feed: {} },
+  'GET /api/prediction': errorResponse(503, 'not reachable', 'prediction_service_unreachable'),
 })
 
 beforeEach(() => {

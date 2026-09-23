@@ -125,16 +125,23 @@ class CandleBuilder:
         self._on_close = listener
 
     def preload(self, key: str, candles: list[Candle]) -> bool:
-        """Seed today's already-built 1-minute candles (from the persisted live buffer) after a
-        restart, so the day's chart does not start empty. Refused when the key already has candles
-        of its own: live data is fresher than anything persisted.
+        """Seed candles STRICTLY EARLIER than anything already tracked for `key` -- used both after a
+        restart (the persisted live buffer) and to back-fill the stretch of the morning before this
+        process started watching a symbol at all (`market/catchup.py`). Only ever extends the FRONT:
+        a candle at or after whatever is already tracked is never touched or replaced, because live
+        data always wins over anything persisted or fetched after the fact. A key with nothing
+        tracked yet is simply seeded outright (the common case: nothing to be earlier than).
 
         The volume baseline is left unset, so the next tick re-baselines (the volume traded while
-        the app was down is unknown and is not invented)."""
-        state = self._state.setdefault(key, _KeyState())
-        if state.candles or not candles:
+        the app was not watching is unknown and is not invented)."""
+        if not candles:
             return False
-        state.candles = [c.copy() for c in sorted(candles, key=lambda c: c.time)]
+        state = self._state.setdefault(key, _KeyState())
+        cutoff = state.candles[0].time if state.candles else None
+        earlier = sorted((c.copy() for c in candles if cutoff is None or c.time < cutoff), key=lambda c: c.time)
+        if not earlier:
+            return False
+        state.candles = earlier + state.candles
         return True
 
     # ------------------------------------------------------------------ input

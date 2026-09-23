@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { CandleChart } from '../components/CandleChart'
+import { PredictionPanel } from '../components/PredictionPanel'
 import { QuoteHeader } from '../components/QuoteHeader'
 import { SymbolList, filterCompanies } from '../components/SymbolList'
 import { Empty, Notice, Panel, Spinner } from '../components/ui'
@@ -90,6 +91,7 @@ export function Dashboard() {
             </div>
             <CandleChart symbol={symbol} timeframe={timeframe} />
           </Panel>
+          <PredictionPanel symbol={symbol} timeframe={timeframe} />
         </div>
 
         <div className="rail">
@@ -123,7 +125,7 @@ function ConnectBanner() {
         </p>
       </div>
       <button type="button" className="btn primary" onClick={() => navigate('/broker')}>
-        Connect broker
+        Connect trading account
       </button>
     </div>
   )

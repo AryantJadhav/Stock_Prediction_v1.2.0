@@ -95,6 +95,8 @@ tests/             pytest, no network needed (a mock stands in for Sharekhan; th
 | GET | `/api/session/status` | yes | clock, buffer, recorder and last reconciliation |
 | GET, POST | `/api/session/watch` | yes | the symbols recorded all day (persisted; comes back after a restart) |
 | POST | `/api/session/consolidate?date=` | yes | run the end-of-day reconciliation by hand |
+| GET | `/api/prediction/status` | yes | is the prediction service reachable; never raises, reports the fact |
+| GET | `/api/prediction?symbol&timeframe&asOf` | yes | proxied model output, `embedding` stripped |
 
 **Serving the UI.** `frontend/dist` (built by `npm run build`, or automatically by `start.ps1`) is served at `/`.
 The UI uses real URL paths (`/login`, `/holdings`, Clerk's `/login/factor-one`), so any path that is not a file
@@ -143,6 +145,19 @@ Everything is built from **1-minute candles from live ticks**; every other timef
 - Pre-open and the close auction are excluded; trades older than the bar being built are dropped and counted.
 - **Stored vs live:** for any bar that has finished, the official stored bar wins; the bar still forming, and bars
   only seen live, come from the builder (`market/service.py`).
+- **Today's opening gap (`market/catchup.py`):** live ticks only cover the time since THIS PROCESS started watching
+  a symbol -- if the backend starts at 13:30, nothing built from ticks can ever cover 09:15-13:30, and Sharekhan does
+  not serve today's minute bars through the historical endpoint until after the close. Except that endpoint's
+  *trailing window* of intraday data (documented elsewhere as ~7-10 sessions) is rolling, not a fixed set of past
+  days, so it already includes today up to now. The first subscriber to a symbol each day borrows that window
+  (`TodayCatchup`, at most one Sharekhan call per key per day) and merges it into the builder via
+  `CandleBuilder.preload`, which only ever adds candles STRICTLY EARLIER than the earliest one already tracked --
+  so a bar the live feed has already built for a given minute is never touched or replaced, and this still helps a
+  process that has been running (and building some of today from ticks) for hours: whatever is missing is only ever
+  the stretch before it started. Skipped without a network call once the earliest tracked candle already reaches the
+  09:15 open (nothing left to fill). Needs a live broker session and the minute interval to already be discovered
+  (run the historical download once); a missing session or interval is retried on the next subscribe rather than
+  cached for the rest of the day, so browsing before connecting the broker does not lock the catch-up out once you do.
 
 Replaces the old aggregator, which sampled once a second (missing intra-second highs and lows) and stored the DAY'S
 CUMULATIVE volume as each bar's volume.
@@ -240,9 +255,27 @@ Differences from the old backend (all deliberate):
 - Candles are NSE/BC cash only; MCX/currency sessions differ.
 - Previous close on `/api/live/watch` for a stored fill is not computed (the live path carries it from the tick).
 
+## Prediction panel (step 6): plumbing only, no model chosen
+
+`GET /api/prediction/status` and `GET /api/prediction?symbol&timeframe&asOf` proxy whatever service
+`PREDICTION_SERVICE_URL` names (default `http://127.0.0.1:8100`), the same shape as the old backend's
+`/api/prediction/*`: a session-guarded bridge so the model service can stay unauthenticated and bound
+to loopback, and the browser never needs a second origin. The model's own response is passed through
+unchanged apart from stripping `embedding` (for a future decision layer, not the browser), and its own
+error text/status is passed through too (e.g. `insufficient_data`, `model_missing`).
+
+**No model is wired in.** Of the three branches in this repo: Branch C's own final-status doc says
+"no reliable out-of-sample signal... nothing usable" and should not be surfaced as a real signal.
+Branch A's configured experiment (`branch_a_axisbank_full`) has no trained model file in this repo.
+Branch B has a real, documented positive result, but it is a daily cross-sectional ranking across the
+whole universe, not a single-symbol live prediction, and would need a different screen, not this panel.
+So `/api/prediction/status` reports "not reachable" until a real service is pointed at, which the UI
+shows as an ordinary, expected state, not an error.
+
 ## Not yet built
 
-The model hookup (step 6). Everything in the old backend's feature list except prediction is ported.
+Everything in the old backend's feature list is now ported. What's left is entirely on the model side:
+designating a production-ready model and pointing `PREDICTION_SERVICE_URL` at it.
 
 ## Compatibility that must not break
 - Cipher wire format is `base64(IV12 || ciphertext || tag)`, identical to the Java backend, so credentials already in

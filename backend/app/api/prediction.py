@@ -1,0 +1,42 @@
+"""The prediction panel's data source.
+
+No model is designated production-ready yet (see the repo's per-branch status
+docs), so this is plumbing: an authenticated proxy to whatever service
+`PREDICTION_SERVICE_URL` names, shaped exactly like the rest of the API
+(`{"message", "status", "code"?}` errors, the model's own wording passed
+through). Point the setting at a real service and the panel goes live with no
+other change here.
+"""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from fastapi import APIRouter, Depends, Query, Request
+
+from ..auth.deps import current_user
+from ..errors import AppError
+from ..market.timeframes import is_timeframe
+
+router = APIRouter(prefix="/api/prediction", tags=["prediction"])
+
+_SYMBOL = re.compile(r"^[A-Za-z0-9&._-]{1,32}$")
+
+
+@router.get("/status")
+async def status(request: Request, user: str = Depends(current_user)) -> dict[str, Any]:
+    client = request.app.state.prediction
+    result = await client.health()
+    return {"serviceUrl": client.base_url, **result}
+
+
+@router.get("")
+async def predict(request: Request, symbol: str = Query(...), timeframe: str = Query("15m"),
+                  asOf: str | None = Query(None, alias="asOf"),
+                  user: str = Depends(current_user)) -> dict[str, Any]:
+    clean_symbol = symbol.strip().upper()
+    if not _SYMBOL.match(clean_symbol):
+        raise AppError(400, "Not a valid symbol.")
+    if not is_timeframe(timeframe):
+        raise AppError(400, "timeframe must be one of the chart's timeframes (1m, 3m, 5m, 15m, 30m, 45m, 1h, 1d).")
+    return await request.app.state.prediction.predict(clean_symbol, timeframe, asOf)

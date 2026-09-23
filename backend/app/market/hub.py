@@ -46,7 +46,9 @@ from typing import Any, Protocol
 from ..auth.sessions import SessionStore
 from ..broker.feed import LiveFeed
 from ..broker.feedkeys import FeedKeyResolver, clean_exchange, clean_symbol
+from ..ingest.livebars import LiveBarRecorder
 from .candles import CandleBuilder
+from .catchup import TodayCatchup
 from .clock import MarketClock
 from .service import CandleService
 from .timeframes import INTRADAY, TIMEFRAMES, chart_time, is_timeframe
@@ -125,10 +127,17 @@ def _dump(frame: dict[str, Any]) -> str:
 class MarketHub:
     def __init__(self, *, feed: LiveFeed, builder: CandleBuilder, service: CandleService,
                  resolver: FeedKeyResolver, clock: MarketClock, sessions: SessionStore,
+                 catchup: TodayCatchup | None = None, recorder: LiveBarRecorder | None = None,
                  min_interval: float = 0.1, status_interval: float = 1.0,
                  max_candle_subscriptions: int = 20, max_watch: int = 1000):
         self.feed, self.builder, self.service = feed, builder, service
         self.resolver, self.clock, self.sessions = resolver, clock, sessions
+        # Both settable after construction too (main.py builds these once the market store exists,
+        # which is after the hub is); a hub with neither just skips them, exactly as if the fetch or
+        # the resolve had failed. `recorder`: a chart subscription is also enough to make a symbol's
+        # intraday history durable across a restart, with no separate visit to the Data page needed.
+        self.catchup = catchup
+        self.recorder = recorder
         self.min_interval, self.status_interval = min_interval, status_interval
         self.max_candle_subscriptions, self.max_watch = max_candle_subscriptions, max_watch
         self.clients: dict[str, Client] = {}
@@ -313,6 +322,10 @@ class MarketHub:
             client.candle_tfs.setdefault(key, {})[label] = (symbol, exchange)
             self._interest.setdefault(key, set()).add(client)
             self._sync_leases(client)
+            if self.recorder is not None:
+                await self.recorder.add_symbol(symbol)
+            if self.catchup is not None:
+                await self.catchup.ensure(key, exchange, key[len(exchange):])
             found = await self.service.candles(symbol, key, label, limit)
             tick = self.feed.snapshot([key]).get(key)
             await self._send(client, {
