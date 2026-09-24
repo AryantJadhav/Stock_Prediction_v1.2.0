@@ -36,39 +36,13 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from branch_d.config import load_config  # noqa: E402
+from branch_d.data.bars import TIMEFRAMES, bar_returns, load_bars  # noqa: E402
 from branch_d.data.loader import load_data  # noqa: E402
-from spillover_study import group_weights, share_panel  # noqa: E402
+from branch_d.data.weights import group_weights, share_panel  # noqa: E402
 
-DATA = ROOT.parent / "branch-c" / "data"
 OUT = ROOT / "artifacts" / "relations"
-TIMEFRAMES = ["3m", "5m", "15m", "45m", "1h", "1d"]
 HEAVY, SIGMAS, MIN_PEERS = 0.10, 3.0, 5
 DISCOVERY_END, CONFIRM = pd.Timestamp("2023-12-31"), ("2024-01-01", "2026-01-28")
-
-
-def load_bars(tf: str, companies: list[str], calendar: pd.DatetimeIndex) -> tuple[pd.DataFrame, pd.Index]:
-    keep = set(calendar)
-    closes = {}
-    for cid in companies:
-        path = DATA / tf / f"{cid}.parquet"
-        if not path.exists():
-            continue
-        d = pd.read_parquet(path, columns=["timestamp", "close", "volume"])
-        ts = pd.to_datetime(d["timestamp"])
-        ok = ts.dt.normalize().isin(keep) & (d["volume"] > 0) & (d["close"] > 0)
-        s = pd.Series(d.loc[ok, "close"].to_numpy(np.float32), index=ts[ok])
-        closes[cid] = s[~s.index.duplicated(keep="last")]
-    close = pd.DataFrame(closes).sort_index()
-    return close, close.index.normalize()
-
-
-def returns(close: pd.DataFrame, day: pd.Index, intraday: bool) -> pd.DataFrame:
-    lc = np.log(close)
-    r = lc - lc.shift(1)
-    if intraday:
-        first_bar = np.r_[True, day[1:] != day[:-1]]
-        r.iloc[first_bar] = np.nan
-    return r
 
 
 def summarise(x: np.ndarray, base: float) -> dict:
@@ -83,9 +57,9 @@ def summarise(x: np.ndarray, base: float) -> dict:
 
 def run_tf(tf: str, data, meta: pd.DataFrame, w_ind: pd.DataFrame, mcap: pd.DataFrame) -> dict:
     intraday = tf != "1d"
-    close, day = load_bars(tf, list(w_ind.columns), data.calendar)
-    close = close[[c for c in w_ind.columns if c in close.columns]]
-    r = returns(close, day, intraday)
+    bars = load_bars(tf, list(w_ind.columns), data.calendar)
+    close, day = bars.close[[c for c in w_ind.columns if c in bars.close.columns]], bars.day
+    r = bar_returns(bars)[close.columns]
     prev_mcap = mcap.shift(1).reindex(day)[close.columns].to_numpy(np.float32)
     rv = r.to_numpy(np.float32)
     ok = np.isfinite(rv) & np.isfinite(prev_mcap)
@@ -151,7 +125,7 @@ def run_tf(tf: str, data, meta: pd.DataFrame, w_ind: pd.DataFrame, mcap: pd.Data
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--timeframes", nargs="*", default=TIMEFRAMES)
+    ap.add_argument("--timeframes", nargs="*", default=list(TIMEFRAMES))
     args = ap.parse_args()
     cfg = load_config(ROOT / "configs" / "default.yaml")
     data = load_data(cfg.data)

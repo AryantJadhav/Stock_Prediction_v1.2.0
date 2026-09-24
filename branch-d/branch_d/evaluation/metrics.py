@@ -2,7 +2,40 @@
 from __future__ import annotations
 
 import numpy as np
+import torch
 from sklearn.metrics import accuracy_score, f1_score, matthews_corrcoef, roc_auc_score
+
+
+def xs_auc_per_bar(score: torch.Tensor, y: torch.Tensor, mask: torch.Tensor,
+                   min_stocks: int = 20) -> torch.Tensor:
+    """AUC across stocks within each bar (Mann-Whitney), NaN where not computable.
+
+    score, y, mask: [bars, stocks]; y is 0/1, mask marks scored entries.
+    """
+    s = score.float().masked_fill(~mask, float("-inf"))
+    ranks = s.argsort(dim=1).argsort(dim=1).double() + 1
+    ranks = ranks - (~mask).sum(1, keepdim=True).double()
+    pos = (y > 0.5) & mask
+    n1 = pos.sum(1).double()
+    n0 = mask.sum(1).double() - n1
+    auc = ((ranks * pos).sum(1) - n1 * (n1 + 1) / 2) / (n1 * n0)
+    bad = (mask.sum(1) < min_stocks) | (n1 == 0) | (n0 == 0)
+    return auc.masked_fill(bad, float("nan"))
+
+
+def decile_spread(score: np.ndarray, next_ab: np.ndarray, mask: np.ndarray,
+                  q: float = 0.1, min_stocks: int = 20) -> np.ndarray:
+    """Per bar: mean next-bar abnormal return of the top `q` by score minus the bottom `q`."""
+    out = np.full(len(score), np.nan)
+    for i in range(len(score)):
+        m = mask[i] & np.isfinite(next_ab[i])
+        if m.sum() < min_stocks:
+            continue
+        s, r = score[i, m], next_ab[i, m]
+        k = max(1, int(len(s) * q))
+        order = np.argsort(s)
+        out[i] = r[order[-k:]].mean() - r[order[:k]].mean()
+    return out
 
 
 def auc_or_none(y: np.ndarray, p: np.ndarray) -> float | None:

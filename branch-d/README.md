@@ -8,6 +8,11 @@ crude oil, gold and USDINR.
 Outcome of the pre-registered test: **[`BRANCH_D_GATE_RESULT.md`](BRANCH_D_GATE_RESULT.md)**.
 The rules it was judged by: [`BRANCH_D_PREREGISTERED_GATE.md`](BRANCH_D_PREREGISTERED_GATE.md).
 
+**v2** (six timeframes, relative target, seven typed relations, see *v2* below):
+**[`BRANCH_D_V2_GATE_RESULT.md`](BRANCH_D_V2_GATE_RESULT.md)** — FAIL on all six; real
+ranking signal, but the relations add < 0.002 xs-AUC. Rules:
+[`BRANCH_D_V2_PREREGISTERED_GATE.md`](BRANCH_D_V2_PREREGISTERED_GATE.md).
+
 ## Basis
 
 **TRNet** — M. Patel, K. Jariwala, C. Chattopadhyay, "Advancing Indian Stock Market
@@ -83,8 +88,34 @@ Outputs (gitignored): `artifacts/<experiment>/results.json`, `test_predictions.p
 `CHECKSUMS.sha256`). Load with `TRNetGCN(lag, scipy.sparse.load_npz("full_a_hat.npz"))`
 then `load_state_dict(torch.load("full_seed42.pt"))`, and average the three seeds.
 
+## v2 — relational model on six timeframes
+
+```
+branch_d/
+  data/bars.py            bars per timeframe on the repaired calendar; abnormal returns
+  data/weights.py         market cap and industry weights from share counts
+  data/relations.py       7 typed relations per fold (heavyweight, driver, macro,
+                          sector_index, industry, sector, comovement)
+  model_v2.py             RelationalGCN: self path + one weight and gate per relation
+  training/bar_dataset.py GPU bar tensors, windows gathered per batch
+  training/bar_trainer.py training loop (best validation xs-AUC)
+  evaluation/gate_v2.py   G1-G3
+  pipeline_v2.py          folds x {full, no_graph} x seeds, reversal rule, occlusion
+configs/v2.yaml           the pre-registered configuration
+run_branch_d_v2.py        runs all timeframes (resumable), then the deployable models
+extract_sector_indices.py read-only export of sectoral index membership
+```
+
+```bash
+python run_branch_d_v2.py                   # all six timeframes
+python run_branch_d_v2.py --timeframes 5m 3m
+```
+
+Outputs (gitignored): `artifacts/v2/<experiment>/<tf>/{foldN.json, foldN_per_bar.npz,
+summary.json}`, `artifacts/v2/run.log`; deployable models in `models/v2/current/<tf>/`.
+
 ## Not available yet
 
 - Silver, natural gas and JPYINR nodes: no history on this machine (the live database holds
   them from 2026-07 only). Adding them needs historical data fetched first.
-- Intraday horizons (1-min/5-min, as in the synopsis): this branch is daily.
+- 1-min bars (as in the synopsis): v2 covers the project's six timeframes, 3m to 1d.

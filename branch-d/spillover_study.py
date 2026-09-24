@@ -40,31 +40,11 @@ sys.path.insert(0, str(ROOT))
 
 from branch_d.config import load_config  # noqa: E402
 from branch_d.data.loader import load_data  # noqa: E402
-from branch_d.graph import _UNLABELLED  # noqa: E402
+from branch_d.data.weights import group_weights, share_panel  # noqa: E402
 
 OUT = ROOT / "artifacts" / "relations"
 HEAVY, SMALL, SHOCK, MIN_PEERS = 0.10, 0.02, 0.03, 5
 PERIODS = {"discovery": ("2021-01-01", "2023-12-31"), "confirmation": ("2024-01-01", "2026-01-28")}
-
-
-def share_panel(calendar: pd.DatetimeIndex, companies: list[str]) -> pd.DataFrame:
-    sh = pd.read_csv(OUT / "shares_outstanding.csv", parse_dates=["available_from"])
-    cols = {}
-    for cid in companies:
-        s = sh[sh.company_id == cid].drop_duplicates("available_from", keep="last")
-        if s.empty:
-            continue
-        s = s.set_index("available_from").shares.sort_index()
-        cols[cid] = s.reindex(calendar.union(s.index)).ffill().reindex(calendar).fillna(s.iloc[0])
-    return pd.DataFrame(cols, index=calendar)
-
-
-def group_weights(mcap: pd.DataFrame, groups: pd.Series) -> pd.DataFrame:
-    labelled = groups[~groups.str.strip().str.lower().isin(_UNLABELLED)]
-    cols = [c for c in mcap.columns if c in labelled.index]
-    m = mcap[cols]
-    totals = m.T.groupby(labelled[cols]).transform("sum").T
-    return m / totals
 
 
 def summarise(ev: pd.DataFrame) -> dict:
