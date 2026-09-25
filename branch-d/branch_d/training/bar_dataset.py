@@ -66,7 +66,9 @@ def build_bar_tensors(abnormal: pd.DataFrame, volume: pd.DataFrame, day: pd.Date
                       industry_weights: pd.DataFrame, calendar: pd.DatetimeIndex,
                       train_pos: np.ndarray, lag: int = 15, clip: float = 5.0,
                       presence: float = 0.8, rel_volume_window: int = 20,
-                      device: torch.device | str = "cpu") -> BarTensors:
+                      device: torch.device | str = "cpu", scales: dict | None = None) -> BarTensors:
+    """`scales`: use these training-period scales (from a saved model's scales.npz) instead
+    of fitting them on `train_pos` -- for scoring new data with a trained model."""
     stocks = [n for n, m in zip(nodes, is_macro) if not m]
     macros = [n for n, m in zip(nodes, is_macro) if m]
     ab = abnormal.reindex(columns=list(nodes)).to_numpy(np.float32)
@@ -79,7 +81,9 @@ def build_bar_tensors(abnormal: pd.DataFrame, volume: pd.DataFrame, day: pd.Date
     label[nxt > 0] = 1
     label[nxt < 0] = 0
 
-    scales = {"ret": _train_scale(ab, train_pos), "vol": _train_scale(rv, train_pos)}
+    fitted = scales is None
+    scales = ({"ret": _train_scale(ab, train_pos), "vol": _train_scale(rv, train_pos)} if fitted
+              else {k: np.asarray(v, dtype=np.float64) for k, v in scales.items()})
 
     def scaled(x, s):
         z = np.clip(x / s, -clip, clip)
@@ -95,9 +99,9 @@ def build_bar_tensors(abnormal: pd.DataFrame, volume: pd.DataFrame, day: pd.Date
     if missing:
         raise ValueError(f"no daily series for macro nodes {missing}")
     m_ret = np.log(macro_daily[macros]).diff().reindex(calendar)
-    train_days = np.unique(day_pos[train_pos])
     m = m_ret.to_numpy(np.float32)
-    scales["macro"] = _train_scale(m, train_days, min_obs=20)
+    if fitted:
+        scales["macro"] = _train_scale(m, np.unique(day_pos[train_pos]), min_obs=20)
     m_scaled = np.clip(m / scales["macro"], -clip, clip)
     m_scaled = np.where(np.isfinite(m_scaled), m_scaled, 0).astype(np.float32)
     padded = np.vstack([np.zeros((lag - 1, m_scaled.shape[1]), np.float32), m_scaled])
