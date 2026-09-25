@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .schemas import validate_branch_b_schema
+from .schemas import validate_branch_b_schema, validate_branch_d_schema
 
 
 def load_branch_b_predictions(path: Path) -> pd.DataFrame:
@@ -20,6 +20,21 @@ def load_branch_b_predictions(path: Path) -> pd.DataFrame:
         raise ValueError(f"Branch B schema validation failed: {val['issues']}")
 
     df["prediction_timestamp"] = pd.to_datetime(df["prediction_timestamp"])
+    return df
+
+
+def load_branch_d_predictions(path: Path) -> pd.DataFrame:
+    """Load and validate Branch D predictions parquet (optional input)."""
+    if not path.exists():
+        raise FileNotFoundError(f"Branch D predictions file not found: {path}")
+
+    df = pd.read_parquet(path)
+    val = validate_branch_d_schema(df)
+    if not val["is_valid"]:
+        raise ValueError(f"Branch D schema validation failed: {val['issues']}")
+
+    df["prediction_timestamp"] = pd.to_datetime(df["prediction_timestamp"]).dt.normalize()
+    df["company_id"] = df["company_id"].astype(str)
     return df
 
 

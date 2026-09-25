@@ -1,0 +1,55 @@
+# Branch D v2 pre-registered configuration. Frozen by BRANCH_D_V2_PREREGISTERED_GATE.md:
+# any change here is a new experiment and needs a new gate.
+experiment_name: branch_d_v2_relational
+
+data:                          # identical to v1: repaired calendar, 2021-01-01 onward
+  stock_corpus: ../branch-b/data/full_daily_corpus.parquet
+  macro_dir: ../data/macro
+  macro_files:
+    "macro:CRUDEOIL": CRUDE_OIL.csv
+    "macro:GOLD": GOLD.csv
+    "macro:USDINR": USDINR.csv
+  start: "2021-01-01"
+  end: "2026-01-29"
+  macro_max_staleness_days: 7
+  min_coverage: 0.5
+  max_phantom_bars: 20
+
+graph:
+  correlation_threshold: 0.5           # co-movement edges (daily, training dates only)
+  macro_correlation_threshold: 0.15    # macro -> stock edges
+  min_overlap: 120
+  hard_link_weight: 0.5
+
+splits:                        # identical to v1
+  val_months: 6
+  embargo_days: 5
+  test_blocks:
+    - ["2023-01-01", "2023-06-30"]
+    - ["2023-07-01", "2023-12-31"]
+    - ["2024-01-01", "2024-06-30"]
+    - ["2024-07-01", "2024-12-31"]
+    - ["2025-01-01", "2025-06-30"]
+    - ["2025-07-01", "2026-01-29"]
+
+model:
+  lag: 15                      # bars of history per feature channel
+  hidden: [16, 32]             # TRNet's layer sizes
+  return_clip: 5.0
+
+training:
+  seeds: [42, 43, 44]
+  learning_rate: 0.001
+  weight_decay: 0.0
+  batch_dates: 64              # bars per batch
+  max_epochs: 30
+  patience: 5
+  device: auto
+
+v2:
+  timeframes: [1d, 1h, 45m, 15m, 5m, 3m]
+  heavy: 0.10                  # heavyweight = >= 10% of its industry at train end
+  presence: 0.8                # a stock is scored if >= 80% of its window traded
+  rel_volume_window: 20
+  max_bars_per_epoch: 20000
+  min_stocks: 20               # a bar counts for cross-sectional AUC with >= 20 scored stocks

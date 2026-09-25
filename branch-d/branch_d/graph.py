@@ -30,6 +30,14 @@ blunt one: fit the graph once, on train, and never look at validation or test.
 
 `build_adjacency` therefore takes an explicit `train_dates` argument and raises
 if asked to fit on anything else.
+
+MACRO NODES. Crude oil, gold and USDINR enter as extra nodes with no sector, so
+they get no metadata edges. They connect in two ways: train-only correlation
+with a separate, lower threshold (commodity-vs-stock daily correlations sit
+around 0.1-0.3, so the stock-stock cutoff would leave them isolated), and
+curated hard links (crude -> paints, tyres, airlines, ...) passed in by the
+caller. Their `close` in `frame` must already be lagged to what was known at
+the Indian close -- see branch_d.data.loader.
 """
 from __future__ import annotations
 
@@ -60,11 +68,14 @@ class GraphLeakError(RuntimeError):
 class StockGraph:
     """A frozen adjacency over `stocks`, in their canonical order."""
 
-    stocks: tuple[str, ...]
+    stocks: tuple[str, ...]           # every node, macro nodes included
     adjacency: sp.csr_matrix          # symmetric, zero diagonal, non-negative
     normalised: sp.csr_matrix         # D^-1/2 (A + I) D^-1/2, ready for a GCN
     n_metadata_edges: int
     n_correlation_edges: int
+    macro_ids: tuple[str, ...] = ()
+    n_macro_correlation_edges: int = 0
+    n_hard_link_edges: int = 0
 
     @property
     def n_nodes(self) -> int:
@@ -131,13 +142,16 @@ def _metadata_edges(meta: pd.DataFrame, stocks: list[str]) -> sp.csr_matrix:
 
 
 def _correlation_edges(returns: pd.DataFrame, stocks: list[str],
-                       threshold: float, min_overlap: int) -> sp.csr_matrix:
-    """Soft edges where two stocks' training returns correlate above threshold.
+                       threshold: float, min_overlap: int,
+                       macro_mask: np.ndarray | None = None,
+                       macro_threshold: float | None = None) -> sp.csr_matrix:
+    """Soft edges where two nodes' training returns correlate above threshold.
 
     `returns` must already be restricted to training dates -- see build_adjacency.
     Pairs with fewer than `min_overlap` shared observations are dropped rather
     than trusted: stocks have genuinely different listing dates in this corpus,
-    and a correlation from a handful of overlapping days is noise.
+    and a correlation from a handful of overlapping days is noise. Any pair
+    touching a macro node is cut at `macro_threshold` instead of `threshold`.
     """
     wide = returns.reindex(columns=stocks)
     counts = wide.notna().astype("float64")
@@ -150,9 +164,35 @@ def _correlation_edges(returns: pd.DataFrame, stocks: list[str],
     # neighbour, which this aggregation cannot express. Magnitude only.
     corr = np.abs(corr)
     corr[overlap < min_overlap] = 0.0
-    corr[corr < threshold] = 0.0
+    cutoff = np.full(corr.shape, float(threshold))
+    if macro_mask is not None and macro_mask.any():
+        cutoff[macro_mask[:, None] | macro_mask[None, :]] = macro_threshold
+    corr[corr < cutoff] = 0.0
     np.fill_diagonal(corr, 0.0)
     return sp.csr_matrix(corr)
+
+
+def _hard_link_edges(hard_links: dict[str, list[str]], index: dict[str, int],
+                     weight: float) -> sp.csr_matrix:
+    """Curated macro -> company edges, symmetric, one edge per distinct pair."""
+    pairs: set[tuple[int, int]] = set()
+    for source, targets in hard_links.items():
+        if source not in index:
+            raise ValueError(f"hard-link source {source!r} is not a node in the graph")
+        for target in targets:
+            if target not in index:
+                raise ValueError(f"hard-link target {target!r} (from {source!r}) "
+                                 "is not a node in the graph")
+            if target != source:
+                a, b = index[source], index[target]
+                pairs.add((min(a, b), max(a, b)))
+    n = len(index)
+    if not pairs:
+        return sp.csr_matrix((n, n), dtype="float64")
+    rows = [p[0] for p in pairs] + [p[1] for p in pairs]
+    cols = [p[1] for p in pairs] + [p[0] for p in pairs]
+    return sp.coo_matrix((np.full(len(rows), weight), (rows, cols)),
+                         shape=(n, n), dtype="float64").tocsr()
 
 
 def normalise(adjacency: sp.csr_matrix) -> sp.csr_matrix:
@@ -174,12 +214,17 @@ def normalise(adjacency: sp.csr_matrix) -> sp.csr_matrix:
 
 def build_adjacency(frame: pd.DataFrame, train_dates: pd.DatetimeIndex,
                     correlation_threshold: float = 0.5,
-                    min_overlap: int = 120) -> StockGraph:
+                    min_overlap: int = 120,
+                    macro_ids: tuple[str, ...] = (),
+                    macro_correlation_threshold: float | None = None,
+                    hard_links: dict[str, list[str]] | None = None,
+                    hard_link_weight: float = 0.5) -> StockGraph:
     """Build the frozen graph, fitting correlations on `train_dates` only.
 
     `frame` may span every split -- the stock list and metadata come from all of
     it, because knowing that a company exists and what sector it is in leaks
-    nothing. Only the correlation estimate is restricted.
+    nothing. Only the correlation estimate is restricted. Hard links are fixed
+    domain knowledge chosen before any data is seen, so they carry no leak.
     """
     frame = frame.copy()
     frame["date"] = pd.to_datetime(frame["date"])
@@ -209,19 +254,36 @@ def build_adjacency(frame: pd.DataFrame, train_dates: pd.DatetimeIndex,
 
     wide = train_rows.pivot_table(index="date", columns="company_id",
                                   values="close")
-    returns = wide.sort_index().pct_change()
+    # fill_method=None: a missing day stays missing. The old default padded it,
+    # inventing a zero return and deflating every correlation it touched.
+    returns = wide.sort_index().pct_change(fill_method=None)
 
+    missing = set(macro_ids) - set(stocks)
+    if missing:
+        raise ValueError(f"macro ids not present in frame: {sorted(missing)}")
+    macro_mask = np.isin(stocks, list(macro_ids))
+    if macro_correlation_threshold is None:
+        macro_correlation_threshold = correlation_threshold
+
+    index = {s: i for i, s in enumerate(stocks)}
     meta_edges = _metadata_edges(meta, stocks)
     corr_edges = _correlation_edges(returns, stocks, correlation_threshold,
-                                    min_overlap)
-    adjacency = sp.csr_matrix(meta_edges + corr_edges)
+                                    min_overlap, macro_mask,
+                                    macro_correlation_threshold)
+    hard_edges = _hard_link_edges(hard_links or {}, index, hard_link_weight)
+    adjacency = sp.csr_matrix(meta_edges + corr_edges + hard_edges)
     adjacency.setdiag(0.0)
     adjacency.eliminate_zeros()
 
+    upper = sp.triu(corr_edges).tocoo()
+    n_macro_corr = int((macro_mask[upper.row] | macro_mask[upper.col]).sum())
     return StockGraph(
         stocks=tuple(stocks),
         adjacency=adjacency,
         normalised=normalise(adjacency),
         n_metadata_edges=int(meta_edges.nnz // 2),
         n_correlation_edges=int(corr_edges.nnz // 2),
+        macro_ids=tuple(s for s in stocks if s in set(macro_ids)),
+        n_macro_correlation_edges=n_macro_corr,
+        n_hard_link_edges=int(hard_edges.nnz // 2),
     )

@@ -1,0 +1,49 @@
+# Branch D pre-registered configuration. Frozen by BRANCH_D_PREREGISTERED_GATE.md:
+# any change here is a new experiment and needs a new gate.
+experiment_name: branch_d_trnet_macro_v2   # v1 aborted before any result: calendar defect
+
+data:
+  stock_corpus: ../branch-b/data/full_daily_corpus.parquet   # verified corpus, cross-check PASS 529/529
+  macro_dir: ../data/macro
+  macro_files:
+    "macro:CRUDEOIL": CRUDE_OIL.csv
+    "macro:GOLD": GOLD.csv
+    "macro:USDINR": USDINR.csv
+  start: "2021-01-01"          # 2020 carries day/month-swapped sessions; see branch_d/data/quality.py
+  end: "2026-01-29"            # last date the macro CSVs cover
+  macro_max_staleness_days: 7
+  min_coverage: 0.5            # a trading date has bars for >= half of listed companies
+  max_phantom_bars: 20         # companies with more bars than this on phantom dates are excluded
+
+graph:
+  correlation_threshold: 0.5           # stock-stock
+  macro_correlation_threshold: 0.15    # any pair touching a macro node
+  min_overlap: 120
+  hard_link_weight: 0.5
+
+splits:
+  val_months: 6
+  embargo_days: 5
+  test_blocks:
+    - ["2023-01-01", "2023-06-30"]
+    - ["2023-07-01", "2023-12-31"]
+    - ["2024-01-01", "2024-06-30"]
+    - ["2024-07-01", "2024-12-31"]
+    - ["2025-01-01", "2025-06-30"]
+    - ["2025-07-01", "2026-01-29"]
+
+model:
+  lag: 15                  # TRNet tested 7/15/30; 15 is pre-registered, the others are not run
+  hidden: [16, 32]         # TRNet's layer sizes
+  return_clip: 5.0
+
+training:
+  seeds: [42, 43, 44]
+  learning_rate: 0.001
+  weight_decay: 0.0
+  batch_dates: 32
+  max_epochs: 60
+  patience: 10
+  device: auto
+
+variants: [full, stock_graph, no_graph]
