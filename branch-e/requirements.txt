@@ -1,13 +1,8 @@
-# Install into a Python 3.12 environment, mirroring branch-a/branch-b's setup pattern.
-requests>=2.31,<3.0
-python-dotenv>=1.0,<2.0
-pandas>=2.2,<3.0
-tqdm>=4.66,<5.0
-
-# FinBERT scoring. Installs CPU-only torch by default; if you have a CUDA GPU
-# (same as branch-b's setup), install the matching torch build first --
-# see https://pytorch.org/get-started/locally/ -- before installing this file.
-transformers>=4.40,<5.0
-torch>=2.4,<3.0
-
-pytest>=8.0,<9.0
+requests>=2.32.0
+python-dotenv>=1.0.1
+google-genai>=1.0.0
+gspread>=6.1.2
+google-auth>=2.34.0
+google-auth-oauthlib>=1.2.0
+pdfplumber>=0.11.4
+tenacity>=8.5.0
