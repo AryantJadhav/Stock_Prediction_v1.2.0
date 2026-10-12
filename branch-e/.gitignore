@@ -23,3 +23,8 @@ desktop.ini
 
 # --- scraped output (main.py writes CSVs here) ---
 data/
+
+# --- trained models and run outputs stay on this PC ---
+models/
+artifacts/
+.hf_cache/

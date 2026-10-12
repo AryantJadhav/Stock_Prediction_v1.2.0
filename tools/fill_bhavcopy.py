@@ -12,7 +12,8 @@ same data NSE's bhavcopy MCP service serves.
 - Keeps each downloaded zip in data/bhavcopy/ (gitignored); a day already on disk is not
   downloaded again.
 - Weekends and holidays have no file (404) and are skipped.
-- Only the UDiFF format (NSE's format since 2024-07-08) is read.
+- Reads both NSE formats: UDiFF (since 2024-07-08) and the older cmDDMONYYYYbhav.csv
+  (before that), so history back to 2021 and earlier can be filled.
 """
 from __future__ import annotations
 
@@ -33,6 +34,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "bhavcopy"
 URL = "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{ymd}_F_0000.csv.zip"
+OLD_URL = "https://nsearchives.nseindia.com/content/historical/EQUITIES/{yyyy}/{mon}/cm{dd}{mon}{yyyy}bhav.csv.zip"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36")
 UDIFF_START = dt.date(2024, 7, 8)
@@ -76,15 +78,27 @@ def connect():
                            password=pw, database="stock_data", connect_timeout=10, autocommit=False)
 
 
+def file_name(day: dt.date) -> str:
+    if day >= UDIFF_START:
+        return f"BhavCopy_NSE_CM_0_0_0_{day:%Y%m%d}_F_0000.csv.zip"
+    return f"cm{day:%d}{day.strftime('%b').upper()}{day:%Y}bhav.csv.zip"
+
+
+def file_url(day: dt.date) -> str:
+    if day >= UDIFF_START:
+        return URL.format(ymd=f"{day:%Y%m%d}")
+    return OLD_URL.format(yyyy=f"{day:%Y}", mon=day.strftime("%b").upper(), dd=f"{day:%d}")
+
+
 def download(day: dt.date, session: requests.Session) -> bytes | None:
     """The day's zip from cache or NSE; None if NSE has no file (weekend / holiday)."""
-    name = f"BhavCopy_NSE_CM_0_0_0_{day:%Y%m%d}_F_0000.csv.zip"
+    name = file_name(day)
     cached = CACHE / name
     if cached.exists():
         return cached.read_bytes()
     for attempt in range(4):
         try:
-            r = session.get(URL.format(ymd=f"{day:%Y%m%d}"), headers={"User-Agent": UA}, timeout=30)
+            r = session.get(file_url(day), headers={"User-Agent": UA}, timeout=30)
         except requests.RequestException:
             time.sleep(3 * (attempt + 1))
             continue
@@ -111,6 +125,18 @@ def parse(blob: bytes, day: dt.date) -> list[tuple]:
     reader = csv.DictReader(io.StringIO(z.read(name).decode("utf-8-sig")))
     now = dt.datetime.now().replace(microsecond=0)
     rows = []
+    if "SYMBOL" in (reader.fieldnames or []):          # pre-2024-07-08 format
+        for r in reader:
+            if not (r.get("SYMBOL") or "").strip():
+                continue
+            trade = dt.datetime.strptime(r["TIMESTAMP"].strip(), "%d-%b-%Y").date()
+            if trade != day:
+                raise ValueError(f"{name}: row dated {trade}, expected {day}")
+            rows.append((trade, r["SYMBOL"].strip(), r["SERIES"].strip(), (r.get("ISIN") or "").strip(),
+                         "", "STK", _num(r["OPEN"]), _num(r["HIGH"]), _num(r["LOW"]), _num(r["CLOSE"]),
+                         _num(r.get("LAST")), _num(r.get("PREVCLOSE")), _num(r.get("TOTTRDQTY")),
+                         _num(r.get("TOTTRDVAL")), _num(r.get("TOTALTRADES")), name[:64], now))
+        return rows
     for r in reader:
         trade = dt.date.fromisoformat(r["TradDt"].strip())
         if trade != day:
@@ -129,8 +155,6 @@ def main() -> int:
     p.add_argument("--end", default=dt.date.today().isoformat())
     a = p.parse_args()
     start, end = dt.date.fromisoformat(a.start), dt.date.fromisoformat(a.end)
-    if start < UDIFF_START:
-        sys.exit(f"--start must be on or after {UDIFF_START} (older files use a different format)")
 
     conn = connect()
     with conn.cursor() as cur:
@@ -145,7 +169,7 @@ def main() -> int:
     while day <= end:
         if day.weekday() < 5:
             days += 1
-            was_cached = (CACHE / f"BhavCopy_NSE_CM_0_0_0_{day:%Y%m%d}_F_0000.csv.zip").exists()
+            was_cached = (CACHE / file_name(day)).exists()
             blob = download(day, session)
             if blob is not None:
                 rows = parse(blob, day)
