@@ -1,4 +1,45 @@
-# BSE Announcement Impact Pipeline
+# Branch E — Sentiment (FinBERT + Off-Policy PPO)
+
+Reads NSE corporate announcements with FinBERT and learns to flag the rare ones followed by
+a crash (the stock falling 5 %+ more than the market in its next session). An off-policy PPO
+step penalises missed crashes, as the synopsis describes. Judged by
+[`BRANCH_E_PREREGISTERED_GATE.md`](BRANCH_E_PREREGISTERED_GATE.md), frozen before training.
+
+```
+nse_scraper.py         NSE announcements API (BSE's blocks automated clients: HTTP 403)
+backfill.py            announcement history, one CSV per month -> data/nse/ (gitignored)
+main.py                scrape a few days to CSV (--source nse|bse)
+branch_e/
+  settings.py          every number that decides the result
+  prices.py            NSE bhavcopy (stock_data.nse_bhavcopy_daily) -> returns, market, liquidity
+  announcements.py     reaction-day timing rule, crash labels, splits
+  finbert.py           ProsusAI/finbert probabilities + [CLS] vectors, cached
+  heads.py             plain and Combo Loss classifiers
+  ppo.py               off-policy PPO with crash-miss penalties
+  metrics.py, gate.py  event-level scoring, the pre-registered gate
+  pipeline.py          end to end
+run_branch_e.py        runs the gate experiment
+tests/                 leak guards and a synthetic end-to-end run
+```
+
+Run (uses the shared `../branch-c/.venv`, torch + CUDA + transformers):
+
+```bash
+python backfill.py                       # announcements (resumable)
+python ../tools/fill_bhavcopy.py --start 2021-01-01   # daily prices into stock_data
+python -m pytest -q tests
+python run_branch_e.py
+```
+
+Outputs (gitignored): `artifacts/gate_run/{results.json, scores.parquet}`, FinBERT cache in
+`artifacts/finbert/`, models in `models/current/` with `CHECKSUMS.sha256`.
+
+---
+
+The original BSE announcement tool this branch started from follows (its Gemini, Sheets
+and Telegram files are kept; `main.py` was reduced to scraping).
+
+## BSE Announcement Impact Pipeline (original tool)
 
 Scrapes every corporate announcement from BSE, scores its likely share-price impact with
 Gemini, logs the lot to Google Sheets, and pushes the material ones to Telegram.
