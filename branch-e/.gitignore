@@ -1,12 +1,25 @@
-# Secrets -- never commit the real key, only .env.example
+# --- secrets: never commit these ---
 .env
+service_account.json
+client_secret*.json
+*.pem
 
-# Python
-__pycache__/
-*.pyc
+# --- local state (includes the cached Google refresh token) ---
+.state/
+
+# --- python ---
 .venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
 
-# Local outputs (news pulls / model caches) -- regenerate, don't version
+# --- editors / OS ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# --- scraped output (main.py writes CSVs here) ---
 data/
-artifacts/
-.hf_cache/
