@@ -3,8 +3,8 @@ import { ApiError, api, messageOf } from '../lib/api'
 import { integer, price } from '../lib/format'
 import { useStored } from '../lib/hooks'
 import { Notice, Panel, Spinner } from './ui'
-import { PERIOD_HINTS, PERIOD_LABELS, PREDICTION_PERIODS } from '../lib/types'
-import type { Decision, Prediction, PredictionPeriod, Timeframe } from '../lib/types'
+import { HORIZON_LABELS, INTRADAY_HORIZONS, PERIOD_HINTS, PERIOD_LABELS, PREDICTION_PERIODS, apiPeriod } from '../lib/types'
+import type { Decision, IntradayHorizon, Prediction, PredictionPeriod, Timeframe } from '../lib/types'
 
 /**
  * The prediction panel: plumbing only. No model is designated production-ready yet (see the
@@ -23,7 +23,7 @@ interface Failure {
   code?: string
 }
 
-function usePrediction(symbol: string, timeframe: Timeframe, period: PredictionPeriod) {
+function usePrediction(symbol: string, timeframe: Timeframe, period: string) {
   const [data, setData] = useState<Prediction | null>(null)
   const [failure, setFailure] = useState<Failure | null>(null)
   const [loading, setLoading] = useState(true)
@@ -139,7 +139,7 @@ function rupees(value: number | null): string {
 }
 
 /** The decision layer's trading view: where the stock ranks today and what the fuzzy controller would do. */
-function DecisionView({ decision }: { decision: Decision }) {
+function DecisionView({ decision, horizonBars }: { decision: Decision; horizonBars: number }) {
   const better = Math.round(decision.rank_pct * 100)
   const news = decision.news_risk
   return (
@@ -162,8 +162,8 @@ function DecisionView({ decision }: { decision: Decision }) {
             ? `${shortStamp(decision.decided_at)} bar close`
             : `${shortDate(decision.decided_at)} close`} · {decision.about}</dd>
         </div>
-        {decision.bars_left != null && decision.bars_left < 4 && (
-          <div><dt>Too late today</dt><dd>Under an hour of trading left; no new intraday position</dd></div>
+        {decision.bars_left != null && decision.bars_left < horizonBars && (
+          <div><dt>Too late today</dt><dd>The session ends before this look-ahead; no new intraday position</dd></div>
         )}
       </dl>
       <p className="hint">Research output ({decision.gate}). Use for paper trading, not as investment advice.</p>
@@ -200,16 +200,33 @@ function PeriodPicker({ period, onChange }: { period: PredictionPeriod; onChange
   )
 }
 
+/** Under Intraday: how far ahead -- 5, 15 or 45 minutes. */
+function HorizonPicker({ horizon, onChange }: { horizon: IntradayHorizon; onChange: (h: IntradayHorizon) => void }) {
+  return (
+    <div className="seg" role="group" aria-label="Intraday horizon">
+      {INTRADAY_HORIZONS.map((h) => (
+        <button key={h} type="button" className={h === horizon ? 'on' : ''} aria-pressed={h === horizon}
+          title={`Next ${HORIZON_LABELS[h]}`} onClick={() => onChange(h)}>
+          {HORIZON_LABELS[h]}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export function PredictionPanel({ symbol, timeframe }: { symbol: string; timeframe: Timeframe }) {
   const [period, setPeriod] = useStored<PredictionPeriod>('stockpulse.predictionPeriod', 'short', PREDICTION_PERIODS)
-  const { data, failure, loading, busy, predictedAt, predict } = usePrediction(symbol, timeframe, period)
-  const subtitle = `${PERIOD_LABELS[period]} · ${PERIOD_HINTS[period]}${data ? ` · ${data.experiment}` : ' · no model connected yet'}`
+  const [horizon, setHorizon] = useStored<IntradayHorizon>('stockpulse.intradayHorizon', '15m', INTRADAY_HORIZONS)
+  const { data, failure, loading, busy, predictedAt, predict } = usePrediction(symbol, timeframe, apiPeriod(period, horizon))
+  const hint = period === 'intraday' ? `Next ${HORIZON_LABELS[horizon]}, closed the same day` : PERIOD_HINTS[period]
+  const subtitle = `${PERIOD_LABELS[period]} · ${hint}${data ? ` · ${data.experiment}` : ' · no model connected yet'}`
 
   return (
     <Panel className="prediction-panel" title="Prediction" subtitle={subtitle}
       actions={
         <div className="prediction-actions">
           <PeriodPicker period={period} onChange={setPeriod} />
+          {period === 'intraday' && <HorizonPicker horizon={horizon} onChange={setHorizon} />}
           <button type="button" className="btn primary" onClick={predict} disabled={busy || loading}>
             {busy ? 'Predicting…' : 'Predict'}
           </button>
@@ -242,7 +259,7 @@ export function PredictionPanel({ symbol, timeframe }: { symbol: string; timefra
             </p>
           )}
           {data.decision ? (
-            <DecisionView decision={data.decision} />
+            <DecisionView decision={data.decision} horizonBars={data.horizon_bars} />
           ) : (
             <dl className="kv">
               <div><dt>Last close</dt><dd>{price(data.last_close)}</dd></div>

@@ -4,15 +4,25 @@ export type Exchange = 'NC' | 'BC'
 export type Timeframe = '1m' | '3m' | '5m' | '15m' | '30m' | '45m' | '1h' | '1d'
 export const TIMEFRAMES: readonly Timeframe[] = ['1m', '3m', '5m', '15m', '30m', '45m', '1h', '1d']
 
-/** The decision layer's three time periods (assembler/decision): intraday = the next hour,
- * short term = 1-2 weeks, long term = 1-6 months. */
+/** The decision layer's three time periods (assembler/decision): intraday = the next 5, 15 or 45
+ * minutes (see INTRADAY_HORIZONS), short term = 1-2 weeks, long term = 1-6 months. */
 export type PredictionPeriod = 'intraday' | 'short' | 'long'
 export const PREDICTION_PERIODS: readonly PredictionPeriod[] = ['intraday', 'short', 'long']
 export const PERIOD_LABELS: Record<PredictionPeriod, string> = { intraday: 'Intraday', short: 'Short Term', long: 'Long Term' }
 export const PERIOD_HINTS: Record<PredictionPeriod, string> = {
-  intraday: 'Next hour, closed the same day',
+  intraday: 'Next 5, 15 or 45 minutes, closed the same day',
   short: 'Next 1-2 weeks',
   long: 'Next 1-6 months',
+}
+
+/** Intraday look-aheads: one model each (assembler/decision/intraday_multi.py). */
+export type IntradayHorizon = '5m' | '15m' | '45m'
+export const INTRADAY_HORIZONS: readonly IntradayHorizon[] = ['5m', '15m', '45m']
+export const HORIZON_LABELS: Record<IntradayHorizon, string> = { '5m': '5 min', '15m': '15 min', '45m': '45 min' }
+
+/** The `period` the prediction API is asked for. */
+export function apiPeriod(period: PredictionPeriod, horizon: IntradayHorizon): string {
+  return period === 'intraday' ? `intraday_${horizon}` : period
 }
 
 /**

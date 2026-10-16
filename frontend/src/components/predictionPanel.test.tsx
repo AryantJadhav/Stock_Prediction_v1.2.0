@@ -57,7 +57,22 @@ describe('PredictionPanel', () => {
     panel()
     await direction()
     expect(screen.getByRole('button', { name: 'Intraday' })).toHaveAttribute('aria-pressed', 'true')
-    expect(api.fetchMock.mock.calls.some(([url]) => String(url).endsWith('&period=intraday'))).toBe(true)
+    expect(api.fetchMock.mock.calls.some(([url]) => String(url).endsWith('&period=intraday_15m'))).toBe(true)
+  })
+
+  it('under Intraday offers 5, 15 and 45 minutes, asks for the chosen one and remembers it', async () => {
+    const api = mockApi({ 'GET /api/prediction': PREDICTION })
+    panel()
+    await direction()
+    expect(screen.queryByRole('group', { name: 'Intraday horizon' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Intraday' }))
+    const group = screen.getByRole('group', { name: 'Intraday horizon' })
+    expect([...group.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['5 min', '15 min', '45 min'])
+    expect(screen.getByRole('button', { name: '15 min' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getByRole('button', { name: '5 min' }))
+    await direction()
+    expect(api.fetchMock.mock.calls.some(([url]) => String(url).endsWith('&period=intraday_5m'))).toBe(true)
+    expect(localStorage.getItem('stockpulse.intradayHorizon')).toBe('5m')
   })
 
   it('shows the direction, confidence, and every probability the model returned', async () => {

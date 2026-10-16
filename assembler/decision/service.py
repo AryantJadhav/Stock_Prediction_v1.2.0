@@ -4,10 +4,11 @@ http://127.0.0.1:8100). Loopback only; the backend proxies it behind its own sig
     python -m assembler.decision.service            # serves until stopped
 
 GET /health                       which decisions are loaded, and from when
-GET /predict?symbol=&timeframe=&period=intraday|short|long[&asOf=]
+GET /predict?symbol=&timeframe=&period=intraday_5m|intraday_15m|intraday_45m|short|long[&asOf=]
+                                  (period=intraday is kept as an alias of intraday_15m)
 
 It serves the decision layer's latest decisions, written by `assembler.decision.live` (short and
-long term, after a close) and `assembler.decision.intraday_live` (every 15 minutes in market hours)
+long term, after a close) and `assembler.decision.intraday_live` (every 5 minutes in market hours)
 to artifacts/live/<period>_latest.parquet: every stock's composite confidence S from the
 saved XGBoost models, its rank that day, and the Fuzzy Logic controller's position size,
 stop and target for the configured fund. Files are re-read whenever they change, so a new
@@ -32,16 +33,24 @@ from assembler.decision.settings import OUT
 
 LIVE = OUT / "live"
 PERIODS = {
-    "intraday": {"file": "intraday_latest.parquet", "label": "Intraday", "horizon": 4,
-                 "about": "next hour (4 x 15-minute bars), closed the same day",
-                 "gate": "gate FAIL: the one-hour edge was below trading costs, and Branch D alone ranked better"},
+    "intraday_5m": {"file": "intraday_5m_latest.parquet", "label": "Intraday 5 min", "horizon": 1, "bar": 5,
+                    "about": "next 5 minutes (one 5-minute bar), closed the same day",
+                    "gate": "gate FAIL: moves smaller than trading costs, and Branch D alone ranked better"},
+    "intraday_15m": {"file": "intraday_15m_latest.parquet", "label": "Intraday 15 min", "horizon": 1, "bar": 15,
+                     "about": "next 15 minutes (one 15-minute bar), closed the same day",
+                     "gate": "gate FAIL: moves smaller than trading costs, and Branch D alone ranked better"},
+    "intraday_45m": {"file": "intraday_45m_latest.parquet", "label": "Intraday 45 min", "horizon": 3, "bar": 15,
+                     "about": "next 45 minutes (three 15-minute bars), closed the same day",
+                     "gate": "gate FAIL: moves smaller than trading costs, and Branch D alone ranked better"},
     "short": {"file": "short_term_latest.parquet", "label": "Short Term", "horizon": 10,
               "about": "next 10 sessions (1-2 weeks)", "gate": "gate FAIL on its significance test only; beats every single branch"},
     "long": {"file": "long_term_latest.parquet", "label": "Long Term", "horizon": 63,
              "about": "next 63 sessions (about 3 months)", "gate": "gate FAIL: plain 12-1 momentum ranked better"},
 }
+ALIASES = {"intraday": "intraday_15m"}          # the app's older single Intraday button
+
 BUY, AVOID = 0.55, 0.45
-INTRADAY_REASON = ("No intraday decision for today yet. They are made every 15 minutes during market hours "
+INTRADAY_REASON = ("No intraday decision for today yet. They are made every 5 minutes during market hours "
                    "(python -m assembler.decision.intraday_live --loop, started by start.ps1) from the bars the "
                    "app's live recorder saves, which needs an active broker session.")
 
@@ -71,10 +80,12 @@ def _num(x, digits=4):
 
 
 def decide(store: Store, symbol: str, timeframe: str, period: str, fund: float) -> tuple[int, dict]:
+    period = ALIASES.get(period, period)
     if period not in PERIODS:
-        return 400, {"error": "period must be one of: intraday, short, long.", "reason": "bad_request"}
+        return 400, {"error": f"period must be one of: {', '.join(PERIODS)}.", "reason": "bad_request"}
+    intraday = period.startswith("intraday")
     df, mtime = store.get(period)
-    if period == "intraday" and (df is None or pd.Timestamp(df["date"].max()).normalize() != pd.Timestamp.now().normalize()):
+    if intraday and (df is None or pd.Timestamp(df["date"].max()).normalize() != pd.Timestamp.now().normalize()):
         last = "" if df is None else f" The last one was made on the {pd.Timestamp(df['date'].max()):%d %b %H:%M} bar."
         return 422, {"error": INTRADAY_REASON + last, "reason": "insufficient_data"}
     if df is None:
@@ -87,8 +98,8 @@ def decide(store: Store, symbol: str, timeframe: str, period: str, fund: float) 
     s = float(r["S"])
     direction = "UP" if s >= BUY else "DOWN" if s <= AVOID else "NEUTRAL"
     stamp = pd.Timestamp(r["date"])
-    if period == "intraday":                       # decided at the close of a 15-minute bar
-        end = stamp + pd.Timedelta(minutes=15)
+    if intraday:                                   # decided at the close of an intraday bar
+        end = stamp + pd.Timedelta(minutes=PERIODS[period]["bar"])
         day, window_end = end.strftime("%Y-%m-%dT%H:%M"), end.strftime("%Y-%m-%dT%H:%M:%S")
     else:                                          # decided at a daily close
         day, window_end = stamp.date().isoformat(), f"{stamp.date().isoformat()}T15:30:00"
@@ -133,7 +144,7 @@ def make_handler(store: Store, fund: float):
                 for p in PERIODS:
                     df, mtime = store.get(p)
                     loaded[p] = None if df is None else {
-                        "stocks": len(df), "decided_at": str(pd.Timestamp(df["date"].max()).date()),
+                        "stocks": len(df), "decided_at": str(pd.Timestamp(df["date"].max())),
                         "file_updated": datetime.fromtimestamp(mtime).strftime("%Y-%m-%d %H:%M:%S")}
                 self._send(200, {"status": "ok", "service": "decision-layer", "fund": fund, "periods": loaded,
                                  "intraday": INTRADAY_REASON})
