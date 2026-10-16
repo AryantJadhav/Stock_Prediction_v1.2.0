@@ -64,8 +64,9 @@ def features_for(texts: pd.Series, s: Settings = SETTINGS, cache: Path = CACHE,
     store = cache / "features.npz"
     known: dict[str, int] = {}
     if store.exists():
-        z = np.load(store, allow_pickle=False)
-        old_keys, old_p, old_c = z["keys"], z["probs"], z["cls"]
+        # Read everything and close the file: on Windows an open .npz cannot be replaced below.
+        with np.load(store, allow_pickle=False) as z:
+            old_keys, old_p, old_c = z["keys"].copy(), z["probs"].copy(), z["cls"].copy()
         known = {k: i for i, k in enumerate(old_keys)}
     else:
         old_keys, old_p, old_c = np.array([], dtype="<U16"), np.zeros((0, 3), np.float32), np.zeros((0, 768), np.float16)

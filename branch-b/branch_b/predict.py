@@ -310,7 +310,11 @@ def run_production_inference(
     #                            simple returns approximates compounding; at
     #                            intraday magnitudes (~0.001 per bar) the error
     #                            is far below the model's own.
-    if DAILY_TARGET == "close_return":
+    # Read the target from the LOADED checkpoint, not the module default: a model
+    # trained on returns must not be read as price levels (that turned every
+    # forecast into ~ -100 %).
+    target = ds_params.get("target", DAILY_TARGET)
+    if target == "close_return":
         pred_ret = np.cumsum(pred, axis=1)          # cumulative return, (N,H,Q)
         pred_level = None                            # derived from the anchor below
     else:

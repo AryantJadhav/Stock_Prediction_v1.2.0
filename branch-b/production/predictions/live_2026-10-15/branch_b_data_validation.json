@@ -1,0 +1,12 @@
+{
+  "status": "PASSED",
+  "validation_timestamp": "2026-10-16T06:12:17.374730+00:00",
+  "total_input_rows": 752587,
+  "total_input_companies": 529,
+  "date_range": [
+    "2020-01-06 00:00:00",
+    "2026-10-29 00:00:00"
+  ],
+  "issues": [],
+  "warnings": []
+}
