@@ -21,8 +21,9 @@ from ..market.timeframes import is_timeframe
 router = APIRouter(prefix="/api/prediction", tags=["prediction"])
 
 _SYMBOL = re.compile(r"^[A-Za-z0-9&._-]{1,32}$")
-# The decision layer's three time periods (assembler/decision): the next hour, 1-2 weeks, 1-6 months.
-PERIODS = ("intraday", "short", "long")
+# The decision layer's time periods (assembler/decision): intraday for the next 5, 15 or 45 minutes
+# ("intraday" alone = 15 minutes, kept for older clients), 1-2 weeks, 1-6 months.
+PERIODS = ("intraday_5m", "intraday_15m", "intraday_45m", "intraday", "short", "long")
 
 
 @router.get("/status")
@@ -42,5 +43,5 @@ async def predict(request: Request, symbol: str = Query(...), timeframe: str = Q
     if not is_timeframe(timeframe):
         raise AppError(400, "timeframe must be one of the chart's timeframes (1m, 3m, 5m, 15m, 30m, 45m, 1h, 1d).")
     if period not in PERIODS:
-        raise AppError(400, "period must be one of: intraday, short, long.")
+        raise AppError(400, f"period must be one of: {', '.join(PERIODS)}.")
     return await request.app.state.prediction.predict(clean_symbol, timeframe, asOf, period)

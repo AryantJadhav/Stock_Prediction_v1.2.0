@@ -173,8 +173,8 @@ if ($serviceUp) {
 }
 
 # --- live intraday decisions -----------------------------------------------
-# Every 15 minutes in market hours: today's recorded bars -> Branches A, D, E -> intraday layer.
-# It sleeps outside 09:30-15:15 IST. Skipped if one is already running.
+# Every 5 minutes in market hours: today's recorded bars -> Branches D, E -> the 5, 15 and 45 minute
+# intraday models. It sleeps outside 09:20-15:25 IST. Skipped if one is already running.
 $intradayRunning = Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue |
     Where-Object { $_.CommandLine -like '*assembler.decision.intraday_live*' }
 if ($intradayRunning) {

@@ -120,4 +120,35 @@ def test_service_answers_from_the_latest_decisions(tmp_path):
     assert body["direction"] == "NEUTRAL" and body["decision"]["news_risk"] is None
     assert decide(store, "NOPE", "5m", "short", 1e6)[1]["reason"] == "model_missing"
     assert decide(store, "ABDL", "5m", "long", 1e6)[1]["reason"] == "model_missing"        # no long file yet
-    assert decide(store, "ABDL", "5m", "intraday", 1e6)[0] == 422
+    assert decide(store, "ABDL", "5m", "intraday_15m", 1e6)[0] == 422
+
+
+def test_service_serves_each_intraday_horizon_from_its_own_file(tmp_path):
+    from assembler.decision.service import Store, decide
+    bar = pd.Timestamp.now().normalize() + pd.Timedelta(hours=11, minutes=30)
+    base = {"symbol": ["ABDL"], "rank_pct": [1.0], "universe": 1, "close_raw": [739.25], "atr_raw": 0.004,
+            "e_risk_5d": [0.0], "stop_pct": 0.004, "target_pct": 0.006, "risk_reward": [1.6], "allocation": [0.5],
+            "fraction": [0.05], "amount": [50000.0], "shares": [67], "stop_price": [736.3], "target_price": [743.7]}
+    for name, s, left in (("5m", 0.60, 44), ("15m", 0.40, 14), ("45m", 0.50, 2)):
+        pd.DataFrame({**base, "date": [bar], "S": [s], "bars_left": [left]}).to_parquet(
+            tmp_path / f"intraday_{name}_latest.parquet", index=False)
+    store = Store(tmp_path)
+    s5, b5 = decide(store, "ABDL", "5m", "intraday_5m", 1e6)
+    assert s5 == 200 and b5["direction"] == "UP" and b5["horizon_bars"] == 1
+    assert b5["window_end"].endswith("11:35:00")                     # the 5-minute bar's close
+    _, b15 = decide(store, "ABDL", "5m", "intraday_15m", 1e6)
+    assert b15["direction"] == "DOWN" and b15["window_end"].endswith("11:45:00")
+    _, b45 = decide(store, "ABDL", "5m", "intraday_45m", 1e6)
+    assert b45["horizon_bars"] == 3 and b45["decision"]["bars_left"] == 2
+    _, alias = decide(store, "ABDL", "5m", "intraday", 1e6)           # older clients: 15 minutes
+    assert alias["period"] == "intraday_15m"
+    assert decide(store, "ABDL", "5m", "intraday_1h", 1e6)[0] == 400
+
+
+def test_live_intraday_never_scores_a_bar_still_being_formed():
+    from assembler.decision.intraday_live import closed_bars
+    m = pd.DataFrame({"minute": pd.date_range("2026-10-16 10:00", "2026-10-16 10:16", freq="min")})
+    now = pd.Timestamp("2026-10-16 10:16:20")
+    assert closed_bars(m, 5, now)["minute"].max() == pd.Timestamp("2026-10-16 10:14")
+    assert closed_bars(m, 15, now)["minute"].max() == pd.Timestamp("2026-10-16 10:14")
+    assert closed_bars(m, 15, pd.Timestamp("2026-10-16 10:14:59")).empty      # the 10:00 bar is still open

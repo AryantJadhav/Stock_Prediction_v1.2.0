@@ -114,14 +114,14 @@ def test_the_period_defaults_to_short_term(app):
     assert calls[0].url.params["period"] == "short"
 
 
-@pytest.mark.parametrize("period", ["intraday", "short", "long"])
+@pytest.mark.parametrize("period", ["intraday_5m", "intraday_15m", "intraday_45m", "intraday", "short", "long"])
 def test_each_period_is_forwarded_to_the_model(app, period):
     calls = wire(app, {"/predict": PREDICTION})
     assert app.get(f"/api/prediction?symbol=RELIANCE&period={period}", headers=app.h).status_code == 200
     assert calls[0].url.params["period"] == period
 
 
-@pytest.mark.parametrize("bad", ["", "medium", "LONG", "short "])
+@pytest.mark.parametrize("bad", ["", "medium", "LONG", "short ", "intraday_1h", "intraday_5"])
 def test_an_unknown_period_is_refused(app, bad):
     calls = wire(app, {"/predict": PREDICTION})
     response = app.get(f"/api/prediction?symbol=RELIANCE&period={bad}", headers=app.h)
