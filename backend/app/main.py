@@ -140,7 +140,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # Fills in today's gap before this process started watching a symbol, from Sharekhan's own
         # trailing intraday window -- set on the hub now that the pieces it needs all exist.
         app.state.hub.catchup = TodayCatchup(client=app.state.sharekhan, session=app.state.broker,
-                                             store=store, builder=app.state.builder)
+                                             store=store, builder=app.state.builder, now=now_ist)
         app.state.probe = IntervalProbe(app.state.sharekhan, store, credentials)
         app.state.ingest = HistoricalIngest(
             client=app.state.sharekhan, store=store, probe=app.state.probe, credentials=credentials,

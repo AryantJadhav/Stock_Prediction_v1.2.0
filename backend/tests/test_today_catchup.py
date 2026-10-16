@@ -26,7 +26,7 @@ def build(responses=None, default=None, store=None, session=None, builder=None, 
     broker = Broker(responses=responses, default=default)
     client, http = broker.client()
     catchup = TodayCatchup(client=client, session=session or usable_session(), store=store or FakeStore(),
-                           builder=builder or CandleBuilder(clock))
+                           builder=builder or CandleBuilder(clock), now=clock)
     return catchup, broker, http
 
 
@@ -125,7 +125,7 @@ async def test_a_missing_session_is_retried_later_rather_than_cached_as_a_perman
     store = FakeStore()
     store.settings["interval"] = "1minute"
     builder = CandleBuilder(lambda: NOW)
-    session = BrokerSession("primary")   # not connected yet
+    session = BrokerSession("primary", clock=lambda: NOW)   # not connected yet
     catchup, broker, http = build(default=lambda *a: {"data": bar_rows("22/9/2026", ["9:15:0"])},
                                   store=store, session=session, builder=builder)
     await catchup.ensure("NC2885", "NC", "2885")

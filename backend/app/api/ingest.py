@@ -191,6 +191,12 @@ def build_routers() -> list[APIRouter]:
     async def universe_coverage(request: Request, user: str = Depends(current_user)) -> dict[str, Any]:
         return await _db(request.app.state.universe.coverage)
 
+    @universe.post("/remove-empty")
+    async def universe_remove_empty(request: Request, user: str = Depends(current_user)) -> dict[str, Any]:
+        """Drops companies whose price table has no rows. Irreversible: a removed symbol is a fresh
+        candidate again on the next scan."""
+        return await _db(request.app.state.universe.remove_empty)
+
     # ---------------------------------------------------------------- session
 
     @session.get("/status")

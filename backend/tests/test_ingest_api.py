@@ -24,8 +24,11 @@ class FakeUniverseDb:
     def __init__(self):
         self.executed = []
         self.companies = ["HELD"]
+        self.table_rows: dict[str, int] = {}          # table name -> rows; absent = no table at all
 
     def query(self, sql, params=None):
+        if "FROM information_schema.tables" in sql:
+            return [{"tname": t, "trows": r} for t, r in self.table_rows.items()]
         if "FROM company" in sql and "COUNT" in sql:
             return [{"n": len(self.companies)}]
         if "SELECT symbol FROM company" in sql:
@@ -36,6 +39,8 @@ class FakeUniverseDb:
         self.executed.append((sql.split()[0], params))
         if sql.startswith("INSERT INTO company"):
             self.companies.append(params[0])
+        elif sql.startswith("DELETE FROM company"):
+            self.companies.remove(params[0])
         return 1
 
 
@@ -82,7 +87,8 @@ ROUTES = [("post", "/api/ingest/probe-interval"), ("get", "/api/ingest/interval"
           ("get", "/api/ingest/progress"), ("get", "/api/ingest/coverage"), ("post", "/api/macro/refresh"),
           ("get", "/api/macro/instruments"), ("get", "/api/macro/probe?exchange=MX&scrip=1"),
           ("post", "/api/macro/download"), ("get", "/api/macro/progress"), ("post", "/api/universe/scan"),
-          ("post", "/api/universe/add"), ("get", "/api/universe/coverage"), ("get", "/api/session/status"),
+          ("post", "/api/universe/add"), ("get", "/api/universe/coverage"), ("post", "/api/universe/remove-empty"),
+          ("get", "/api/session/status"),
           ("get", "/api/session/watch"), ("post", "/api/session/watch"), ("post", "/api/session/consolidate")]
 
 
@@ -216,6 +222,25 @@ def test_add_rescans_on_the_server_and_takes_no_symbols_from_the_client(app):
 def test_add_limit_is_bounded(app):
     assert app.post("/api/universe/add?limit=-1", headers=app.h).status_code == 422
     assert app.post("/api/universe/add?limit=99999", headers=app.h).status_code == 422
+
+
+def test_remove_empty_drops_only_companies_with_no_rows(app):
+    app.udb.companies = ["HELD", "EMPTY", "GONE"]
+    app.udb.table_rows = {"held": 100}          # "empty" has a table with 0 rows; "gone" has none at all
+    app.udb.table_rows["empty"] = 0
+    body = app.post("/api/universe/remove-empty", headers=app.h).json()
+    assert body == {"removed": 2, "removedSample": ["EMPTY", "GONE"], "tablesDropped": 1, "companyTotal": 1}
+    assert app.udb.companies == ["HELD"]
+    dropped = [p[1] for p in app.udb.executed if p[0] == "DROP"]
+    assert len(dropped) == 1                     # only the one that actually had an (empty) table
+
+
+def test_remove_empty_touches_nothing_when_everything_has_data(app):
+    app.udb.companies = ["HELD"]
+    app.udb.table_rows = {"held": 5}
+    body = app.post("/api/universe/remove-empty", headers=app.h).json()
+    assert body == {"removed": 0, "removedSample": [], "tablesDropped": 0, "companyTotal": 1}
+    assert not any(p[0] in ("DELETE", "DROP") for p in app.udb.executed)
 
 
 # ---------------------------------------------------------------- session

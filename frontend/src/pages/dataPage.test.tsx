@@ -197,6 +197,34 @@ describe('Data page: universe', () => {
     expect(screen.getByText('Nothing was excluded.')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add to universe' })).toBeDisabled()
   })
+
+  it('hides the remove-empty button once there is nothing empty', async () => {
+    mockApi(routes({ 'GET /api/universe/coverage': { companies: 5, withData: 5, emptyTable: 0, noTable: 0, emptySample: [] } }))
+    page()
+    await screen.findByRole('button', { name: 'Scan the NSE list' })
+    expect(screen.queryByRole('button', { name: /Remove .* empty/ })).not.toBeInTheDocument()
+  })
+
+  it('asks before removing empty companies, and does nothing on a decline', async () => {
+    const api = mockApi(routes())
+    vi.spyOn(window, 'confirm').mockReturnValue(false)
+    page()
+    await userEvent.click(await screen.findByRole('button', { name: 'Remove 81 empty companies' }))
+    expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining('81 companies'))
+    expect(api.count('POST /api/universe/remove-empty')).toBe(0)
+  })
+
+  it('removes empty companies on confirm and reports what was dropped', async () => {
+    const api = mockApi(routes({
+      'POST /api/universe/remove-empty': { removed: 2, removedSample: ['AKI', 'ARIES'], tablesDropped: 1, companyTotal: 2079 },
+    }))
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    page()
+    await userEvent.click(await screen.findByRole('button', { name: 'Remove 81 empty companies' }))
+    expect(await screen.findByText('Removed 2 companies with no data (2,079 left).')).toBeInTheDocument()
+    expect(screen.getByText('Removed: AKI, ARIES')).toBeInTheDocument()
+    expect(api.calls.find((c) => c.key === 'POST /api/universe/remove-empty')).toBeTruthy()
+  })
 })
 
 describe('Data page: live recording', () => {
