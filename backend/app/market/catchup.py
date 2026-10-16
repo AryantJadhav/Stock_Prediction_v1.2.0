@@ -18,7 +18,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import date
+from datetime import date, datetime
+from typing import Callable
 
 from ..broker.client import SharekhanClient
 from ..broker.session import BrokerSession
@@ -32,8 +33,9 @@ log = logging.getLogger(__name__)
 
 class TodayCatchup:
     def __init__(self, *, client: SharekhanClient, session: BrokerSession, store: MarketStore,
-                 builder: CandleBuilder):
+                 builder: CandleBuilder, now: Callable[[], datetime] = now_ist):
         self._client, self._session, self._store, self._builder = client, session, store, builder
+        self._now = now
         self._tried: dict[str, date] = {}   # feed key -> the day it was last attempted (success or not)
 
     def _earliest_today(self, key: str, today: date):
@@ -43,7 +45,7 @@ class TodayCatchup:
     async def ensure(self, key: str, exchange: str, scrip: str) -> None:
         """Best-effort; never raises. Called on subscribe, before the snapshot is built, so a
         successful fetch is already reflected in what the client is about to be sent."""
-        today = now_ist().date()
+        today = self._now().date()
         if self._tried.get(key) == today:
             return                                  # already tried today (worked, failed, or found no gap)
 
@@ -67,7 +69,7 @@ class TodayCatchup:
             log.info("today catch-up for %s: %s", key, error)
             return
 
-        checked = plausible(bars, now_ist())
+        checked = plausible(bars, self._now())
         todays = [b for b in checked.kept if b.time.date() == today]
         if not todays:
             span = f"{min(b.time for b in bars)} .. {max(b.time for b in bars)}" if bars else "no bars at all"

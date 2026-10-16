@@ -79,6 +79,8 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .btn.secondary { background: #1b2b4a; border-color: #314a76; color: #b7c7e5; }
 .btn.ghost { background: transparent; border-color: var(--line); color: var(--muted); padding: 5px 10px; }
 .btn.ghost:hover:not(:disabled) { color: var(--text); border-color: var(--faint); }
+.btn.danger { background: rgba(251, 113, 133, 0.12); border-color: var(--down-soft); color: var(--down); }
+.btn.danger:hover:not(:disabled) { background: rgba(251, 113, 133, 0.2); }
 .btn.wide { width: 100%; margin-top: 10px; }
 .btn.demat.connected { background: rgba(45, 212, 168, 0.12); border-color: rgba(45, 212, 168, 0.4); color: var(--up); }
 .link { background: none; border: 0; padding: 0; color: #8fb2ff; text-decoration: underline; }

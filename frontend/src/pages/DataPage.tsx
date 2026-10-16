@@ -13,6 +13,7 @@ import type {
   SessionStatus,
   UniverseAdded,
   UniverseCoverage,
+  UniverseRemoved,
   UniverseScan,
 } from '../lib/types'
 
@@ -220,19 +221,45 @@ function UniversePanel() {
   const [scan, setScan] = useState<UniverseScan | null>(null)
   const [limit, setLimit] = useState('')
   const [added, setAdded] = useState<UniverseAdded | null>(null)
+  const [removed, setRemoved] = useState<UniverseRemoved | null>(null)
   const action = useAction()
 
   const number = Number(limit)
   const validLimit = limit.trim() === '' || (Number.isInteger(number) && number >= 0 && number <= 5000)
+  const emptyCount = coverage.data ? coverage.data.emptyTable + coverage.data.noTable : 0
 
   return (
     <Panel title="Universe" subtitle="Which companies the app tracks. Scan first: it writes nothing.">
       <div className="metrics three">
         <Metric label="Companies" value={coverage.data ? integer(coverage.data.companies) : '—'} />
         <Metric label="With data" value={coverage.data ? integer(coverage.data.withData) : '—'} />
-        <Metric label="Empty tables" value={coverage.data ? integer(coverage.data.emptyTable + coverage.data.noTable) : '—'} />
+        <Metric label="Empty tables" value={coverage.data ? integer(emptyCount) : '—'} />
       </div>
       {coverage.error && <Notice kind="warn">Coverage unavailable: {coverage.error}</Notice>}
+      {emptyCount > 0 && (
+        <div className="actions">
+          <button
+            type="button"
+            className="btn danger"
+            disabled={action.busy !== null}
+            onClick={() => {
+              if (!window.confirm(`Remove ${emptyCount} ${emptyCount === 1 ? 'company' : 'companies'} with no stored data? This cannot be undone; a removed symbol becomes a fresh candidate again on the next scan.`)) return
+              void action.run('remove-empty', async () => {
+                const result = await api<UniverseRemoved>('/api/universe/remove-empty', { method: 'POST' })
+                setRemoved(result)
+                setAdded(null)
+                coverage.reload()
+                return `Removed ${integer(result.removed)} ${result.removed === 1 ? 'company' : 'companies'} with no data (${integer(result.companyTotal)} left).`
+              })
+            }}
+          >
+            {action.busy === 'remove-empty' ? 'Removing…' : `Remove ${integer(emptyCount)} empty ${emptyCount === 1 ? 'company' : 'companies'}`}
+          </button>
+        </div>
+      )}
+      {removed && removed.removedSample.length > 0 && (
+        <p className="hint">Removed: {removed.removedSample.join(', ')}{removed.removed > removed.removedSample.length ? ', …' : ''}</p>
+      )}
       <div className="actions">
         <button
           type="button"

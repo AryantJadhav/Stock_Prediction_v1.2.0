@@ -245,6 +245,12 @@ export interface UniverseCoverage {
   noTable: number
   emptySample: string[]
 }
+export interface UniverseRemoved {
+  removed: number
+  removedSample: string[]
+  tablesDropped: number
+  companyTotal: number
+}
 
 export interface ReconciliationReport {
   date: string

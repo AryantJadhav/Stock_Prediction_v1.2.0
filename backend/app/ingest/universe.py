@@ -198,3 +198,32 @@ class Universe:
         return {"companies": len(symbols), "withData": with_data, "emptyTable": len(empty), "noTable": no_table,
                 "emptySample": empty[:40],
                 "note": "table_rows is an InnoDB estimate: good for 'has any data', not for exact counts."}
+
+    def remove_empty(self) -> dict[str, Any]:
+        """Drop companies whose price table has no rows -- Sharekhan had no trades for them in the
+        fetch window (typically a thin or near-expiry contract), so they cannot help the model.
+
+        Irreversible: a removed symbol is a fresh candidate again on the next scan, since only
+        `company` rows are checked for "already held".
+        """
+        symbols = [str(r["symbol"]) for r in self._db.query("SELECT symbol FROM company ORDER BY symbol")]
+        counts = {str(r["tname"]).lower(): int(r["trows"] or 0) for r in self._db.query(
+            "SELECT table_name AS tname, table_rows AS trows FROM information_schema.tables "
+            "WHERE table_schema = DATABASE()")}
+        removed: list[str] = []
+        tables_dropped = 0
+        for symbol in symbols:
+            rows = counts.get(table_for(symbol))
+            if rows:
+                continue                                # has data: never touched
+            self._db.execute("DELETE FROM company WHERE symbol = %s", (symbol,))
+            removed.append(symbol)
+            if rows == 0:                               # 0 means the table exists but is empty; None means no table
+                self._db.execute(f"DROP TABLE IF EXISTS `{table_for(symbol)}`")
+                tables_dropped += 1
+        try:
+            total = int(self._db.query("SELECT COUNT(*) AS n FROM company")[0]["n"])
+        except Exception:  # noqa: BLE001
+            total = 0
+        return {"removed": len(removed), "removedSample": removed[:40], "tablesDropped": tables_dropped,
+                "companyTotal": total}
