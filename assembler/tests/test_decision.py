@@ -87,3 +87,18 @@ def test_ga_keeps_the_informative_indicator():
     out = OvernightGA(["base"], ["good", "n1", "n2", "n3"], s, seed=1).run(hist, "fwd_10")
     assert "good" in out["indicators"]
     assert out["fitness"] > 0.1
+
+
+def test_intraday_bars_are_anchored_and_never_span_the_night():
+    from assembler.decision.intraday import bars_panel
+    mins = []
+    for day in ("2026-08-03", "2026-08-04"):
+        t0 = pd.Timestamp(f"{day} 09:15")
+        for k in range(60):
+            mins.append({"symbol": "A", "minute": t0 + pd.Timedelta(minutes=k), "open": 100.0 + k, "high": 101.0 + k,
+                         "low": 99.0 + k, "close": 100.0 + k, "volume": 10.0})
+    p = bars_panel(pd.DataFrame(mins), "15min")
+    times = [t.strftime("%H:%M") for t in p.close.index]
+    assert times[:4] == ["09:15", "09:30", "09:45", "10:00"]
+    first_of_day2 = p.close.index.get_loc(pd.Timestamp("2026-08-04 09:15"))
+    assert np.isnan(p.ret.iloc[first_of_day2, 0]), "a return crossed the overnight gap"
