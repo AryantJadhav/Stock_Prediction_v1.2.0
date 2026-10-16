@@ -108,6 +108,23 @@ def short_term_rows(since: str, cal_panel) -> pd.DataFrame:
     return rows
 
 
+LATEST_COLS = ["date", "symbol", "S", "rank_pct", "universe", "close_raw", "atr_raw", "e_risk_5d", "stop_pct",
+               "target_pct", "risk_reward", "allocation", "fraction", "amount", "shares", "stop_price", "target_price"]
+
+
+def save_latest(day_rows: pd.DataFrame, fund: float, period: str, path: Path) -> None:
+    """Every stock's decision on the latest date (for the app's prediction panel), not only the buys.
+    Sizes are the fuzzy controller's for one position on its own; a stock below the confidence bar
+    gets a size of 0."""
+    d = size_positions(day_rows.dropna(subset=["S", "close_raw"]), fund, period)
+    d["rank_pct"] = d["S"].rank(pct=True)
+    d["universe"] = len(d)
+    below = d["S"] < SHORT.min_confidence
+    d.loc[below, ["allocation", "fraction", "amount"]] = 0.0
+    d.loc[below, "shares"] = 0
+    d[LATEST_COLS].to_parquet(path, index=False)
+
+
 def cap_to_fund(picks: pd.DataFrame, fund: float) -> pd.DataFrame:
     """The fuzzy controller sizes each trade alone; together a day's picks must not exceed
     the fund. If they do, every position is scaled down by the same factor."""
@@ -158,6 +175,7 @@ def run(fund: float, since: str = "2026-07-01", out: Path = OUT / "live") -> dic
         r["equity"].to_csv(out / f"short_term_equity_{k}.csv")
 
     today = rows[rows["date"] == last].copy()
+    save_latest(today, fund, "short", out / "short_term_latest.parquet")
     picks = size_positions(today[today["S"] >= SHORT.min_confidence], fund, "short").sort_values("S", ascending=False)
     picks = cap_to_fund(picks[picks["shares"] > 0].head(SHORT.max_positions), fund)
     cols = ["symbol", "S", "close_raw", "shares", "amount", "fraction", "allocation", "risk_reward",
@@ -175,6 +193,7 @@ def run(fund: float, since: str = "2026-07-01", out: Path = OUT / "live") -> dic
     ltoday = lrows[lrows["date"] == latest].copy()
     ltoday["S"] = score(lmodels, lmeta["features"], ltoday)
     ltoday["e_risk_5d"] = ltoday["e_risk_21d"]
+    save_latest(ltoday, fund, "long", out / "long_term_latest.parquet")
     lpicks = size_positions(ltoday[ltoday["S"] >= LONG.min_confidence], fund, "long").sort_values("S", ascending=False)
     lpicks = cap_to_fund(lpicks[lpicks["shares"] > 0].head(LONG.max_positions), fund)
     lpicks[cols].to_csv(out / "long_term_picks.csv", index=False)

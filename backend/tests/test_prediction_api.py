@@ -108,6 +108,26 @@ def test_the_timeframe_defaults_to_15m(app):
     assert calls[0].url.params["timeframe"] == "15m"
 
 
+def test_the_period_defaults_to_short_term(app):
+    calls = wire(app, {"/predict": PREDICTION})
+    app.get("/api/prediction?symbol=RELIANCE", headers=app.h)
+    assert calls[0].url.params["period"] == "short"
+
+
+@pytest.mark.parametrize("period", ["intraday", "short", "long"])
+def test_each_period_is_forwarded_to_the_model(app, period):
+    calls = wire(app, {"/predict": PREDICTION})
+    assert app.get(f"/api/prediction?symbol=RELIANCE&period={period}", headers=app.h).status_code == 200
+    assert calls[0].url.params["period"] == period
+
+
+@pytest.mark.parametrize("bad", ["", "medium", "LONG", "short "])
+def test_an_unknown_period_is_refused(app, bad):
+    calls = wire(app, {"/predict": PREDICTION})
+    response = app.get(f"/api/prediction?symbol=RELIANCE&period={bad}", headers=app.h)
+    assert response.status_code == 400 and calls == []
+
+
 def test_as_of_is_forwarded_when_given(app):
     calls = wire(app, {"/predict": PREDICTION})
     app.get("/api/prediction?symbol=RELIANCE&asOf=2026-09-01T10:00:00", headers=app.h)

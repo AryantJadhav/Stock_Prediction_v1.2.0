@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ApiError, api, messageOf } from '../lib/api'
-import { price } from '../lib/format'
+import { integer, price } from '../lib/format'
+import { useStored } from '../lib/hooks'
 import { Notice, Panel, Spinner } from './ui'
-import type { Prediction, Timeframe } from '../lib/types'
+import { PERIOD_HINTS, PERIOD_LABELS, PREDICTION_PERIODS } from '../lib/types'
+import type { Decision, Prediction, PredictionPeriod, Timeframe } from '../lib/types'
 
 /**
  * The prediction panel: plumbing only. No model is designated production-ready yet (see the
@@ -21,10 +23,16 @@ interface Failure {
   code?: string
 }
 
-function usePrediction(symbol: string, timeframe: Timeframe) {
+function usePrediction(symbol: string, timeframe: Timeframe, period: PredictionPeriod) {
   const [data, setData] = useState<Prediction | null>(null)
   const [failure, setFailure] = useState<Failure | null>(null)
   const [loading, setLoading] = useState(true)
+  // The Predict button: re-asks right now, between the automatic polls, keeping what is on screen
+  // until the answer arrives. `runRef` always holds the CURRENT effect's request, so a click can
+  // never ask about a symbol or period the user has already moved away from.
+  const [busy, setBusy] = useState(false)
+  const [predictedAt, setPredictedAt] = useState<string | null>(null)
+  const runRef = useRef<(() => void) | null>(null)
 
   // `symbol`/`timeframe` are the effect's own dependencies, so a change to either tears this effect
   // down (running the cleanup below, which flips `alive`) before a new one starts. That single flag
@@ -37,9 +45,10 @@ function usePrediction(symbol: string, timeframe: Timeframe) {
     setData(null)
     setFailure(null)
     setLoading(true)
+    setPredictedAt(null)
 
     const run = () => {
-      api<Prediction>(`/api/prediction?symbol=${encodeURIComponent(symbol)}&timeframe=${timeframe}`, {
+      api<Prediction>(`/api/prediction?symbol=${encodeURIComponent(symbol)}&timeframe=${timeframe}&period=${period}`, {
         signal: controller.signal,
       })
         .then((result) => {
@@ -47,24 +56,36 @@ function usePrediction(symbol: string, timeframe: Timeframe) {
           setData(result)
           setFailure(null)
           setLoading(false)
+          setBusy(false)
+          setPredictedAt(new Date().toLocaleTimeString('en-IN', { hour12: false, timeZone: 'Asia/Kolkata' }))
         })
         .catch((error: unknown) => {
           if (!alive) return
           setData(null)
           setFailure({ message: messageOf(error), code: error instanceof ApiError ? error.code : undefined })
           setLoading(false)
+          setBusy(false)
         })
     }
+    runRef.current = run
     run()
     const timer = setInterval(run, POLL_MS)
     return () => {
       alive = false
       controller.abort()
       clearInterval(timer)
+      runRef.current = null
+      setBusy(false)
     }
-  }, [symbol, timeframe])
+  }, [symbol, timeframe, period])
 
-  return { data, failure, loading }
+  const predict = useCallback(() => {
+    if (!runRef.current) return
+    setBusy(true)
+    runRef.current()
+  }, [])
+
+  return { data, failure, loading, busy, predictedAt, predict }
 }
 
 /** "2026-09-21T15:15:00" -> "21/09/26 15:15". Sliced, not re-parsed into a Date: the model's
@@ -105,6 +126,43 @@ function ProbabilityBar({ label, value }: { label: string; value: number }) {
   )
 }
 
+const VERDICT: Record<string, string> = { UP: 'Likely to beat the market', DOWN: 'Likely to lag the market', NEUTRAL: 'No clear edge' }
+
+/** "2026-10-15" -> "15/10/26". */
+function shortDate(day: string): string {
+  const [year, month, date] = day.split('-')
+  return year && month && date ? `${date}/${month}/${year.slice(2)}` : day
+}
+
+function rupees(value: number | null): string {
+  return value == null ? '—' : `₹${integer(value)}`
+}
+
+/** The decision layer's trading view: where the stock ranks today and what the fuzzy controller would do. */
+function DecisionView({ decision }: { decision: Decision }) {
+  const better = Math.round(decision.rank_pct * 100)
+  const news = decision.news_risk
+  return (
+    <>
+      <dl className="kv decision-kv">
+        <div><dt>Rank today</dt><dd>Better than {better}% of {decision.universe} stocks</dd></div>
+        <div>
+          <dt>Suggested buy</dt>
+          <dd>{decision.shares > 0
+            ? `${integer(decision.shares)} shares (${rupees(decision.amount)} of ${rupees(decision.fund)})`
+            : `None (confidence below ${pct(decision.buy_threshold, 0)})`}</dd>
+        </div>
+        <div><dt>Stop-loss</dt><dd>{decision.stop_price == null ? '—' : `${price(decision.stop_price)} (−${pct(decision.stop_pct ?? 0, 1)})`}</dd></div>
+        <div><dt>Target</dt><dd>{decision.target_price == null ? '—' : `${price(decision.target_price)} (+${pct(decision.target_pct ?? 0, 1)})`}</dd></div>
+        <div><dt>Risk-reward</dt><dd>{decision.risk_reward == null ? '—' : decision.risk_reward.toFixed(2)}</dd></div>
+        <div><dt>News risk</dt><dd>{news == null ? 'No recent news' : `${news >= 0.7 ? 'High' : 'Normal'} (${pct(news, 0)})`}</dd></div>
+        <div><dt>Decided at</dt><dd>{shortDate(decision.decided_at)} close · {decision.about}</dd></div>
+      </dl>
+      <p className="hint">Research output ({decision.gate}). Use for paper trading, not as investment advice.</p>
+    </>
+  )
+}
+
 function Unavailable({ failure }: { failure: Failure }) {
   if (failure.code === 'prediction_service_unreachable') {
     return (
@@ -120,11 +178,35 @@ function Unavailable({ failure }: { failure: Failure }) {
   return <Notice kind="error">{failure.message}</Notice>
 }
 
+/** Intraday / Short Term / Long Term. Remembered like the chart timeframe. */
+function PeriodPicker({ period, onChange }: { period: PredictionPeriod; onChange: (p: PredictionPeriod) => void }) {
+  return (
+    <div className="seg" role="group" aria-label="Prediction period">
+      {PREDICTION_PERIODS.map((p) => (
+        <button key={p} type="button" className={p === period ? 'on' : ''} aria-pressed={p === period}
+          title={PERIOD_HINTS[p]} onClick={() => onChange(p)}>
+          {PERIOD_LABELS[p]}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export function PredictionPanel({ symbol, timeframe }: { symbol: string; timeframe: Timeframe }) {
-  const { data, failure, loading } = usePrediction(symbol, timeframe)
+  const [period, setPeriod] = useStored<PredictionPeriod>('stockpulse.predictionPeriod', 'short', PREDICTION_PERIODS)
+  const { data, failure, loading, busy, predictedAt, predict } = usePrediction(symbol, timeframe, period)
+  const subtitle = `${PERIOD_LABELS[period]} · ${PERIOD_HINTS[period]}${data ? ` · ${data.experiment}` : ' · no model connected yet'}`
 
   return (
-    <Panel className="prediction-panel" title="Prediction" subtitle={data ? data.experiment : 'No model connected yet'}>
+    <Panel className="prediction-panel" title="Prediction" subtitle={subtitle}
+      actions={
+        <div className="prediction-actions">
+          <PeriodPicker period={period} onChange={setPeriod} />
+          <button type="button" className="btn primary" onClick={predict} disabled={busy || loading}>
+            {busy ? 'Predicting…' : 'Predict'}
+          </button>
+        </div>
+      }>
       {loading && !data && !failure ? (
         <Spinner label="Checking…" />
       ) : failure ? (
@@ -133,7 +215,9 @@ export function PredictionPanel({ symbol, timeframe }: { symbol: string; timefra
         <>
           <div className="prediction-headline">
             <span className={`prediction-direction ${directionTone(data.direction)}`}>{data.direction}</span>
-            <span className="prediction-confidence">{pct(data.confidence, 1)} confidence</span>
+            <span className="prediction-confidence">
+              {data.decision && VERDICT[data.direction] ? `${VERDICT[data.direction]} · ` : ''}{pct(data.confidence, 1)} confidence
+            </span>
           </div>
           {!data.confidence_calibrated && (
             <p className="hint">Not calibrated: read this as a ranking, not a true probability.</p>
@@ -149,13 +233,19 @@ export function PredictionPanel({ symbol, timeframe }: { symbol: string; timefra
               {data.pattern_reason ? ` — ${data.pattern_reason}` : ''}
             </p>
           )}
-          <dl className="kv">
-            <div><dt>Last close</dt><dd>{price(data.last_close)}</dd></div>
-            <div><dt>Window end</dt><dd>{shortStamp(data.window_end)}</dd></div>
-            <div><dt>Bars used</dt><dd>{data.bars_used} of {data.bars_available}</dd></div>
-            <div><dt>Horizon</dt><dd>{data.horizon_bars} bars ahead</dd></div>
-          </dl>
-          <small className="hint">Generated {shortStamp(data.generated_at)}</small>
+          {data.decision ? (
+            <DecisionView decision={data.decision} />
+          ) : (
+            <dl className="kv">
+              <div><dt>Last close</dt><dd>{price(data.last_close)}</dd></div>
+              <div><dt>Window end</dt><dd>{shortStamp(data.window_end)}</dd></div>
+              <div><dt>Bars used</dt><dd>{data.bars_used} of {data.bars_available}</dd></div>
+              <div><dt>Horizon</dt><dd>{data.horizon_bars} bars ahead</dd></div>
+            </dl>
+          )}
+          <small className="hint">
+            Generated {shortStamp(data.generated_at)}{predictedAt ? ` · last predicted ${predictedAt}` : ''}
+          </small>
         </>
       ) : null}
     </Panel>

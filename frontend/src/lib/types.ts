@@ -4,6 +4,17 @@ export type Exchange = 'NC' | 'BC'
 export type Timeframe = '1m' | '3m' | '5m' | '15m' | '30m' | '45m' | '1h' | '1d'
 export const TIMEFRAMES: readonly Timeframe[] = ['1m', '3m', '5m', '15m', '30m', '45m', '1h', '1d']
 
+/** The decision layer's three time periods (assembler/decision): intraday = the next hour,
+ * short term = 1-2 weeks, long term = 1-6 months. */
+export type PredictionPeriod = 'intraday' | 'short' | 'long'
+export const PREDICTION_PERIODS: readonly PredictionPeriod[] = ['intraday', 'short', 'long']
+export const PERIOD_LABELS: Record<PredictionPeriod, string> = { intraday: 'Intraday', short: 'Short Term', long: 'Long Term' }
+export const PERIOD_HINTS: Record<PredictionPeriod, string> = {
+  intraday: 'Next hour, closed the same day',
+  short: 'Next 1-2 weeks',
+  long: 'Next 1-6 months',
+}
+
 /**
  * `time` is a chart convention, NOT an epoch: India wall-clock time encoded as UTC, so the chart
  * axis (which prints UTC) reads 09:15 rather than 03:45. `iso` is the plain wall-clock string.
@@ -313,4 +324,27 @@ export interface Prediction {
   confidence_calibrated: boolean
   experiment: string
   generated_at: string
+  /** Present when the answer comes from the decision layer (assembler/decision/service.py). */
+  period?: PredictionPeriod
+  decision?: Decision
+}
+
+/** The decision layer's trading view of one stock: rank, fuzzy-sized position, stop and target. */
+export interface Decision {
+  about: string
+  decided_at: string
+  rank_pct: number
+  universe: number
+  buy_threshold: number
+  risk_reward: number | null
+  /** Branch E's recent news-risk score (0-1); null when the company had no recent news. */
+  news_risk: number | null
+  stop_price: number | null
+  target_price: number | null
+  stop_pct: number | null
+  target_pct: number | null
+  shares: number
+  amount: number | null
+  fund: number
+  gate: string
 }
