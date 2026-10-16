@@ -1,0 +1,3 @@
+# trained models and run outputs stay on this PC
+models/
+artifacts/
