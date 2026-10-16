@@ -153,6 +153,25 @@ try {
     }
 } catch { Warn "Could not read storage status" }
 
+# --- prediction service (decision layer) -----------------------------------
+# Answers the Prediction panel (Intraday / Short Term / Long Term) from the latest decision-layer
+# run (python -m assembler.decision.live). Optional: without it the panel just says no service runs.
+$modelPython = Join-Path $root 'branch-c\.venv\Scripts\python.exe'
+$serviceUp = $false
+try { Invoke-RestMethod 'http://127.0.0.1:8100/health' -TimeoutSec 2 | Out-Null; $serviceUp = $true } catch {}
+if ($serviceUp) {
+    Ok "Prediction service already running on port 8100"
+} elseif ((Test-Path $modelPython) -and (Test-Path (Join-Path $root 'assembler\decision\service.py'))) {
+    $serviceLogs = Join-Path $root 'assembler\artifacts\live'
+    New-Item -ItemType Directory -Force -Path $serviceLogs | Out-Null
+    $serviceProcess = Start-Process -FilePath $modelPython -ArgumentList '-m', 'assembler.decision.service', '--port', '8100' `
+        -WorkingDirectory $root -PassThru -WindowStyle Hidden `
+        -RedirectStandardOutput (Join-Path $serviceLogs 'service.log') -RedirectStandardError (Join-Path $serviceLogs 'service.err.log')
+    Ok "Prediction service started (PID $($serviceProcess.Id)) on port 8100"
+} else {
+    Warn "Prediction service not started (branch-c\.venv or assembler\decision\service.py missing)"
+}
+
 $stopHint = "Backend PID $($backendProcess.Id) - stop with: Stop-Process -Id $($backendProcess.Id)"
 
 if ($BackendOnly -or -not (Test-Path $distIndex)) {

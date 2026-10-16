@@ -1,9 +1,12 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { errorResponse, mockApi } from '../test/helpers'
 import { PredictionPanel } from './PredictionPanel'
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  localStorage.clear()
+})
 
 const PREDICTION = {
   symbol: 'RELIANCE', timeframe: '15m', window_end: '2026-09-21T15:15:00', bars_used: 60,
@@ -23,7 +26,38 @@ describe('PredictionPanel', () => {
     const api = mockApi({ 'GET /api/prediction': PREDICTION })
     panel()
     await direction()
-    expect(api.fetchMock.mock.calls.some(([url]) => String(url) === '/api/prediction?symbol=RELIANCE&timeframe=15m')).toBe(true)
+    expect(api.fetchMock.mock.calls.some(([url]) => String(url) === '/api/prediction?symbol=RELIANCE&timeframe=15m&period=short')).toBe(true)
+  })
+
+  it('offers Intraday, Short Term and Long Term, with Short Term chosen by default', async () => {
+    mockApi({ 'GET /api/prediction': PREDICTION })
+    panel()
+    await direction()
+    const group = screen.getByRole('group', { name: 'Prediction period' })
+    const buttons = [...group.querySelectorAll('button')]
+    expect(buttons.map((b) => b.textContent)).toEqual(['Intraday', 'Short Term', 'Long Term'])
+    expect(screen.getByRole('button', { name: 'Short Term' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Intraday' })).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('asks for the chosen period and remembers it', async () => {
+    const api = mockApi({ 'GET /api/prediction': PREDICTION })
+    panel()
+    await direction()
+    fireEvent.click(screen.getByRole('button', { name: 'Long Term' }))
+    expect(screen.getByRole('button', { name: 'Long Term' })).toHaveAttribute('aria-pressed', 'true')
+    await direction()
+    expect(api.fetchMock.mock.calls.some(([url]) => String(url).endsWith('&period=long'))).toBe(true)
+    expect(localStorage.getItem('stockpulse.predictionPeriod')).toBe('long')
+  })
+
+  it('starts from the remembered period', async () => {
+    localStorage.setItem('stockpulse.predictionPeriod', 'intraday')
+    const api = mockApi({ 'GET /api/prediction': PREDICTION })
+    panel()
+    await direction()
+    expect(screen.getByRole('button', { name: 'Intraday' })).toHaveAttribute('aria-pressed', 'true')
+    expect(api.fetchMock.mock.calls.some(([url]) => String(url).endsWith('&period=intraday'))).toBe(true)
   })
 
   it('shows the direction, confidence, and every probability the model returned', async () => {
@@ -161,5 +195,76 @@ describe('PredictionPanel', () => {
     rerender(<PredictionPanel symbol="TCS" timeframe="15m" />)
     await new Promise((resolve) => setTimeout(resolve, 0))
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+})
+
+const DECISION = {
+  ...PREDICTION, symbol: 'ABDL', direction: 'UP', confidence: 0.6405, probabilities: { UP: 0.6405, DOWN: 0.3595 },
+  experiment: 'Decision layer · Short Term (XGBoost + GA + fuzzy sizing)', period: 'short',
+  decision: {
+    about: 'next 10 sessions (1-2 weeks)', decided_at: '2026-10-15', rank_pct: 0.998, universe: 518, buy_threshold: 0.55,
+    risk_reward: 2.67, news_risk: 0.01, stop_price: 677.4, target_price: 832.0, stop_pct: 0.0837, target_pct: 0.1255,
+    shares: 109, amount: 81202, fund: 1000000, gate: 'gate FAIL on its significance test only',
+  },
+}
+
+describe('PredictionPanel with the decision layer', () => {
+  it('shows the rank, the fuzzy-sized position, stop, target and news risk', async () => {
+    mockApi({ 'GET /api/prediction': DECISION })
+    render(<PredictionPanel symbol="ABDL" timeframe="5m" />)
+    await screen.findByText('UP', { selector: '.prediction-direction' })
+    expect(screen.getByText(/Likely to beat the market/)).toBeInTheDocument()
+    expect(screen.getByText('Better than 100% of 518 stocks')).toBeInTheDocument()
+    expect(screen.getByText(/^109 shares/)).toBeInTheDocument()
+    expect(screen.getByText(/677\.40/)).toBeInTheDocument()
+    expect(screen.getByText(/832\.00/)).toBeInTheDocument()
+    expect(screen.getByText('2.67')).toBeInTheDocument()
+    expect(screen.getByText('Normal (1%)')).toBeInTheDocument()
+    expect(screen.getByText(/not as investment advice/)).toBeInTheDocument()
+    expect(screen.queryByText('Bars used')).not.toBeInTheDocument()
+  })
+
+  it('says plainly when the stock is not a buy, and when there was no news', async () => {
+    mockApi({ 'GET /api/prediction': { ...DECISION, direction: 'NEUTRAL', decision: { ...DECISION.decision, shares: 0, amount: 0, news_risk: null } } })
+    render(<PredictionPanel symbol="ABDL" timeframe="5m" />)
+    await screen.findByText('NEUTRAL', { selector: '.prediction-direction' })
+    expect(screen.getByText(/No clear edge/)).toBeInTheDocument()
+    expect(screen.getByText('None (confidence below 55%)')).toBeInTheDocument()
+    expect(screen.getByText('No recent news')).toBeInTheDocument()
+  })
+})
+
+describe('the Predict button', () => {
+  it('asks again right away, for the current stock and period, and says when', async () => {
+    const api = mockApi({ 'GET /api/prediction': PREDICTION })
+    panel()
+    await direction()
+    const before = api.fetchMock.mock.calls.length
+    expect(screen.getByText(/last predicted/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Predict' }))
+    await screen.findByRole('button', { name: 'Predict' })
+    expect(api.fetchMock.mock.calls.length).toBe(before + 1)
+    const last = String(api.fetchMock.mock.calls.at(-1)?.[0])
+    expect(last).toBe('/api/prediction?symbol=RELIANCE&timeframe=15m&period=short')
+  })
+
+  it('shows that it is working and cannot be pressed twice while waiting', async () => {
+    let release: ((value: Response) => void) | null = null
+    let first = true
+    vi.stubGlobal('fetch', vi.fn(() => {
+      if (first) {
+        first = false
+        return Promise.resolve(new Response(JSON.stringify(PREDICTION), { status: 200, headers: { 'Content-Type': 'application/json' } }))
+      }
+      return new Promise<Response>((resolve) => { release = resolve })
+    }))
+    panel()
+    await direction()
+    fireEvent.click(screen.getByRole('button', { name: 'Predict' }))
+    const waiting = screen.getByRole('button', { name: 'Predicting…' })
+    expect(waiting).toBeDisabled()
+    release!(new Response(JSON.stringify(PREDICTION), { status: 200, headers: { 'Content-Type': 'application/json' } }))
+    expect(await screen.findByRole('button', { name: 'Predict' })).toBeEnabled()
+    expect(screen.getByText('UP', { selector: '.prediction-direction' })).toBeInTheDocument()
   })
 })

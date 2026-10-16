@@ -54,8 +54,8 @@ class PredictionClient:
             body = None
         return {"available": True, "detail": body if isinstance(body, dict) else {}}
 
-    async def predict(self, symbol: str, timeframe: str, as_of: str | None) -> dict[str, Any]:
-        params: dict[str, str] = {"symbol": symbol, "timeframe": timeframe}
+    async def predict(self, symbol: str, timeframe: str, as_of: str | None, period: str = "short") -> dict[str, Any]:
+        params: dict[str, str] = {"symbol": symbol, "timeframe": timeframe, "period": period}
         if as_of:
             params["asOf"] = as_of
         try:

@@ -102,3 +102,22 @@ def test_intraday_bars_are_anchored_and_never_span_the_night():
     assert times[:4] == ["09:15", "09:30", "09:45", "10:00"]
     first_of_day2 = p.close.index.get_loc(pd.Timestamp("2026-08-04 09:15"))
     assert np.isnan(p.ret.iloc[first_of_day2, 0]), "a return crossed the overnight gap"
+
+
+def test_service_answers_from_the_latest_decisions(tmp_path):
+    from assembler.decision.service import Store, decide
+    rows = pd.DataFrame({"date": pd.Timestamp("2026-10-15"), "symbol": ["ABDL", "M&M"], "S": [0.64, 0.50],
+                         "rank_pct": [1.0, 0.5], "universe": 2, "close_raw": [739.25, 2861.7], "atr_raw": 0.03,
+                         "e_risk_5d": [0.01, float("nan")], "stop_pct": 0.06, "target_pct": 0.09, "risk_reward": [2.6, 1.5],
+                         "allocation": [1.0, 0.0], "fraction": [0.08, 0.0], "amount": [80000.0, 0.0], "shares": [108, 0],
+                         "stop_price": [694.9, 2690.0], "target_price": [805.8, 3119.2]})
+    rows.to_parquet(tmp_path / "short_term_latest.parquet", index=False)
+    store = Store(tmp_path)
+    status, body = decide(store, "ABDL", "5m", "short", 1e6)
+    assert status == 200 and body["direction"] == "UP" and body["decision"]["shares"] == 108
+    assert body["probabilities"] == {"UP": 0.64, "DOWN": 0.36}
+    status, body = decide(store, "M&M", "5m", "short", 1e6)
+    assert body["direction"] == "NEUTRAL" and body["decision"]["news_risk"] is None
+    assert decide(store, "NOPE", "5m", "short", 1e6)[1]["reason"] == "model_missing"
+    assert decide(store, "ABDL", "5m", "long", 1e6)[1]["reason"] == "model_missing"        # no long file yet
+    assert decide(store, "ABDL", "5m", "intraday", 1e6)[0] == 422
