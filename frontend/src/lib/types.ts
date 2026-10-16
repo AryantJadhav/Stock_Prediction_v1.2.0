@@ -347,4 +347,6 @@ export interface Decision {
   amount: number | null
   fund: number
   gate: string
+  /** Intraday only: 15-minute bars still to come in the session after this decision. */
+  bars_left?: number | null
 }

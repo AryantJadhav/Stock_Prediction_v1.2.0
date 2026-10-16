@@ -172,6 +172,22 @@ if ($serviceUp) {
     Warn "Prediction service not started (branch-c\.venv or assembler\decision\service.py missing)"
 }
 
+# --- live intraday decisions -----------------------------------------------
+# Every 15 minutes in market hours: today's recorded bars -> Branches A, D, E -> intraday layer.
+# It sleeps outside 09:30-15:15 IST. Skipped if one is already running.
+$intradayRunning = Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -like '*assembler.decision.intraday_live*' }
+if ($intradayRunning) {
+    Ok "Intraday loop already running (PID $($intradayRunning[0].ProcessId))"
+} elseif ((Test-Path $modelPython) -and (Test-Path (Join-Path $root 'assembler\decision\intraday_live.py'))) {
+    $serviceLogs = Join-Path $root 'assembler\artifacts\live'
+    New-Item -ItemType Directory -Force -Path $serviceLogs | Out-Null
+    $intradayProcess = Start-Process -FilePath $modelPython -ArgumentList '-u', '-W', 'ignore', '-m', 'assembler.decision.intraday_live', '--loop' `
+        -WorkingDirectory $root -PassThru -WindowStyle Hidden `
+        -RedirectStandardOutput (Join-Path $serviceLogs 'intraday_loop.log') -RedirectStandardError (Join-Path $serviceLogs 'intraday_loop.err.log')
+    Ok "Intraday loop started (PID $($intradayProcess.Id)); log: assembler\artifacts\live\intraday_loop.log"
+}
+
 $stopHint = "Backend PID $($backendProcess.Id) - stop with: Stop-Process -Id $($backendProcess.Id)"
 
 if ($BackendOnly -or -not (Test-Path $distIndex)) {

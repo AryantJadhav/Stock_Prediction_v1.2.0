@@ -156,7 +156,15 @@ function DecisionView({ decision }: { decision: Decision }) {
         <div><dt>Target</dt><dd>{decision.target_price == null ? '—' : `${price(decision.target_price)} (+${pct(decision.target_pct ?? 0, 1)})`}</dd></div>
         <div><dt>Risk-reward</dt><dd>{decision.risk_reward == null ? '—' : decision.risk_reward.toFixed(2)}</dd></div>
         <div><dt>News risk</dt><dd>{news == null ? 'No recent news' : `${news >= 0.7 ? 'High' : 'Normal'} (${pct(news, 0)})`}</dd></div>
-        <div><dt>Decided at</dt><dd>{shortDate(decision.decided_at)} close · {decision.about}</dd></div>
+        <div>
+          <dt>Decided at</dt>
+          <dd>{decision.decided_at.includes('T')
+            ? `${shortStamp(decision.decided_at)} bar close`
+            : `${shortDate(decision.decided_at)} close`} · {decision.about}</dd>
+        </div>
+        {decision.bars_left != null && decision.bars_left < 4 && (
+          <div><dt>Too late today</dt><dd>Under an hour of trading left; no new intraday position</dd></div>
+        )}
       </dl>
       <p className="hint">Research output ({decision.gate}). Use for paper trading, not as investment advice.</p>
     </>

@@ -145,7 +145,9 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .dashboard { flex: 1; min-height: 0; display: grid; grid-template-columns: 340px minmax(0, 1fr) 270px; grid-template-rows: minmax(0, 1fr); gap: 14px; }
 .dashboard .side { display: flex; flex-direction: column; min-height: 0; }
 .dashboard .main { min-height: 0; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
-.chart-panel { flex: 1 1 420px; display: flex; flex-direction: column; min-height: 380px; }
+/* Never shrink below its own content (quote header + tools + the chart's 340px minimum): when the
+   prediction panel below grows, the column scrolls instead of the chart spilling over it. */
+.chart-panel { flex: 1 0 auto; display: flex; flex-direction: column; min-height: 380px; }
 
 /* --------------------------------------------------------------- prediction */
 .prediction-panel { flex: none; }
@@ -154,7 +156,9 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .prediction-direction.up { color: var(--up); background: rgba(45, 212, 168, 0.12); }
 .prediction-direction.down { color: var(--down); background: rgba(251, 113, 133, 0.12); }
 .prediction-confidence { color: var(--muted); font-size: 13px; }
+.decision-kv { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
 .decision-kv dd { text-transform: none; text-align: right; }
+.prediction-panel .panel-head { flex-wrap: wrap; }
 .prediction-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .prob-bars { display: grid; gap: 6px; margin: 10px 0; }
 .prob-row { display: grid; grid-template-columns: 90px 1fr 46px; align-items: center; gap: 8px; font-size: 12px; }
@@ -300,6 +304,7 @@ details summary { cursor: pointer; color: var(--muted); font-size: 12px; margin:
   .quote-stats { margin-left: 0; }
   .chart-tools .hint { display: none; }
   .seg { max-width: 100%; overflow-x: auto; }
+  .decision-kv { grid-template-columns: minmax(0, 1fr); }
   .hide-sm { display: none; }
   .srow.table { grid-template-columns: 26px minmax(0, 1fr) 100px 90px; }
   .metrics { grid-template-columns: repeat(2, 1fr); }
