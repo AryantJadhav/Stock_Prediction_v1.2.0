@@ -6,8 +6,9 @@ http://127.0.0.1:8100). Loopback only; the backend proxies it behind its own sig
 GET /health                       which decisions are loaded, and from when
 GET /predict?symbol=&timeframe=&period=intraday|short|long[&asOf=]
 
-It serves the decision layer's latest decisions, written by `assembler.decision.live`
-(artifacts/live/<period>_latest.parquet): every stock's composite confidence S from the
+It serves the decision layer's latest decisions, written by `assembler.decision.live` (short and
+long term, after a close) and `assembler.decision.intraday_live` (every 15 minutes in market hours)
+to artifacts/live/<period>_latest.parquet: every stock's composite confidence S from the
 saved XGBoost models, its rank that day, and the Fuzzy Logic controller's position size,
 stop and target for the configured fund. Files are re-read whenever they change, so a new
 daily run shows up without a restart. Decisions are made at a daily close, so the chart
@@ -31,15 +32,18 @@ from assembler.decision.settings import OUT
 
 LIVE = OUT / "live"
 PERIODS = {
+    "intraday": {"file": "intraday_latest.parquet", "label": "Intraday", "horizon": 4,
+                 "about": "next hour (4 x 15-minute bars), closed the same day",
+                 "gate": "gate FAIL: the one-hour edge was below trading costs, and Branch D alone ranked better"},
     "short": {"file": "short_term_latest.parquet", "label": "Short Term", "horizon": 10,
               "about": "next 10 sessions (1-2 weeks)", "gate": "gate FAIL on its significance test only; beats every single branch"},
     "long": {"file": "long_term_latest.parquet", "label": "Long Term", "horizon": 63,
              "about": "next 63 sessions (about 3 months)", "gate": "gate FAIL: plain 12-1 momentum ranked better"},
 }
 BUY, AVOID = 0.55, 0.45
-INTRADAY_REASON = ("Intraday decisions need the live 1-minute feed in the database for all stocks; "
-                   "it stopped on 2026-09-24, so there is nothing current to decide on. "
-                   "(On Jul-Sep data the intraday layer's edge was also below trading costs.)")
+INTRADAY_REASON = ("No intraday decision for today yet. They are made every 15 minutes during market hours "
+                   "(python -m assembler.decision.intraday_live --loop, started by start.ps1) from the bars the "
+                   "app's live recorder saves, which needs an active broker session.")
 
 
 class Store:
@@ -67,11 +71,12 @@ def _num(x, digits=4):
 
 
 def decide(store: Store, symbol: str, timeframe: str, period: str, fund: float) -> tuple[int, dict]:
-    if period == "intraday":
-        return 422, {"error": INTRADAY_REASON, "reason": "insufficient_data"}
     if period not in PERIODS:
         return 400, {"error": "period must be one of: intraday, short, long.", "reason": "bad_request"}
     df, mtime = store.get(period)
+    if period == "intraday" and (df is None or pd.Timestamp(df["date"].max()).normalize() != pd.Timestamp.now().normalize()):
+        last = "" if df is None else f" The last one was made on the {pd.Timestamp(df['date'].max()):%d %b %H:%M} bar."
+        return 422, {"error": INTRADAY_REASON + last, "reason": "insufficient_data"}
     if df is None:
         return 404, {"error": f"No {PERIODS[period]['label']} decisions yet: run `python -m assembler.decision.live`.",
                      "reason": "model_missing"}
@@ -81,12 +86,17 @@ def decide(store: Store, symbol: str, timeframe: str, period: str, fund: float) 
     r = df.loc[symbol]
     s = float(r["S"])
     direction = "UP" if s >= BUY else "DOWN" if s <= AVOID else "NEUTRAL"
-    day = pd.Timestamp(r["date"]).date().isoformat()
+    stamp = pd.Timestamp(r["date"])
+    if period == "intraday":                       # decided at the close of a 15-minute bar
+        end = stamp + pd.Timedelta(minutes=15)
+        day, window_end = end.strftime("%Y-%m-%dT%H:%M"), end.strftime("%Y-%m-%dT%H:%M:%S")
+    else:                                          # decided at a daily close
+        day, window_end = stamp.date().isoformat(), f"{stamp.date().isoformat()}T15:30:00"
     meta = PERIODS[period]
     universe = int(r["universe"])
     return 200, {
         "symbol": symbol, "timeframe": timeframe, "period": period,
-        "window_end": f"{day}T15:30:00", "bars_used": universe, "bars_available": universe,
+        "window_end": window_end, "bars_used": universe, "bars_available": universe,
         "last_close": _num(r["close_raw"], 2), "pattern": "none", "pattern_reason": "",
         "horizon_bars": meta["horizon"], "direction": direction, "confidence": _num(max(s, 1 - s)),
         "probabilities": {"UP": _num(s), "DOWN": _num(1 - s)},
@@ -100,6 +110,7 @@ def decide(store: Store, symbol: str, timeframe: str, period: str, fund: float) 
             "stop_price": _num(r["stop_price"], 2), "target_price": _num(r["target_price"], 2),
             "stop_pct": _num(r["stop_pct"]), "target_pct": _num(r["target_pct"]),
             "shares": int(r["shares"]), "amount": _num(r["amount"], 0), "fund": fund, "gate": meta["gate"],
+            "bars_left": int(r["bars_left"]) if "bars_left" in r and pd.notna(r["bars_left"]) else None,
         },
     }
 
