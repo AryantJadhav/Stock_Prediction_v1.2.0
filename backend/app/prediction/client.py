@@ -54,6 +54,16 @@ class PredictionClient:
             body = None
         return {"available": True, "detail": body if isinstance(body, dict) else {}}
 
+    async def symbols(self) -> list[str] | None:
+        """The stocks the model covers, or None when the service cannot say (not running, older service)."""
+        try:
+            response = await self._http.get(f"{self._base}/symbols", timeout=TIMEOUT)
+            body = response.json() if response.status_code == 200 else None
+        except (httpx.HTTPError, ValueError):
+            return None
+        found = body.get("symbols") if isinstance(body, dict) else None
+        return [str(s) for s in found] if isinstance(found, list) else None
+
     async def predict(self, symbol: str, timeframe: str, as_of: str | None, period: str = "short") -> dict[str, Any]:
         params: dict[str, str] = {"symbol": symbol, "timeframe": timeframe, "period": period}
         if as_of:

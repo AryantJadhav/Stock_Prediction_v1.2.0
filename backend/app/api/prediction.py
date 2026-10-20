@@ -33,6 +33,13 @@ async def status(request: Request, user: str = Depends(current_user)) -> dict[st
     return {"serviceUrl": client.base_url, **result}
 
 
+@router.get("/symbols")
+async def symbols(request: Request, user: str = Depends(current_user)) -> dict[str, Any]:
+    """The stocks the decision layer covers: the app's watchlist shows these. `symbols` is null when
+    the prediction service cannot say, and the app then falls back to the whole universe."""
+    return {"symbols": await request.app.state.prediction.symbols()}
+
+
 @router.get("")
 async def predict(request: Request, symbol: str = Query(...), timeframe: str = Query("15m"),
                   period: str = Query("short"), asOf: str | None = Query(None, alias="asOf"),

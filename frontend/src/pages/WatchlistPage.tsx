@@ -2,17 +2,18 @@ import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { SymbolList, filterCompanies } from '../components/SymbolList'
 import { Notice, Panel, Spinner } from '../components/ui'
-import { useCompanies, useStars } from '../lib/hooks'
+import { useStars, useWatchlistCompanies } from '../lib/hooks'
 import { useWatch } from '../lib/market'
 
 /**
- * The whole universe, searchable, with live prices for the rows in view. Streaming every symbol is
+ * The stocks the models make predictions for (the whole universe if the prediction service cannot
+ * say), searchable, with live prices for the rows in view. Streaming every symbol is
  * neither possible (the feed subscribes a bounded number of instruments) nor useful, so only what
  * is on screen is streamed -- scroll and the stream follows.
  */
 export function WatchlistPage() {
   const navigate = useNavigate()
-  const { companies, loading, error } = useCompanies()
+  const { companies, loading, error, covered } = useWatchlistCompanies()
   const { stars, toggle } = useStars()
   const [query, setQuery] = useState('')
   const [scope, setScope] = useState<'all' | 'starred'>('all')
@@ -29,7 +30,7 @@ export function WatchlistPage() {
     <Panel
       className="page-panel"
       title="Watchlist"
-      subtitle={loading ? 'Loading…' : `${list.length.toLocaleString('en-IN')} symbols · prices stream for the rows in view`}
+      subtitle={loading ? 'Loading…' : `${list.length.toLocaleString('en-IN')} symbols${covered ? ' with predictions' : ''} · prices stream for the rows in view`}
       actions={
         <div className="seg" role="group" aria-label="Which symbols">
           <button type="button" className={scope === 'all' ? 'on' : ''} onClick={() => setScope('all')}>All</button>

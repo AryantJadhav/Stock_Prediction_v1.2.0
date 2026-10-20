@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api, messageOf } from './api'
 import { getUserName } from './session'
 import type { Company } from './types'
@@ -79,6 +79,42 @@ export function loadCompanies(): Promise<Company[]> {
 
 export function resetCompanyCache(): void {
   companyCache = null
+  coveredCache = null
+}
+
+// The stocks the decision layer covers (GET /api/prediction/symbols). `null` = the service cannot say,
+// and the watchlist then shows the whole universe rather than nothing.
+let coveredCache: Promise<string[] | null> | null = null
+
+export function loadCovered(): Promise<string[] | null> {
+  coveredCache ??= api<{ symbols: string[] | null }>('/api/prediction/symbols')
+    .then((body) => {
+      if (body.symbols == null || body.symbols.length === 0) coveredCache = null // ask again next time
+      return body.symbols?.length ? body.symbols : null
+    })
+    .catch(() => {
+      coveredCache = null
+      return null
+    })
+  return coveredCache
+}
+
+/** The watchlist: only the stocks the models make predictions for (all of them if that list is unknown). */
+export function useWatchlistCompanies(): { companies: Company[]; loading: boolean; error: string | null; covered: boolean } {
+  const all = useCompanies()
+  const [covered, setCovered] = useState<Set<string> | null | undefined>(undefined)
+  useEffect(() => {
+    let alive = true
+    loadCovered().then((symbols) => alive && setCovered(symbols ? new Set(symbols) : null))
+    return () => {
+      alive = false
+    }
+  }, [])
+  const companies = useMemo(
+    () => (covered ? all.companies.filter((c) => covered.has(c.symbol)) : all.companies),
+    [all.companies, covered],
+  )
+  return { companies, loading: all.loading || covered === undefined, error: all.error, covered: !!covered }
 }
 
 export function useCompanies(): { companies: Company[]; loading: boolean; error: string | null } {

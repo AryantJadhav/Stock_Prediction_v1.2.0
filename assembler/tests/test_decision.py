@@ -152,3 +152,12 @@ def test_live_intraday_never_scores_a_bar_still_being_formed():
     assert closed_bars(m, 5, now)["minute"].max() == pd.Timestamp("2026-10-16 10:14")
     assert closed_bars(m, 15, now)["minute"].max() == pd.Timestamp("2026-10-16 10:14")
     assert closed_bars(m, 15, pd.Timestamp("2026-10-16 10:14:59")).empty      # the 10:00 bar is still open
+
+
+def test_covered_symbols_are_those_in_both_daily_periods(tmp_path):
+    from assembler.decision.service import Store, covered
+    assert covered(Store(tmp_path)) == []
+    pd.DataFrame({"symbol": ["A", "B", "C"], "date": pd.Timestamp("2026-10-15")}).to_parquet(tmp_path / "short_term_latest.parquet")
+    assert covered(Store(tmp_path)) == ["A", "B", "C"]
+    pd.DataFrame({"symbol": ["b", "c", "d"], "date": pd.Timestamp("2026-10-01")}).to_parquet(tmp_path / "long_term_latest.parquet")
+    assert covered(Store(tmp_path)) == ["B", "C"]

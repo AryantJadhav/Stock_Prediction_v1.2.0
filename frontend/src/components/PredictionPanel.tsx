@@ -219,7 +219,7 @@ export function PredictionPanel({ symbol, timeframe }: { symbol: string; timefra
   const [horizon, setHorizon] = useStored<IntradayHorizon>('stockpulse.intradayHorizon', '15m', INTRADAY_HORIZONS)
   const { data, failure, loading, busy, predictedAt, predict } = usePrediction(symbol, timeframe, apiPeriod(period, horizon))
   const hint = period === 'intraday' ? `Next ${HORIZON_LABELS[horizon]}, closed the same day` : PERIOD_HINTS[period]
-  const subtitle = `${PERIOD_LABELS[period]} · ${hint}${data ? ` · ${data.experiment}` : ' · no model connected yet'}`
+  const subtitle = `${PERIOD_LABELS[period]} · ${hint}${data ? ` · ${data.experiment}` : failure?.code === 'prediction_service_unreachable' ? ' · no model connected yet' : ''}`
 
   return (
     <Panel className="prediction-panel" title="Prediction" subtitle={subtitle}

@@ -7,7 +7,7 @@ import { SymbolList, filterCompanies } from '../components/SymbolList'
 import { Empty, Notice, Panel, Spinner } from '../components/ui'
 import { useBroker } from '../lib/broker'
 import { duration } from '../lib/format'
-import { useCompanies, useStars, useStored } from '../lib/hooks'
+import { useCompanies, useStars, useStored, useWatchlistCompanies } from '../lib/hooks'
 import { useMarketState, useWatch } from '../lib/market'
 import { TIMEFRAMES, type Timeframe } from '../lib/types'
 
@@ -17,13 +17,14 @@ export function Dashboard() {
   const [params, setParams] = useSearchParams()
   const symbol = (params.get('symbol') ?? DEFAULT_SYMBOL).toUpperCase()
   const [timeframe, setTimeframe] = useStored<Timeframe>('stockpulse.timeframe', '5m', TIMEFRAMES)
-  const { companies, loading, error } = useCompanies()
+  const { companies: universe } = useCompanies()            // any symbol can still be opened by URL
+  const { companies, loading, error, covered } = useWatchlistCompanies()
   const { stars, toggle } = useStars()
   const [query, setQuery] = useState('')
   const [scope, setScope] = useState<'all' | 'starred'>('all')
   const [visible, setVisible] = useState<string[]>([])
 
-  const company = useMemo(() => companies.find((c) => c.symbol === symbol) ?? null, [companies, symbol])
+  const company = useMemo(() => universe.find((c) => c.symbol === symbol) ?? null, [universe, symbol])
   const list = useMemo(
     () => filterCompanies(companies, query, scope === 'starred' ? stars : undefined),
     [companies, query, scope, stars],
@@ -41,7 +42,7 @@ export function Dashboard() {
         <Panel
           className="side"
           title="Watchlist"
-          subtitle={loading ? 'Loading…' : `${list.length.toLocaleString('en-IN')} of ${companies.length.toLocaleString('en-IN')} symbols`}
+          subtitle={loading ? 'Loading…' : `${list.length.toLocaleString('en-IN')} of ${companies.length.toLocaleString('en-IN')} symbols${covered ? ' with predictions' : ''}`}
           actions={
             <div className="seg" role="group" aria-label="Which symbols">
               <button type="button" className={scope === 'all' ? 'on' : ''} onClick={() => setScope('all')}>All</button>

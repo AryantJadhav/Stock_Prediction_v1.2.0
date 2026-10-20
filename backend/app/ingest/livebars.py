@@ -27,7 +27,7 @@ log = logging.getLogger(__name__)
 OWNER = "recorder"
 FLUSH_S = 5.0
 MAX_PENDING = 200_000          # a database that stays down must not grow memory without bound
-MAX_SYMBOLS = 500              # one broker key carries 1000 subscriptions; leave room for the screens
+MAX_SYMBOLS = 502              # the 502 stocks the models use; one broker key carries 1000 subscriptions
 _WATCHLIST = ("CREATE TABLE IF NOT EXISTS live_watchlist ("
               "symbol VARCHAR(32) PRIMARY KEY, added_at DATETIME) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4")
 

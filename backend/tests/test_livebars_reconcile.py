@@ -236,9 +236,10 @@ async def test_the_recorder_survives_a_database_that_is_down_at_boot():
 
 
 async def test_too_many_symbols_is_refused_before_anything_is_subscribed():
+    from app.ingest.livebars import MAX_SYMBOLS
     recorder, _, feed, _, _, _ = make()
-    with pytest.raises(ValueError, match="At most 500"):
-        await recorder.set_symbols([f"S{i}" for i in range(501)])
+    with pytest.raises(ValueError, match=f"At most {MAX_SYMBOLS}"):
+        await recorder.set_symbols([f"S{i}" for i in range(MAX_SYMBOLS + 1)])
     assert feed.leases == {}
 
 

@@ -4,6 +4,7 @@ http://127.0.0.1:8100). Loopback only; the backend proxies it behind its own sig
     python -m assembler.decision.service            # serves until stopped
 
 GET /health                       which decisions are loaded, and from when
+GET /symbols                      the stocks the decision layer covers (in both daily periods)
 GET /predict?symbol=&timeframe=&period=intraday_5m|intraday_15m|intraday_45m|short|long[&asOf=]
                                   (period=intraday is kept as an alias of intraday_15m)
 
@@ -126,6 +127,12 @@ def decide(store: Store, symbol: str, timeframe: str, period: str, fund: float) 
     }
 
 
+def covered(store: Store) -> list[str]:
+    """Stocks with a decision in both daily periods (short and long term) -- the app's watchlist."""
+    sets = [set(df.index) for df, _ in (store.get("short"), store.get("long")) if df is not None]
+    return sorted(set.intersection(*sets)) if sets else []
+
+
 def make_handler(store: Store, fund: float):
     class Handler(BaseHTTPRequestHandler):
         def _send(self, status: int, body: dict) -> None:
@@ -148,6 +155,8 @@ def make_handler(store: Store, fund: float):
                         "file_updated": datetime.fromtimestamp(mtime).strftime("%Y-%m-%d %H:%M:%S")}
                 self._send(200, {"status": "ok", "service": "decision-layer", "fund": fund, "periods": loaded,
                                  "intraday": INTRADAY_REASON})
+            elif url.path == "/symbols":
+                self._send(200, {"symbols": covered(store)})
             elif url.path == "/predict":
                 symbol = q.get("symbol", "").strip().upper()
                 status, body = decide(store, symbol, q.get("timeframe", "1d"), q.get("period", "short"), fund)
