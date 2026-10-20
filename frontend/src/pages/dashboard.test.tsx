@@ -73,3 +73,33 @@ describe('Dashboard: connect banner', () => {
     expect(navigate).toHaveBeenCalledWith('/broker')
   })
 })
+
+describe('Dashboard: watchlist', () => {
+  const THREE = {
+    count: 3,
+    companies: ['RELIANCE', 'M&M', '3IINFOLTD'].map((symbol) => ({ symbol, name: null, sector: null, industry: null })),
+  }
+
+  it('lists only the stocks the models make predictions for', async () => {
+    const { resetCompanyCache } = await import('../lib/hooks')
+    resetCompanyCache()
+    mockApi({
+      ...NO_PREDICTION, 'GET /api/companies': THREE, 'GET /api/sharekhan/session': SESSION,
+      'GET /api/prediction/symbols': { symbols: ['M&M', 'RELIANCE'] },
+    })
+    page()
+    expect(await screen.findByText('2 of 2 symbols with predictions')).toBeInTheDocument()
+    expect(screen.queryByText('3IINFOLTD')).not.toBeInTheDocument()
+  })
+
+  it('falls back to every symbol when the prediction service cannot say', async () => {
+    const { resetCompanyCache } = await import('../lib/hooks')
+    resetCompanyCache()
+    mockApi({
+      ...NO_PREDICTION, 'GET /api/companies': THREE, 'GET /api/sharekhan/session': SESSION,
+      'GET /api/prediction/symbols': { symbols: null },
+    })
+    page()
+    expect(await screen.findByText('3 of 3 symbols')).toBeInTheDocument()
+  })
+})

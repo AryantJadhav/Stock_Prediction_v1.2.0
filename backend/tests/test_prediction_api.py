@@ -54,7 +54,7 @@ def wire(client, responses=None, default=None, base="http://model.test"):
 
 # ------------------------------------------------------------------------ auth
 
-@pytest.mark.parametrize("url", ["/api/prediction/status", "/api/prediction?symbol=RELIANCE"])
+@pytest.mark.parametrize("url", ["/api/prediction/status", "/api/prediction?symbol=RELIANCE", "/api/prediction/symbols"])
 def test_both_routes_need_a_session(app, url):
     assert app.get(url).status_code == 401
 
@@ -191,3 +191,23 @@ def test_a_prediction_with_no_embedding_field_is_still_returned(app):
     wire(app, {"/predict": {k: v for k, v in PREDICTION.items() if k != "embedding"}})
     body = app.get("/api/prediction?symbol=RELIANCE", headers=app.h).json()
     assert body["direction"] == "UP" and "embedding" not in body
+
+
+# --------------------------------------------------------------------- symbols
+
+def test_covered_symbols_are_passed_through(app):
+    wire(app, {"/symbols": {"symbols": ["M&M", "RELIANCE"]}})
+    assert app.get("/api/prediction/symbols", headers=app.h).json() == {"symbols": ["M&M", "RELIANCE"]}
+
+
+@pytest.mark.parametrize("answer", [(404, {"error": "not found"}), {"other": 1}])
+def test_covered_symbols_are_null_when_the_service_cannot_say(app, answer):
+    wire(app, {"/symbols": answer})
+    assert app.get("/api/prediction/symbols", headers=app.h).json() == {"symbols": None}
+
+
+def test_covered_symbols_are_null_when_the_service_is_down(app):
+    def down(request):
+        raise httpx.ConnectError("refused")
+    wire(app, default=down)
+    assert app.get("/api/prediction/symbols", headers=app.h).json() == {"symbols": None}
