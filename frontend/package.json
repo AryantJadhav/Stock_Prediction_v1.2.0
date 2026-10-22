@@ -10,7 +10,10 @@
     "watch": "vite build --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "lint": "oxlint . --deny-warnings",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@clerk/react": "^6.16.1",
