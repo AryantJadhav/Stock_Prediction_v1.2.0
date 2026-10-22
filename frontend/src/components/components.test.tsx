@@ -165,6 +165,26 @@ describe('SymbolList', () => {
     expect(visible[0]).toBe('SYM0500')
   })
 
+  it('is an accessible list: each row knows its place in the full list, and the selected one is marked current', () => {
+    const p = props({ selected: 'SYM0002' })
+    renderApp(<SymbolList {...p} />)
+    expect(screen.getByRole('list', { name: 'Symbols' })).toBeInTheDocument()
+    const rows = screen.getAllByRole('listitem')
+    expect(rows[0]).toHaveAttribute('aria-posinset', '1')
+    expect(rows[0]).toHaveAttribute('aria-setsize', '2000')
+    expect(rows[2]).toHaveAttribute('aria-current', 'true')
+    expect(rows[1]).not.toHaveAttribute('aria-current')
+  })
+
+  it('numbers rows by their place in the whole list even when scrolled', () => {
+    const p = props()
+    renderApp(<SymbolList {...p} />)
+    const scroller = document.querySelector('.slist') as HTMLElement
+    scroller.scrollTop = 500 * ROW_HEIGHT
+    fireEvent.scroll(scroller)
+    expect(document.querySelector('[data-symbol="SYM0500"]')).toHaveAttribute('aria-posinset', '501')
+  })
+
   it('selects a symbol and toggles a star independently', () => {
     const p = props({ stars: new Set(['SYM0001']) })
     renderApp(<SymbolList {...p} />)

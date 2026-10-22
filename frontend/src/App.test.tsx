@@ -136,7 +136,7 @@ describe('navigation and accessibility', () => {
     at('/positions')
     render(<App />)
     await screen.findByRole('navigation', { name: 'Sections' })
-    expect(document.title).toBe('Positions · StockPulse')
+    await waitFor(() => expect(document.title).toBe('Positions · StockPulse'))      // set in an effect, a tick after the nav appears
     await userEvent.click(screen.getByRole('link', { name: 'Holdings' }))
     await waitFor(() => expect(document.title).toBe('Holdings · StockPulse'))
   })

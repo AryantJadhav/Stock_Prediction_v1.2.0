@@ -114,7 +114,7 @@ export function HoldingsPage() {
             <Metric label="Total P/L" value={quotes.size ? signed(summary.totalPl) : DASH} tone={tone(summary.totalPl)} />
             <Metric label="Total % change" value={quotes.size ? percent(summary.totalPct) : DASH} tone={tone(summary.totalPct)} />
           </div>
-          <div className="table-scroll">
+          <div className="table-scroll" role="region" aria-label="Holdings table" tabIndex={0}>
             <table className="grid">
               <thead>
                 <tr>

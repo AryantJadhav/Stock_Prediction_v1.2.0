@@ -57,7 +57,7 @@ export function PositionsPage() {
       ) : rows.length === 0 ? (
         <Empty>{data?.note ?? 'No positions to show.'}</Empty>
       ) : (
-        <div className="table-scroll">
+        <div className="table-scroll" role="region" aria-label="Positions table" tabIndex={0}>
           <table className="grid">
             <thead>
               <tr>

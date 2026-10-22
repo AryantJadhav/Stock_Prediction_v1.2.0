@@ -58,7 +58,7 @@ describe('Dashboard: connect banner', () => {
     expect(screen.queryByRole('heading', { name: 'Connect your trading account' })).not.toBeInTheDocument()
   })
 
-  it('the banner button goes to the broker page, same destination as the rail card', async () => {
+  it('offers ONE connect button when disconnected: the banner, not a second one in the rail', async () => {
     mockApi({
       ...NO_PREDICTION,
       'GET /api/companies': COMPANIES,
@@ -68,8 +68,14 @@ describe('Dashboard: connect banner', () => {
     page()
     await userEvent.click(await screen.findByRole('button', { name: 'Connect trading account' }))
     expect(navigate).toHaveBeenCalledWith('/broker')
-    navigate.mockClear()
-    await userEvent.click(screen.getByRole('button', { name: 'Connect broker' })) // the rail's own card
+    expect(screen.queryByRole('button', { name: /Connect broker|Manage connection/ })).not.toBeInTheDocument()
+    expect(screen.getByText('Broker session')).toBeInTheDocument()       // the rail still says what is wrong
+  })
+
+  it('offers to manage the connection from the rail once connected', async () => {
+    mockApi({ ...NO_PREDICTION, 'GET /api/companies': COMPANIES, 'GET /api/sharekhan/session': SESSION })
+    page()
+    await userEvent.click(await screen.findByRole('button', { name: 'Manage connection' }))
     expect(navigate).toHaveBeenCalledWith('/broker')
   })
 })
