@@ -8,15 +8,16 @@ import { ApiError, api } from './lib/api'
 import { BrokerProvider } from './lib/broker'
 import { MarketProvider } from './lib/market'
 import { getToken, onSessionLost, sessionLost } from './lib/session'
-import { BrokerPage } from './pages/BrokerPage'
-import { DataPage } from './pages/DataPage'
 import { Dashboard } from './pages/Dashboard'
-import { HoldingsPage } from './pages/HoldingsPage'
-import { PositionsPage } from './pages/PositionsPage'
-import { WatchlistPage } from './pages/WatchlistPage'
 
-// Clerk is only needed to sign in, so its code is a separate download.
+// Clerk is only needed to sign in, so its code is a separate download. The secondary screens load on
+// first visit too: the dashboard is what most people open, and it should not wait for the rest.
 const LoginPage = lazy(() => import('./pages/LoginPage'))
+const WatchlistPage = lazy(() => import('./pages/WatchlistPage').then((m) => ({ default: m.WatchlistPage })))
+const HoldingsPage = lazy(() => import('./pages/HoldingsPage').then((m) => ({ default: m.HoldingsPage })))
+const PositionsPage = lazy(() => import('./pages/PositionsPage').then((m) => ({ default: m.PositionsPage })))
+const DataPage = lazy(() => import('./pages/DataPage').then((m) => ({ default: m.DataPage })))
+const BrokerPage = lazy(() => import('./pages/BrokerPage').then((m) => ({ default: m.BrokerPage })))
 
 /** One place that reacts to "the session is gone", whoever noticed first (API call, socket, guard). */
 function SessionWatcher() {
@@ -102,7 +103,10 @@ function RequireAuth() {
           <OfflineBanner />
           <main className="content" id="main" tabIndex={-1} ref={main}>
             <ErrorBoundary>
-              <Outlet />
+              {/* Its own boundary: opening a page must not blank the header and tabs while it loads. */}
+              <Suspense fallback={<Spinner />}>
+                <Outlet />
+              </Suspense>
             </ErrorBoundary>
           </main>
         </div>
