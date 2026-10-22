@@ -1,7 +1,8 @@
-import { Suspense, lazy, useEffect, useState } from 'react'
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useNavigate } from 'react-router-dom'
+import { Suspense, lazy, useEffect, useRef, useState, type RefObject } from 'react'
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { Header } from './components/Header'
+import { OfflineBanner } from './components/OfflineBanner'
 import { Spinner } from './components/ui'
 import { ApiError, api } from './lib/api'
 import { BrokerProvider } from './lib/broker'
@@ -30,6 +31,31 @@ function SessionWatcher() {
   return null
 }
 
+const TITLES: Record<string, string> = {
+  '/': 'Dashboard',
+  '/watchlist': 'Watchlist',
+  '/holdings': 'Holdings',
+  '/positions': 'Positions',
+  '/data': 'Data',
+  '/broker': 'Broker connection',
+}
+
+/** Each page names itself in the tab title, and focus follows the user to the new page's content. */
+function PageAnnouncer({ main }: { main: RefObject<HTMLElement | null> }) {
+  const { pathname } = useLocation()
+  const first = useRef(true)
+  useEffect(() => {
+    const page = TITLES[pathname]
+    document.title = page ? `${page} · StockPulse` : 'StockPulse'
+    if (first.current) {
+      first.current = false                 // a fresh load keeps its natural focus
+      return
+    }
+    main.current?.focus({ preventScroll: true })
+  }, [pathname, main])
+  return null
+}
+
 /**
  * Nothing in the app renders for a signed-out user. The token is checked against the backend, not
  * merely looked for in sessionStorage (which the user controls), before any screen is shown.
@@ -37,6 +63,7 @@ function SessionWatcher() {
 function RequireAuth() {
   const navigate = useNavigate()
   const [ok, setOk] = useState(false)
+  const main = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     if (!getToken()) {
@@ -69,8 +96,11 @@ function RequireAuth() {
     <MarketProvider>
       <BrokerProvider>
         <div className="app">
+          <a className="skip-link" href="#main">Skip to content</a>
+          <PageAnnouncer main={main} />
           <Header />
-          <main className="content">
+          <OfflineBanner />
+          <main className="content" id="main" tabIndex={-1} ref={main}>
             <ErrorBoundary>
               <Outlet />
             </ErrorBoundary>

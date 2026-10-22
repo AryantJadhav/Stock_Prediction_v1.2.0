@@ -1,6 +1,7 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { percent, price, tone, volume } from '../lib/format'
 import { useQuote } from '../lib/market'
+import { Empty } from './ui'
 import type { Company } from '../lib/types'
 import { windowRange } from '../lib/virtual'
 
@@ -120,7 +121,7 @@ export function SymbolList({
         setView((old) => (Math.abs(old.top - top) < 1 ? old : { ...old, top }))
       }}
     >
-      {companies.length === 0 && <p className="empty">{emptyText}</p>}
+      {companies.length === 0 && <Empty>{emptyText}</Empty>}
       <div style={{ height: companies.length * ROW_HEIGHT, position: 'relative' }}>
         <div style={{ position: 'absolute', top: start * ROW_HEIGHT, left: 0, right: 0 }}>
           {rows.map((company) => (

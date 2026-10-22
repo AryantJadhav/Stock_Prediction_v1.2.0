@@ -112,8 +112,9 @@ describe('LoginPage', () => {
     expect(getToken()).toBe('app-token')
     expect(getUserName()).toBe('Asha Rao')
     // The exchange must not send the (dead or absent) app token: it is how one is obtained.
-    const headers = (api.fetchMock.mock.calls.find((c) => String(c[0]).includes('/auth/clerk'))?.[1] as RequestInit).headers
-    expect(headers).not.toHaveProperty('Authorization')
+    const exchange = api.fetchMock.mock.calls.find((c) => String(c[0]).includes('/auth/clerk'))?.[1] as RequestInit | undefined
+    expect(exchange).toBeDefined()
+    expect(exchange?.headers).not.toHaveProperty('Authorization')
   })
 
   it('a failed exchange stays on the page with the backend\'s reason and lets the user retry', async () => {

@@ -127,7 +127,11 @@ class LiveBarRecorder:
         self._by_key[key] = clean
         self._feed.watch(OWNER, list(self._by_key))
         await self._restore({key: clean})
-        await asyncio.to_thread(self._save_watchlist, sorted(self._by_key.values()))
+        try:
+            await asyncio.to_thread(self._save_watchlist, sorted(self._by_key.values()))
+        except DatabaseUnavailable as error:
+            # Recording is a bonus on top of a chart subscription: a down database must never stop the chart.
+            self.last_error = f"could not save the recorded symbols: {error}"
 
     def _save_watchlist(self, symbols: list[str]) -> None:
         self._db.execute(_WATCHLIST)

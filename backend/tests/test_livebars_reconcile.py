@@ -284,6 +284,15 @@ async def test_add_symbol_is_capped_at_the_same_limit_as_set_symbols(monkeypatch
     assert recorder.symbols() == ["S0", "S1"]
 
 
+async def test_add_symbol_survives_a_database_that_is_down_and_still_records_in_memory():
+    db = FakeDb()
+    db.down = True
+    recorder, builder, feed, *_ = make(db=db)
+    await recorder.add_symbol("TCS")                      # must not raise
+    assert recorder.symbols() == ["TCS"] and "could not save" in recorder.last_error
+    assert feed.leases["recorder"]                         # the live subscription still went ahead
+
+
 async def test_add_symbol_restores_todays_bars_already_saved_for_it():
     store, db = FakeStore(), FakeDb()
     row = ("TCS", datetime(2026, 9, 21, 9, 15), 100, 101, 99, 100.5, 500, 4)
