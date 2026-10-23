@@ -360,3 +360,85 @@ export interface Decision {
   /** Intraday only: 15-minute bars still to come in the session after this decision. */
   bars_left?: number | null
 }
+
+// ---- live paper trading (assembler/decision/paper_live.py, via /api/prediction/pnl). Money in rupees,
+// returns as fractions, times as "HH:MM" when the bar closed.
+
+export interface PaperPosition {
+  symbol: string
+  shares: number
+  entry_time: string
+  entry_price: number | null
+  last_price: number | null
+  stop_price: number | null
+  target_price: number | null
+  invested: number | null
+  pnl: number | null
+}
+
+export interface PaperTrade {
+  symbol: string
+  shares: number
+  entry_time: string
+  exit_time: string
+  entry_price: number | null
+  exit_price: number | null
+  /** stop | target | time (after one bar) | session_end */
+  exit_reason: string
+  pnl: number | null
+}
+
+export interface PaperAccount {
+  label: string
+  cost_round_trip: number
+  start_value: number
+  value: number
+  today_pnl: number
+  today_return: number
+  total_pnl: number
+  total_return: number
+  cash: number
+  invested: number
+  realised_pnl: number
+  unrealised_pnl: number
+  costs_paid: number
+  trades: number
+  winning_trades: number
+  win_rate: number | null
+  max_drawdown: number | null
+  exits: Record<string, number>
+  equity: Array<{ time: string; value: number }>
+  open_positions: PaperPosition[]
+  /** Newest first. */
+  closed_trades: PaperTrade[]
+}
+
+export interface PaperDaySummary {
+  start_value: number
+  value: number
+  today_pnl: number
+  trades: number
+  win_rate: number | null
+}
+
+export interface PaperDay {
+  day: string
+  no_cost: PaperDaySummary
+}
+
+export interface PnlResponse {
+  horizon: string
+  fund: number
+  /** The session these numbers are from; `today` says whether that is today. */
+  day: string
+  today: boolean
+  updated: string
+  last_bar: string
+  session_closed: boolean
+  decisions_traded: number
+  first_decision: string | null
+  started: string
+  /** One account, trading costs not included. */
+  accounts: { no_cost: PaperAccount }
+  days: PaperDay[]
+}

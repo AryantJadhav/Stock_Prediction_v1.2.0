@@ -68,8 +68,17 @@ class PredictionClient:
         params: dict[str, str] = {"symbol": symbol, "timeframe": timeframe, "period": period}
         if as_of:
             params["asOf"] = as_of
+        out = await self._get("/predict", params)
+        out.pop("embedding", None)   # for a future decision layer, not the browser
+        return out
+
+    async def pnl(self) -> dict[str, Any]:
+        """The live paper account that trades the 5-minute intraday decisions."""
+        return await self._get("/pnl", {})
+
+    async def _get(self, path: str, params: dict[str, str]) -> dict[str, Any]:
         try:
-            response = await self._http.get(f"{self._base}/predict", params=params, timeout=TIMEOUT)
+            response = await self._http.get(f"{self._base}{path}", params=params, timeout=TIMEOUT)
         except httpx.HTTPError as error:
             raise AppError(503, f"Prediction service unreachable at {self._base} ({type(error).__name__}). "
                                 "Start it and point PREDICTION_SERVICE_URL at it if it isn't at the default.",
@@ -92,6 +101,4 @@ class PredictionClient:
         if not isinstance(body, dict):
             raise AppError(502, "Unreadable response from the prediction service.", code="prediction_bad_response")
 
-        out = dict(body)
-        out.pop("embedding", None)   # for a future decision layer, not the browser
-        return out
+        return dict(body)

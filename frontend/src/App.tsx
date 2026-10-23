@@ -18,6 +18,7 @@ const HoldingsPage = lazy(() => import('./pages/HoldingsPage').then((m) => ({ de
 const PositionsPage = lazy(() => import('./pages/PositionsPage').then((m) => ({ default: m.PositionsPage })))
 const DataPage = lazy(() => import('./pages/DataPage').then((m) => ({ default: m.DataPage })))
 const BrokerPage = lazy(() => import('./pages/BrokerPage').then((m) => ({ default: m.BrokerPage })))
+const LivePnlPage = lazy(() => import('./pages/LivePnlPage').then((m) => ({ default: m.LivePnlPage })))
 
 /** One place that reacts to "the session is gone", whoever noticed first (API call, socket, guard). */
 function SessionWatcher() {
@@ -37,6 +38,7 @@ const TITLES: Record<string, string> = {
   '/watchlist': 'Watchlist',
   '/holdings': 'Holdings',
   '/positions': 'Positions',
+  '/pnl': 'Live P&L',
   '/data': 'Data',
   '/broker': 'Broker connection',
 }
@@ -127,6 +129,7 @@ export function App() {
             <Route path="watchlist" element={<WatchlistPage />} />
             <Route path="holdings" element={<HoldingsPage />} />
             <Route path="positions" element={<PositionsPage />} />
+            <Route path="pnl" element={<LivePnlPage />} />
             <Route path="data" element={<DataPage />} />
             <Route path="broker" element={<BrokerPage />} />
           </Route>

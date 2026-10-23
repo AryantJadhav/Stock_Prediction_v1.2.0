@@ -18,6 +18,25 @@ export const HOLDINGS = [
   { scripName: 'TCS', exchange: 'NSE', aval: 5, avgPrice: 3500, ltp: 3400, pnl: -500 },
 ]
 export const POSITIONS = [{ symbol: 'INFY', product: 'MIS', netQty: 20, avgPrice: 1500, pnl: 340 }]
+export const PNL = {
+  horizon: '5m', fund: 100000, day: '2026-10-23', today: true, updated: '2026-10-23T10:21:40', last_bar: '10:15',
+  session_closed: false, decisions_traded: 9, first_decision: '10:05', started: '2026-10-23',
+  accounts: {
+    no_cost: {
+      label: 'Without costs', cost_round_trip: 0, start_value: 100000, value: 100350, today_pnl: 350, today_return: 0.0035, total_pnl: 350,
+      total_return: 0.0035, cash: 91000, invested: 9000, realised_pnl: 400, unrealised_pnl: -50, costs_paid: 0, trades: 2,
+      winning_trades: 1, win_rate: 0.5, max_drawdown: -0.001, exits: { time: 1, target: 1 },
+      equity: [{ time: '10:05', value: 100000 }, { time: '10:10', value: 100200 }, { time: '10:15', value: 100350 }],
+      open_positions: [{ symbol: 'INFY', shares: 6, entry_time: '10:15', entry_price: 1500, last_price: 1491.67, stop_price: 1480,
+        target_price: 1530, invested: 9000, pnl: -50 }],
+      closed_trades: [
+        { symbol: 'TCS', shares: 3, entry_time: '10:10', exit_time: '10:15', entry_price: 3000, exit_price: 3200, exit_reason: 'target', pnl: 600 },
+        { symbol: 'SBIN', shares: 20, entry_time: '10:05', exit_time: '10:10', entry_price: 800, exit_price: 790, exit_reason: 'time', pnl: -200 },
+      ],
+    },
+  },
+  days: [{ day: '2026-10-23', no_cost: { start_value: 100000, value: 100350, today_pnl: 350, trades: 2, win_rate: 0.5 } }],
+}
 
 /** 60 one-minute candles from the open, as IST wall-clock encoded as UTC (what the chart expects). */
 function candles() {
@@ -77,6 +96,7 @@ export async function mockBackend(page: Page, options: Options = {}): Promise<vo
       case 'GET /api/portfolio/holdings': return route.fulfill(json({ rows: HOLDINGS, customerId: '4321' }))
       case 'GET /api/portfolio/positions': return route.fulfill(json({ rows: POSITIONS, customerId: '4321' }))
       case 'GET /api/prediction/symbols': return route.fulfill(json({ symbols: [] }))
+      case 'GET /api/prediction/pnl': return route.fulfill(json(PNL))
       case 'GET /api/universe/coverage': return route.fulfill(json({ companies: 2038, withData: 2038, emptyTable: 0, noTable: 0, emptySample: [] }))
       case 'GET /api/ingest/interval': return route.fulfill(json({ interval: '1minute', discovered: true }))
       case 'GET /api/ingest/coverage': return route.fulfill(json({ companies: 2038, tablesPresent: 2115, approxBars: 10_007_560 }))

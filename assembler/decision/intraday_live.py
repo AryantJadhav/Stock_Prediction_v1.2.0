@@ -12,6 +12,8 @@ Every 5 minutes in market hours (one minute after each 5-minute bar closes):
               which the prediction service serves.
 The 5-minute horizon is refreshed every cycle; 15 and 45 minutes when a 15-minute bar has closed.
 No position is suggested when the look-ahead would run past the session's end.
+  5. paper    the 5-minute buys are traded by a Rs 1 lakh paper account (paper_live), replayed
+              on the recorded bars every cycle and once more after the close (the Live P&L page).
 
     python -m assembler.decision.intraday_live --once     # all three horizons now
     python -m assembler.decision.intraday_live --loop     # every 5 minutes, 09:20-15:25 IST
@@ -34,6 +36,7 @@ import numpy as np
 import pandas as pd
 
 from assembler.decision import branches as br
+from assembler.decision import paper_live
 from assembler.decision.fuzzy import size_positions
 from assembler.decision.intraday import ALIASES, LIVE_DB
 from assembler.decision.intraday_multi import HORIZONS, Horizon, build_rows
@@ -207,7 +210,23 @@ def cycle(fund: float, horizons: list[str], with_e: bool = True) -> None:
             continue
         log(f"{name}: decisions at the {pd.Timestamp(out['date'].max()):%H:%M} bar for {len(out)} stocks, "
             f"{int((out['shares'] > 0).sum())} buys")
+        if name == "5m":
+            paper(minutes, out)
     log(f"cycle done in {time.time() - t0:.0f}s")
+
+
+def paper(minutes: pd.DataFrame, out: pd.DataFrame | None = None) -> None:
+    """Trade the 5-minute buys in the live paper account; a failure here never stops the decisions."""
+    try:
+        if out is not None:
+            paper_live.record(out)
+        body = paper_live.update(minutes, pd.Timestamp.now())
+    except Exception as exc:
+        log(f"paper accounts: failed: {exc!r}")
+        return
+    if body:
+        a = body["accounts"]["no_cost"]
+        log(f"paper account at {body['last_bar']}: Rs {a['value']:,.0f} ({a['trades']} trades, {len(a['open_positions'])} open)")
 
 
 def in_session(now: datetime) -> bool:
@@ -232,6 +251,11 @@ def main() -> None:
                 cycle(a.fund, list(HORIZONS) if quarter else ["5m"], with_e=quarter)
             except Exception as exc:           # the loop must survive one bad cycle
                 log(f"cycle failed: {exc!r}")
+        elif paper_live.needs_close_out(pd.Timestamp(now)):     # the session's last bar, for the paper accounts
+            try:
+                paper(read_minutes(recorded_symbols(br.symbol_map())))
+            except Exception as exc:
+                log(f"paper close-out failed: {exc!r}")
         # wake one minute after the next 5-minute bar closes
         nxt = now.replace(second=0, microsecond=0) + timedelta(minutes=5 - now.minute % 5) + timedelta(minutes=1)
         time.sleep(max(30.0, (nxt - datetime.now()).total_seconds()))

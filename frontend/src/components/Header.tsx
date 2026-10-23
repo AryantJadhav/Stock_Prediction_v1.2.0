@@ -10,6 +10,7 @@ const TABS = [
   { to: '/watchlist', label: 'Watchlist', end: false },
   { to: '/holdings', label: 'Holdings', end: false },
   { to: '/positions', label: 'Positions', end: false },
+  { to: '/pnl', label: 'Live P&L', end: false },
   { to: '/data', label: 'Data', end: false },
 ] as const
 

@@ -7,6 +7,7 @@ GET /health                       which decisions are loaded, and from when
 GET /symbols                      the stocks the decision layer covers (in both daily periods)
 GET /predict?symbol=&timeframe=&period=intraday_5m|intraday_15m|intraday_45m|short|long[&asOf=]
                                   (period=intraday is kept as an alias of intraday_15m)
+GET /pnl                          the live paper account trading the 5-minute decisions (paper_live)
 
 It serves the decision layer's latest decisions, written by `assembler.decision.live` (short and
 long term, after a close) and `assembler.decision.intraday_live` (every 5 minutes in market hours)
@@ -54,6 +55,21 @@ BUY, AVOID = 0.55, 0.45
 INTRADAY_REASON = ("No intraday decision for today yet. They are made every 5 minutes during market hours "
                    "(python -m assembler.decision.intraday_live --loop, started by start.ps1) from the bars the "
                    "app's live recorder saves, which needs an active broker session.")
+
+
+PNL_FILE = "paper_5m_latest.json"
+PNL_REASON = ("No live paper trading yet. The Rs 1 lakh paper account trades the 5-minute decisions as the "
+              "live loop publishes them, from the first 5-minute decision of the day.")
+
+
+def pnl(folder: Path = LIVE) -> tuple[int, dict]:
+    """The paper account's latest replay; `today` says whether it is from today's session."""
+    path = folder / PNL_FILE
+    if not path.exists():
+        return 404, {"error": PNL_REASON, "reason": "no_data"}
+    body = json.loads(path.read_text(encoding="utf-8"))
+    body["today"] = body.get("day") == f"{pd.Timestamp.now():%Y-%m-%d}"
+    return 200, body
 
 
 class Store:
@@ -157,6 +173,8 @@ def make_handler(store: Store, fund: float):
                                  "intraday": INTRADAY_REASON})
             elif url.path == "/symbols":
                 self._send(200, {"symbols": covered(store)})
+            elif url.path == "/pnl":
+                self._send(*pnl(store.folder))
             elif url.path == "/predict":
                 symbol = q.get("symbol", "").strip().upper()
                 status, body = decide(store, symbol, q.get("timeframe", "1d"), q.get("period", "short"), fund)

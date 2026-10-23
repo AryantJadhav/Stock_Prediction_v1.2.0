@@ -14,6 +14,7 @@ const PAGES = [
   { path: '/watchlist', tab: 'Watchlist', ready: (page: Page) => expect(page.getByPlaceholder('Search symbol or name')).toBeVisible() },
   { path: '/holdings', tab: 'Holdings', ready: (page: Page) => expect(page.getByText('RELIANCE').first()).toBeVisible() },
   { path: '/positions', tab: 'Positions', ready: (page: Page) => expect(page.getByText('INFY').first()).toBeVisible() },
+  { path: '/pnl', tab: 'Live P&L', ready: (page: Page) => expect(page.getByRole('region', { name: 'Paper account' })).toBeVisible() },
   { path: '/data', tab: 'Data', ready: (page: Page) => expect(page.getByRole('heading', { name: 'Data', level: 1 })).toBeVisible() },
   { path: '/broker', tab: 'Broker connection', ready: (page: Page) => expect(page.getByRole('heading', { name: 'Broker connection' })).toBeVisible() },
 ]
@@ -52,7 +53,7 @@ for (const entry of PAGES) {
 
 test('every tab can be reached from the header, and focus follows to the new page', async ({ page }) => {
   await open(page, '/')
-  for (const name of ['Watchlist', 'Holdings', 'Positions', 'Data', 'Dashboard']) {
+  for (const name of ['Watchlist', 'Holdings', 'Positions', 'Live P&L', 'Data', 'Dashboard']) {
     await page.getByRole('link', { name, exact: true }).click()
     await expect(page).toHaveTitle(`${name} · StockPulse`)
     await expect(page.getByRole('main')).toBeFocused()

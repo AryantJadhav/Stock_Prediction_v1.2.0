@@ -54,7 +54,8 @@ def wire(client, responses=None, default=None, base="http://model.test"):
 
 # ------------------------------------------------------------------------ auth
 
-@pytest.mark.parametrize("url", ["/api/prediction/status", "/api/prediction?symbol=RELIANCE", "/api/prediction/symbols"])
+@pytest.mark.parametrize("url", ["/api/prediction/status", "/api/prediction?symbol=RELIANCE", "/api/prediction/symbols",
+                                 "/api/prediction/pnl"])
 def test_both_routes_need_a_session(app, url):
     assert app.get(url).status_code == 401
 
@@ -211,3 +212,31 @@ def test_covered_symbols_are_null_when_the_service_is_down(app):
         raise httpx.ConnectError("refused")
     wire(app, default=down)
     assert app.get("/api/prediction/symbols", headers=app.h).json() == {"symbols": None}
+
+
+# ------------------------------------------------------------------------- pnl
+
+PNL = {"horizon": "5m", "fund": 100000.0, "day": "2026-10-23", "today": True,
+       "accounts": {"no_cost": {"value": 100250.0}}}
+
+
+def test_the_paper_account_is_passed_through(app):
+    calls = wire(app, {"/pnl": PNL})
+    response = app.get("/api/prediction/pnl", headers=app.h)
+    assert response.status_code == 200 and response.json() == PNL
+    assert calls[0].url.path == "/pnl"
+
+
+def test_no_paper_trading_yet_is_reported_as_the_service_says_it(app):
+    wire(app, {"/pnl": (404, {"error": "No live paper trading yet.", "reason": "no_data"})})
+    response = app.get("/api/prediction/pnl", headers=app.h)
+    assert response.status_code == 404
+    assert response.json() == {"message": "No live paper trading yet.", "status": 404, "code": "no_data"}
+
+
+def test_the_paper_account_with_the_service_down_is_a_503(app):
+    app.app.state.prediction = PredictionClient(
+        httpx.AsyncClient(transport=httpx.MockTransport(lambda r: (_ for _ in ()).throw(httpx.ConnectError("refused")))),
+        "http://127.0.0.1:1")
+    response = app.get("/api/prediction/pnl", headers=app.h)
+    assert response.status_code == 503 and response.json()["code"] == "prediction_service_unreachable"
