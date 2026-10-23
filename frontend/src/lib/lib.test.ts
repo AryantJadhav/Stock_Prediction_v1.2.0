@@ -276,7 +276,9 @@ describe('api', () => {
     await expect(api('/api/auth/clerk', { method: 'POST', body: {}, anonymous: true })).rejects.toThrow('Session token expired')
     expect(lost).not.toHaveBeenCalled()
     expect(getToken()).toBe('tok')
-    expect((fetchMock.mock.calls[0]?.[1] as RequestInit).headers).not.toHaveProperty('Authorization')
+    const init = fetchMock.mock.calls[0]?.[1] as RequestInit | undefined
+    expect(init).toBeDefined()
+    expect(init?.headers).not.toHaveProperty('Authorization')
     stop()
   })
 

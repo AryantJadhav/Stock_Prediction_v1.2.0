@@ -37,5 +37,7 @@ export default defineConfig({
     globals: false,
     css: false,
     restoreMocks: true,
+    // e2e/ is Playwright's: it runs in a real browser via `npm run e2e`.
+    exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
   },
 })

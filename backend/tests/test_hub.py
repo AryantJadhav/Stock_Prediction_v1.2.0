@@ -301,6 +301,18 @@ async def test_subscribing_to_a_chart_also_starts_recording_it(env):
     assert recorder.added == ["RELIANCE"]
 
 
+async def test_a_recorder_that_fails_never_stops_the_chart_getting_its_snapshot(env):
+    class Broken:
+        async def add_symbol(self, symbol):
+            raise RuntimeError("recorder exploded")
+
+    env.hub.recorder = Broken()
+    screen = await connect(env)
+    screen.send({"type": "subscribe", "id": 1, "symbol": "RELIANCE", "timeframe": "1m"})
+    snap = await screen.frame("snapshot", id=1)
+    assert snap["symbol"] == "RELIANCE"
+
+
 async def test_re_subscribing_to_a_refreshed_chart_asks_again_the_recorder_itself_is_idempotent(env):
     env.hub.recorder = recorder = FakeRecorder()
     screen = await connect(env)

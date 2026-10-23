@@ -323,7 +323,10 @@ class MarketHub:
             self._interest.setdefault(key, set()).add(client)
             self._sync_leases(client)
             if self.recorder is not None:
-                await self.recorder.add_symbol(symbol)
+                try:
+                    await self.recorder.add_symbol(symbol)
+                except Exception:  # noqa: BLE001 - recording is a bonus; the chart must still get its snapshot
+                    log.warning("could not start recording %s", symbol, exc_info=True)
             if self.catchup is not None:
                 await self.catchup.ensure(key, exchange, key[len(exchange):])
             found = await self.service.candles(symbol, key, label, limit)

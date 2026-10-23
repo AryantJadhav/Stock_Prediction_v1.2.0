@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { Children, type ReactNode } from 'react'
+import { splitTechnical } from '../lib/errors'
 
 /** Small shared building blocks. Plain elements + classes: no component library. */
 
@@ -40,12 +41,30 @@ export function Metric({ label, value, tone }: { label: string; value: string; t
   )
 }
 
+/** Plain text, with any driver-level detail folded behind a "Technical details" disclosure. */
+export function Message({ children }: { children: ReactNode }) {
+  // Only plain text can carry a driver payload; with an element among the children the joined text
+  // cannot match, so rich content passes through untouched.
+  const parts = Children.toArray(children)
+  const { summary, detail } = splitTechnical(parts.join(''))
+  if (!detail) return <>{children}</>
+  return (
+    <>
+      {summary}
+      <details className="technical">
+        <summary>Technical details</summary>
+        <code>{detail}</code>
+      </details>
+    </>
+  )
+}
+
 /** An inline message. `role="alert"` for problems so a screen reader announces them. */
 export function Notice({ kind = 'info', children }: { kind?: 'info' | 'warn' | 'error' | 'ok'; children: ReactNode }) {
   return (
-    <p className={`notice ${kind}`} role={kind === 'error' || kind === 'warn' ? 'alert' : 'status'}>
-      {children}
-    </p>
+    <div className={`notice ${kind}`} role={kind === 'error' || kind === 'warn' ? 'alert' : 'status'}>
+      <Message>{children}</Message>
+    </div>
   )
 }
 
@@ -59,5 +78,9 @@ export function Spinner({ label = 'Loading…' }: { label?: string }) {
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className="empty">{children}</p>
+  return (
+    <div className="empty">
+      <Message>{children}</Message>
+    </div>
+  )
 }

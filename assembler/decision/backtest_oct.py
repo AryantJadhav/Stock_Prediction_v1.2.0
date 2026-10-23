@@ -20,7 +20,7 @@ import pandas as pd
 from assembler.decision import branches as br
 from assembler.decision.fuzzy import size_positions
 from assembler.decision.intraday_live import MODEL_PYTHON, _history, branch_d_scores
-from assembler.decision.intraday_multi import HORIZONS, Horizon, build_rows
+from assembler.decision.intraday_multi import HORIZONS, Horizon, bars_left, build_rows
 from assembler.decision.live import load_models, score
 from assembler.decision.market import Panel, connect
 from assembler.decision.intraday import LIVE_DB
@@ -110,15 +110,21 @@ def outcomes(buys: pd.DataFrame, fw: dict, h: Horizon, cost: float | None = None
 
 
 def account(sized: pd.DataFrame, p: Panel, h: Horizon, start: pd.Timestamp = START, end: pd.Timestamp = END,
-            cost: float | None = None) -> tuple[dict, pd.DataFrame, pd.Series]:
-    """Rs 1 lakh following the app's suggested buys, whole shares only (BACKTEST_OCT_2026_PLAN.md 2.4)."""
+            cost: float | None = None, fund: float = FUND, open_end: bool = False) -> tuple[dict, pd.DataFrame, pd.Series]:
+    """Rs 1 lakh following the app's suggested buys, whole shares only (BACKTEST_OCT_2026_PLAN.md 2.4).
+
+    `open_end`: the newest bar is the latest recorded one, not necessarily the session's last (the live
+    paper account): positions still open there stay open, and are listed in summary["open_positions"].
+    """
     rt = h.cost_round_trip if cost is None else cost
     cal = p.close.index[(p.close.index >= start) & (p.close.index < end + pd.Timedelta(days=1))]
     day = pd.Series(cal.normalize(), index=cal)
     last_bar = day.ne(day.shift(-1)).to_numpy()
+    if open_end and len(cal):
+        last_bar[-1] = bool(bars_left(pd.Series(cal[-1:]), h).iloc[0] <= 0)
     cands = {t: g.sort_values("S", ascending=False) for t, g in sized.groupby("date")}
     close, high, low = p.close, p.high, p.low
-    cash, pos, trades, equity = FUND, [], [], []
+    cash, pos, trades, equity = fund, [], [], []
     for i, t in enumerate(cal):
         keep = []
         for q in pos:
@@ -166,11 +172,15 @@ def account(sized: pd.DataFrame, p: Panel, h: Horizon, start: pd.Timestamp = STA
     eq = pd.Series(equity, index=cal)
     tr = pd.DataFrame(trades)
     peak = eq.cummax()
-    summary = {"start": FUND, "final": float(eq.iloc[-1]), "profit": float(eq.iloc[-1] - FUND),
-               "return": float(eq.iloc[-1] / FUND - 1), "max_drawdown": float(((eq - peak) / peak).min()),
+    summary = {"start": fund, "final": float(eq.iloc[-1]), "profit": float(eq.iloc[-1] - fund),
+               "return": float(eq.iloc[-1] / fund - 1), "max_drawdown": float(((eq - peak) / peak).min()),
                "trades": int(len(tr)), "winning_trades": float((tr["pnl"] > 0).mean()) if len(tr) else float("nan"),
                "exits": tr["why"].value_counts().to_dict() if len(tr) else {},
                "costs_paid": float(tr.eval("shares * (entry_px + exit_px)").sum() * rt / 2) if len(tr) else 0.0}
+    if open_end:
+        summary["cash"] = float(cash)
+        summary["open_positions"] = [{k: q[k] for k in ("symbol", "entry", "entry_px", "shares", "stop", "target",
+                                                        "last", "cost_in")} for q in pos]
     return summary, tr, eq
 
 

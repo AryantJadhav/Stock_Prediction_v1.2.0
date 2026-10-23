@@ -129,6 +129,50 @@ describe('route protection', () => {
   })
 })
 
+describe('navigation and accessibility', () => {
+  it('names the page in the browser title, and follows the user from page to page', async () => {
+    signedIn()
+    mockApi(okRoutes())
+    at('/positions')
+    render(<App />)
+    await screen.findByRole('navigation', { name: 'Sections' })
+    await waitFor(() => expect(document.title).toBe('Positions · StockPulse'))      // set in an effect, a tick after the nav appears
+    await userEvent.click(screen.getByRole('link', { name: 'Holdings' }))
+    await waitFor(() => expect(document.title).toBe('Holdings · StockPulse'))
+  })
+
+  it('offers a skip link that targets the main content', async () => {
+    signedIn()
+    mockApi(okRoutes())
+    at('/holdings')
+    render(<App />)
+    await screen.findByRole('navigation', { name: 'Sections' })
+    const skip = screen.getByRole('link', { name: 'Skip to content' })
+    expect(skip).toHaveAttribute('href', '#main')
+    expect(document.getElementById('main')).toBe(screen.getByRole('main'))
+  })
+
+  it('moves focus to the new page so a keyboard or screen-reader user is not left on the old tab', async () => {
+    signedIn()
+    mockApi(okRoutes())
+    at('/')
+    render(<App />)
+    await screen.findByRole('navigation', { name: 'Sections' })
+    expect(screen.getByRole('main')).not.toHaveFocus()          // not stolen on the first load
+    await userEvent.click(screen.getByRole('link', { name: 'Positions' }))
+    await waitFor(() => expect(screen.getByRole('main')).toHaveFocus())
+  })
+
+  it('marks the current section for assistive technology', async () => {
+    signedIn()
+    mockApi(okRoutes())
+    at('/positions')
+    render(<App />)
+    expect(await screen.findByRole('link', { name: 'Positions' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Dashboard' })).not.toHaveAttribute('aria-current')
+  })
+})
+
 describe('the signed-in shell', () => {
   it('shows the tabs, the user, and marks the current section', async () => {
     signedIn()

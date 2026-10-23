@@ -40,6 +40,12 @@ async def symbols(request: Request, user: str = Depends(current_user)) -> dict[s
     return {"symbols": await request.app.state.prediction.symbols()}
 
 
+@router.get("/pnl")
+async def pnl(request: Request, user: str = Depends(current_user)) -> dict[str, Any]:
+    """The live Rs 1 lakh paper account following the 5-minute intraday decisions; the Live P&L page."""
+    return await request.app.state.prediction.pnl()
+
+
 @router.get("")
 async def predict(request: Request, symbol: str = Query(...), timeframe: str = Query("15m"),
                   period: str = Query("short"), asOf: str | None = Query(None, alias="asOf"),

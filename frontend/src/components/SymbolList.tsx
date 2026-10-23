@@ -1,6 +1,7 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { percent, price, tone, volume } from '../lib/format'
 import { useQuote } from '../lib/market'
+import { Empty } from './ui'
 import type { Company } from '../lib/types'
 import { windowRange } from '../lib/virtual'
 
@@ -26,9 +27,12 @@ interface Props {
 }
 
 const Row = memo(function Row({
-  company, selected, starred, onSelect, onToggleStar, variant,
+  company, position, total, selected, starred, onSelect, onToggleStar, variant,
 }: {
   company: Company
+  /** 1-based place in the WHOLE list: only a window of it is in the page, and a reader needs the real count. */
+  position: number
+  total: number
   selected: boolean
   starred: boolean
   onSelect: (symbol: string) => void
@@ -41,8 +45,10 @@ const Row = memo(function Row({
     <div
       className={`srow ${variant} ${selected ? 'selected' : ''}`}
       style={{ height: ROW_HEIGHT }}
-      role="row"
-      aria-selected={selected}
+      role="listitem"
+      aria-posinset={position}
+      aria-setsize={total}
+      aria-current={selected ? 'true' : undefined}
       data-symbol={company.symbol}
     >
       <button
@@ -113,20 +119,22 @@ export function SymbolList({
     <div
       ref={scroller}
       className="slist"
-      role="table"
-      aria-rowcount={companies.length}
+      role="list"
+      aria-label="Symbols"
       onScroll={(event) => {
         const top = event.currentTarget.scrollTop
         setView((old) => (Math.abs(old.top - top) < 1 ? old : { ...old, top }))
       }}
     >
-      {companies.length === 0 && <p className="empty">{emptyText}</p>}
+      {companies.length === 0 && <Empty>{emptyText}</Empty>}
       <div style={{ height: companies.length * ROW_HEIGHT, position: 'relative' }}>
         <div style={{ position: 'absolute', top: start * ROW_HEIGHT, left: 0, right: 0 }}>
-          {rows.map((company) => (
+          {rows.map((company, offset) => (
             <Row
               key={company.symbol}
               company={company}
+              position={start + offset + 1}
+              total={companies.length}
               selected={company.symbol === selected}
               starred={stars.has(company.symbol)}
               onSelect={onSelect}

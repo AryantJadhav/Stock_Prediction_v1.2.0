@@ -9,6 +9,7 @@ import {
   type UTCTimestamp,
 } from 'lightweight-charts'
 import { useEffect, useRef, useState } from 'react'
+import { Empty, Notice } from './ui'
 import { CandleBuffer } from '../lib/candleBuffer'
 import { price, volume } from '../lib/format'
 import { useMarket, useMarketState } from '../lib/market'
@@ -204,12 +205,12 @@ export function CandleChart({ symbol, exchange = 'NC', timeframe }: { symbol: st
       )}
       {phase.kind === 'error' && (
         <div className="chart-overlay">
-          <p className="notice error" role="alert">{phase.message}</p>
+          <Notice kind="error">{phase.message}</Notice>
         </div>
       )}
       {phase.kind === 'ready' && phase.note && buffer.current.size === 0 && (
         <div className="chart-overlay">
-          <p className="empty">{phase.note}</p>
+          <Empty>{phase.note}</Empty>
         </div>
       )}
       {!live && phase.kind !== 'error' && (

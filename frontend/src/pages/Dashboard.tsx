@@ -142,9 +142,12 @@ function BrokerCard() {
       ) : (
         <Notice kind={connected ? 'ok' : 'warn'}>{session?.detail ?? 'Could not read the broker session.'}</Notice>
       )}
-      <button type="button" className="btn wide" onClick={() => navigate('/broker')}>
-        {connected ? 'Manage connection' : 'Connect broker'}
-      </button>
+      {/* Disconnected: the banner above is the one call to action. */}
+      {connected && (
+        <button type="button" className="btn wide" onClick={() => navigate('/broker')}>
+          Manage connection
+        </button>
+      )}
     </Panel>
   )
 }

@@ -10,7 +10,12 @@ nothing polls prices.
 ..\start.ps1                 # builds the UI if it is missing or stale, starts the backend, opens the app
 npm run build                # typecheck + production build into dist/
 npm run watch                # rebuild on every save (the backend serves dist/ uncached)
-npm test                     # 186 tests (Vitest + Testing Library)
+npm test                     # unit/component tests (Vitest + Testing Library)
+npm run lint                 # oxlint with the jsx-a11y and react rules; warnings fail the run
+npm run e2e                  # browser smoke tests (Playwright, your installed Chrome) on desktop + phone,
+                             #   including an axe accessibility scan of every page; the backend and live
+                             #   socket are fixtures (e2e/support.ts), so no MySQL, Sharekhan or Clerk needed
+npm run check                # lint + typecheck + unit tests, the pre-commit gate
 npm run dev                  # Vite dev server on :5173, proxying /api and /ws to :8081
                              #   Clerk only initialises there if http://localhost:5173 is added as an
                              #   allowed origin in its dashboard
@@ -61,6 +66,20 @@ src/
 | The secret key was read back from the server to prefill the form | Write-only: the page can say "saved", never show it |
 | Hash-based tabs, CDN scripts, React dev build, Babel in the browser | Real URL paths, everything bundled, production build |
 | Prediction panel, historical/macro/universe download panels, news and activity placeholders | Not in this step (ML is out of scope; the download panels arrive with the ingestion step) |
+
+## Production hardening (what the browser tests pin down)
+
+- Failures read as sentences: a database or driver error is folded behind "Technical details" instead of
+  being printed raw (`lib/errors.ts`, `Message` in `components/ui.tsx`).
+- Every page names itself in the tab title, has a skip link, moves focus to the page on navigation, and marks
+  the current tab with `aria-current`. The symbol list is a real list (`aria-posinset`/`aria-setsize` on the
+  windowed rows) and the wide tables are keyboard-scrollable labelled regions. axe finds no serious or
+  critical WCAG 2 A/AA violation on any page.
+- Phone width: tabs scroll sideways, the header is compact, and no page scrolls horizontally.
+- Offline banner when the browser loses its network.
+- Only the dashboard ships in the first download; Watchlist, Holdings, Positions, Data and Broker load on
+  first visit, and Clerk loads only on the sign-in page.
+- One "connect broker" call to action on the dashboard (the banner), not three.
 
 ## Verified how
 
