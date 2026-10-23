@@ -1,9 +1,10 @@
 """Live paper trading of the 5-minute intraday decisions (the app's Live P&L page).
 
-A Rs 1 lakh paper account follows the 5-minute model's suggested buys as the live loop publishes
-them, with the rules of the October test (`backtest_oct.account`): highest confidence first, whole
-shares, the Fuzzy Logic controller's fraction of the account's current value, at most 20 positions,
-out at the stop, at the target, after one bar or at the session's end -- never carried overnight.
+A Rs 1 lakh paper account follows the 5-minute model's suggested trades as the live loop publishes
+them -- buys, and short sales (sold first, bought back the same day) -- with the rules of the October
+test (`backtest_oct.account`): highest confidence first, whole shares, the Fuzzy Logic controller's
+fraction of the account's current value, at most 20 positions, out at the stop, at the target, after
+one bar or at the session's end -- never carried overnight.
 Entry is at the close of the bar the decision was made on. Trading costs are not included.
 
 Every cycle the live loop (intraday_live) adds that cycle's buys to paper_5m/decisions_<day>.parquet
@@ -32,7 +33,7 @@ LATEST = LIVE / "paper_5m_latest.json"
 FUND = 100_000.0
 H = HORIZONS["5m"]
 ACCOUNTS = {"no_cost": ("Without costs", 0.0)}
-DECISION_COLS = ["date", "symbol", "S", "close_raw", "fraction", "stop_price", "target_price"]
+DECISION_COLS = ["date", "symbol", "side", "S", "close_raw", "fraction", "stop_price", "target_price"]
 SESSION_END = pd.Timedelta(hours=15, minutes=31)          # the 15:25 bar has closed and been recorded
 CLOSE_OUT_UNTIL = pd.Timedelta(hours=18)
 
@@ -64,7 +65,8 @@ def _clock(t: pd.Timestamp) -> str:
 
 
 def record(out: pd.DataFrame, folder: Path = PAPER) -> int:
-    """Add one cycle's suggested buys (shares > 0) to the day's decision file; returns how many."""
+    """Add one cycle's suggested trades (shares > 0) to the day's decision file; returns how many."""
+    out = out if "side" in out else out.assign(side="long")
     buys = out.loc[out["shares"] > 0, DECISION_COLS].copy()
     if buys.empty:
         return 0
@@ -72,6 +74,7 @@ def record(out: pd.DataFrame, folder: Path = PAPER) -> int:
     path = folder / f"decisions_{day:%Y%m%d}.parquet"
     if path.exists():
         buys = pd.concat([pd.read_parquet(path), buys], ignore_index=True)
+    buys["side"] = buys["side"].fillna("long")              # rows (or a file) from before shorts existed
     buys = buys.drop_duplicates(["date", "symbol"], keep="last").sort_values(["date", "S"], ascending=[True, False])
     folder.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp.parquet")
@@ -94,14 +97,17 @@ def _account_view(label: str, cost: float, start_value: float, summary: dict, tr
                   equity: pd.Series) -> dict:
     open_rows = []
     for q in summary["open_positions"]:
-        unreal = q["shares"] * (q["last"] - q["entry_px"]) - q["cost_in"]
-        open_rows.append({"symbol": q["symbol"], "shares": int(q["shares"]), "entry_time": _clock(q["entry"]),
+        sign = -1 if q["side"] == "short" else 1
+        unreal = sign * q["shares"] * (q["last"] - q["entry_px"]) - q["cost_in"]
+        open_rows.append({"symbol": q["symbol"], "side": q["side"], "shares": int(q["shares"]),
+                          "entry_time": _clock(q["entry"]),
                           "entry_price": _num(q["entry_px"]), "last_price": _num(q["last"]),
                           "stop_price": _num(q["stop"]), "target_price": _num(q["target"]),
                           "invested": _num(q["shares"] * q["entry_px"]), "pnl": _num(unreal)})
     closed = []
     for _, t in trades.iterrows():
-        closed.append({"symbol": t["symbol"], "shares": int(t["shares"]), "entry_time": _clock(t["entry"]),
+        closed.append({"symbol": t["symbol"], "side": t["side"], "shares": int(t["shares"]),
+                       "entry_time": _clock(t["entry"]),
                        "exit_time": _clock(t["exit"]), "entry_price": _num(t["entry_px"]),
                        "exit_price": _num(t["exit_px"]), "exit_reason": t["why"], "pnl": _num(t["pnl"])})
     value = summary["final"]

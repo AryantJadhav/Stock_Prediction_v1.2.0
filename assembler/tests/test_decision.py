@@ -161,3 +161,33 @@ def test_covered_symbols_are_those_in_both_daily_periods(tmp_path):
     assert covered(Store(tmp_path)) == ["A", "B", "C"]
     pd.DataFrame({"symbol": ["b", "c", "d"], "date": pd.Timestamp("2026-10-01")}).to_parquet(tmp_path / "long_term_latest.parquet")
     assert covered(Store(tmp_path)) == ["B", "C"]
+
+
+def test_intraday_sizes_a_short_sale_as_the_mirror_of_a_buy():
+    from assembler.decision.fuzzy import size_both_sides
+    df = pd.DataFrame({"symbol": ["UP", "DOWN", "FLAT"], "S": [0.70, 0.30, 0.50], "atr_raw": 0.004,
+                       "close_raw": 100.0, "e_risk_5d": 0.0})
+    out = size_both_sides(df, 1e6, "intraday", 0.55).set_index("symbol")
+    assert out["side"].to_dict() == {"UP": "long", "DOWN": "short", "FLAT": "none"}
+    up, down = out.loc["UP"], out.loc["DOWN"]
+    assert up["stop_price"] < 100 < up["target_price"]
+    assert down["target_price"] < 100 < down["stop_price"]
+    assert down["fraction"] == pytest.approx(up["fraction"]) and down["shares"] == up["shares"] > 0
+    assert down["stop_price"] - 100 == pytest.approx(100 - up["stop_price"])
+    assert out.loc["FLAT", "shares"] == 0 and out.loc["FLAT", "fraction"] == 0
+
+
+def test_service_says_when_an_intraday_suggestion_is_a_short_sale(tmp_path):
+    from assembler.decision.service import Store, decide
+    bar = pd.Timestamp.now().normalize() + pd.Timedelta(hours=11, minutes=30)
+    pd.DataFrame({"date": [bar, bar], "symbol": ["ABDL", "M&M"], "S": [0.30, 0.50], "rank_pct": [0.0, 0.5],
+                  "universe": 2, "close_raw": [739.25, 2861.7], "atr_raw": 0.004, "e_risk_5d": [0.0, 0.0],
+                  "stop_pct": 0.004, "target_pct": 0.006, "risk_reward": [1.6, 1.0], "allocation": [0.5, 0.0],
+                  "fraction": [0.05, 0.0], "amount": [50000.0, 0.0], "shares": [67, 0],
+                  "stop_price": [742.2, 2850.3], "target_price": [734.8, 2878.9], "bars_left": [44, 44],
+                  "side": ["short", "none"]}).to_parquet(tmp_path / "intraday_5m_latest.parquet", index=False)
+    store = Store(tmp_path)
+    _, body = decide(store, "ABDL", "5m", "intraday_5m", 1e6)
+    assert body["direction"] == "DOWN" and body["decision"]["side"] == "short" and body["decision"]["shares"] == 67
+    assert body["decision"]["short_allowed"] is True
+    assert decide(store, "M&M", "5m", "intraday_5m", 1e6)[1]["decision"]["side"] == "none"

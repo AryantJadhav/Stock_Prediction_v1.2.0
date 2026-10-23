@@ -8,8 +8,9 @@ Every 5 minutes in market hours (one minute after each 5-minute bar closes):
   3. Branch D the deployable relational model for the horizon's bar size (5m or 15m), no refit
   4. layer    `intraday_multi.build_rows` -- the SAME feature builder the models were tested with --
               for today's bars, scored by models/intraday_<h>; each stock's latest bar is sized by
-              the Fuzzy Logic controller and written to artifacts/live/intraday_<h>_latest.parquet,
-              which the prediction service serves.
+              the Fuzzy Logic controller -- a buy when S >= 0.55, a short sale (sold first, bought
+              back the same day) when S <= 0.45 -- and written to
+              artifacts/live/intraday_<h>_latest.parquet, which the prediction service serves.
 The 5-minute horizon is refreshed every cycle; 15 and 45 minutes when a 15-minute bar has closed.
 No position is suggested when the look-ahead would run past the session's end.
   5. paper    the 5-minute buys are traded by a Rs 1 lakh paper account (paper_live), replayed
@@ -37,7 +38,7 @@ import pandas as pd
 
 from assembler.decision import branches as br
 from assembler.decision import paper_live
-from assembler.decision.fuzzy import size_positions
+from assembler.decision.fuzzy import size_both_sides
 from assembler.decision.intraday import ALIASES, LIVE_DB
 from assembler.decision.intraday_multi import HORIZONS, Horizon, build_rows
 from assembler.decision.live import load_models, score
@@ -48,7 +49,7 @@ LIVE = OUT / "live"
 MODEL_PYTHON = Path(sys.executable)
 LATEST_COLS = ["date", "symbol", "S", "rank_pct", "universe", "close_raw", "atr_raw", "e_risk_5d", "stop_pct",
                "target_pct", "risk_reward", "allocation", "fraction", "amount", "shares", "stop_price",
-               "target_price", "bars_left"]
+               "target_price", "bars_left", "side"]
 
 
 def log(msg: str) -> None:
@@ -167,10 +168,10 @@ def decide(h: Horizon, minutes: pd.DataFrame, d: pd.DataFrame, e: pd.DataFrame, 
     rows["S"] = score(models, meta["features"], rows)
     last = rows.sort_values("date").groupby("symbol").tail(1)
     last = last[last["date"] == last["date"].max()]            # only stocks that have the newest bar
-    out = size_positions(last, fund, "intraday")
+    out = size_both_sides(last, fund, "intraday", h.min_confidence)
     out["rank_pct"] = out["S"].rank(pct=True)
     out["universe"] = len(out)
-    no_trade = (out["S"] < h.min_confidence) | (out["bars_left"] < h.horizon)
+    no_trade = (out["side"] == "none") | (out["bars_left"] < h.horizon)
     out.loc[no_trade, ["allocation", "fraction", "amount"]] = 0.0
     out.loc[no_trade, "shares"] = 0
     LIVE.mkdir(parents=True, exist_ok=True)
@@ -208,8 +209,9 @@ def cycle(fund: float, horizons: list[str], with_e: bool = True) -> None:
         except Exception as exc:               # one horizon failing must not stop the others
             log(f"{name}: failed: {exc!r}")
             continue
+        trades = out[out["shares"] > 0]
         log(f"{name}: decisions at the {pd.Timestamp(out['date'].max()):%H:%M} bar for {len(out)} stocks, "
-            f"{int((out['shares'] > 0).sum())} buys")
+            f"{int((trades['side'] == 'long').sum())} buys, {int((trades['side'] == 'short').sum())} shorts")
         if name == "5m":
             paper(minutes, out)
     log(f"cycle done in {time.time() - t0:.0f}s")

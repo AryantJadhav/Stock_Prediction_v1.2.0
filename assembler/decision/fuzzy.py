@@ -20,6 +20,9 @@ Fuzzy sets (triangles / shoulders) and a zero-order Sugeno rule base:
 
 The allocation level becomes a fraction of the fund, capped so that hitting the stop never
 loses more than `risk_per_trade` of the fund, and never more than `max_fraction` in one stock.
+
+A short sale (intraday only) is sized the same way from the confidence that the stock lags,
+1 - S, with the stop above the price and the target below it.
 """
 from __future__ import annotations
 
@@ -74,10 +77,13 @@ def allocation(confidence, rr, news) -> np.ndarray:
 
 def size_positions(df: pd.DataFrame, fund: float, period: str, f: Fuzzy = FUZZY,
                    confidence: str = "S", atr: str = "atr_raw", price: str = "close_raw",
-                   news: str = "e_risk_5d") -> pd.DataFrame:
-    """Add stop, target, RR, allocation level, fund fraction, amount and shares to `df`."""
+                   news: str = "e_risk_5d", side: str = "long") -> pd.DataFrame:
+    """Add stop, target, RR, allocation level, fund fraction, amount and shares to `df`
+    (`side="short"`: for a short sale, from the confidence 1 - S)."""
     out = df.copy()
     s = out[confidence].to_numpy(float)
+    if side == "short":
+        s = 1 - s
     stop = f.stop_atr[period] * out[atr].to_numpy(float)
     target = f.target_atr[period] * out[atr].to_numpy(float)
     with np.errstate(divide="ignore", invalid="ignore"):
@@ -91,5 +97,25 @@ def size_positions(df: pd.DataFrame, fund: float, period: str, f: Fuzzy = FUZZY,
     out["amount"] = fraction * fund
     px = out[price].to_numpy(float)
     out["shares"] = np.where(px > 0, np.floor(out["amount"].to_numpy() / px), 0).astype(int)
-    out["stop_price"], out["target_price"] = px * (1 - stop), px * (1 + target)
+    sign = -1 if side == "short" else 1
+    out["stop_price"], out["target_price"] = px * (1 - sign * stop), px * (1 + sign * target)
+    return out
+
+
+def size_both_sides(df: pd.DataFrame, fund: float, period: str, min_confidence: float, f: Fuzzy = FUZZY) -> pd.DataFrame:
+    """Intraday: a buy when S >= min_confidence, a short sale when S <= 1 - min_confidence, else no
+    trade (`side` = "long" / "short" / "none"; a no-trade row keeps the long-side stop and target)."""
+    long_ = size_positions(df, fund, period, f)
+    short = size_positions(df, fund, period, f, side="short")
+    s = df["S"].to_numpy(float)
+    is_short = s <= 1 - min_confidence
+    out = long_.copy()
+    for col in ("stop_pct", "target_pct", "risk_reward", "allocation", "fraction", "amount", "shares",
+                "stop_price", "target_price"):
+        out[col] = np.where(is_short, short[col].to_numpy(), long_[col].to_numpy())
+    out["side"] = np.where(s >= min_confidence, "long", np.where(is_short, "short", "none"))
+    none = out["side"] == "none"
+    out.loc[none, ["allocation", "fraction", "amount"]] = 0.0
+    out.loc[none, "shares"] = 0
+    out["shares"] = out["shares"].astype(int)
     return out

@@ -13,7 +13,8 @@ It serves the decision layer's latest decisions, written by `assembler.decision.
 long term, after a close) and `assembler.decision.intraday_live` (every 5 minutes in market hours)
 to artifacts/live/<period>_latest.parquet: every stock's composite confidence S from the
 saved XGBoost models, its rank that day, and the Fuzzy Logic controller's position size,
-stop and target for the configured fund. Files are re-read whenever they change, so a new
+stop and target for the configured fund -- for intraday, a buy (S >= 0.55) or a short sale (S <= 0.45,
+"side": "short"; daily periods only ever buy). Files are re-read whenever they change, so a new
 daily run shows up without a restart. Decisions are made at a daily close, so the chart
 timeframe does not change them.
 
@@ -122,6 +123,10 @@ def decide(store: Store, symbol: str, timeframe: str, period: str, fund: float) 
         day, window_end = stamp.date().isoformat(), f"{stamp.date().isoformat()}T15:30:00"
     meta = PERIODS[period]
     universe = int(r["universe"])
+    if "side" in r and isinstance(r["side"], str):
+        side = r["side"] if int(r["shares"]) > 0 else "none"
+    else:                                          # daily periods, and files from before shorts existed
+        side = "long" if int(r["shares"]) > 0 else "none"
     return 200, {
         "symbol": symbol, "timeframe": timeframe, "period": period,
         "window_end": window_end, "bars_used": universe, "bars_available": universe,
@@ -137,7 +142,8 @@ def decide(store: Store, symbol: str, timeframe: str, period: str, fund: float) 
             "news_risk": _num(r["e_risk_5d"]) if pd.notna(r["e_risk_5d"]) else None,
             "stop_price": _num(r["stop_price"], 2), "target_price": _num(r["target_price"], 2),
             "stop_pct": _num(r["stop_pct"]), "target_pct": _num(r["target_pct"]),
-            "shares": int(r["shares"]), "amount": _num(r["amount"], 0), "fund": fund, "gate": meta["gate"],
+            "shares": int(r["shares"]), "side": side, "short_allowed": intraday,
+            "amount": _num(r["amount"], 0), "fund": fund, "gate": meta["gate"],
             "bars_left": int(r["bars_left"]) if "bars_left" in r and pd.notna(r["bars_left"]) else None,
         },
     }

@@ -14,12 +14,12 @@ function account(over: Partial<PaperAccount> = {}): PaperAccount {
     total_pnl: 350, total_return: 0.0035, cash: 90350, invested: 10000, realised_pnl: 400, unrealised_pnl: -50,
     costs_paid: 0, trades: 2, winning_trades: 1, win_rate: 0.5, max_drawdown: -0.001, exits: { time: 1, target: 1 },
     equity: [{ time: '10:05', value: 100000 }, { time: '10:10', value: 100200 }, { time: '10:15', value: 100350 }],
-    open_positions: [{ symbol: 'INFY', shares: 6, entry_time: '10:15', entry_price: 1500, last_price: 1491.67,
+    open_positions: [{ symbol: 'INFY', side: 'long', shares: 6, entry_time: '10:15', entry_price: 1500, last_price: 1491.67,
       stop_price: 1480, target_price: 1530, invested: 9000, pnl: -50 }],
     closed_trades: [
-      { symbol: 'TCS', shares: 3, entry_time: '10:10', exit_time: '10:15', entry_price: 3000, exit_price: 3200,
+      { symbol: 'TCS', side: 'long', shares: 3, entry_time: '10:10', exit_time: '10:15', entry_price: 3000, exit_price: 3200,
         exit_reason: 'target', pnl: 600 },
-      { symbol: 'SBIN', shares: 20, entry_time: '10:05', exit_time: '10:10', entry_price: 800, exit_price: 790,
+      { symbol: 'SBIN', side: 'short', shares: 20, entry_time: '10:05', exit_time: '10:10', entry_price: 800, exit_price: 810,
         exit_reason: 'time', pnl: -200 },
     ],
     ...over,
@@ -55,7 +55,9 @@ describe('LivePnlPage', () => {
     const rows = within(screen.getByRole('region', { name: 'Closed trades' })).getAllByRole('row').slice(1)
     expect(rows.map((r) => (r as HTMLTableRowElement).cells[0]?.textContent)).toEqual(['TCS', 'SBIN'])
     expect(rows[0]).toHaveTextContent('Target')
+    expect(rows[0]).toHaveTextContent('Buy')
     expect(rows[1]).toHaveTextContent('After 5 min')
+    expect(rows[1]).toHaveTextContent('Short sell')
   })
 
   it('draws the account value through the day', async () => {
@@ -118,6 +120,19 @@ describe('LivePnlPage', () => {
     act(() => socket.frame({ type: 'update', serverTime: 1, candles: [], quotes: [quote('INFY', 1600)] }))
     expect(screen.getByRole('region', { name: 'Paper account' })).toHaveTextContent('₹1,00,350.00')
     expect(socket.watches.filter((w) => w.symbols.length > 0)).toEqual([])
+  })
+
+  it('moves an open short sale the other way, and flags its stop above the price', () => {
+    const a = account({ open_positions: [{ symbol: 'SBIN', side: 'short', shares: 20, entry_time: '10:15', entry_price: 800,
+      last_price: 800, stop_price: 803.2, target_price: 795.2, invested: 16000, pnl: 0 }], unrealised_pnl: 0 })
+    const down = liveMark(a, new Map([['SBIN', { ltp: 796, bseLtp: null, previousClose: null }]]))
+    expect(down.value).toBeCloseTo(a.value + 80)
+    expect(down.open_live[0]?.pnl).toBeCloseTo(80)
+    expect(down.open_live[0]?.touched).toBeNull()
+    expect(liveMark(a, new Map([['SBIN', { ltp: 795, bseLtp: null, previousClose: null }]])).open_live[0]?.touched).toBe('target')
+    const up = liveMark(a, new Map([['SBIN', { ltp: 804, bseLtp: null, previousClose: null }]]))
+    expect(up.open_live[0]?.pnl).toBeCloseTo(-80)
+    expect(up.open_live[0]?.touched).toBe('stop')
   })
 
   it('re-values only positions that have a live price', () => {

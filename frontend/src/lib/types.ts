@@ -354,6 +354,10 @@ export interface Decision {
   stop_pct: number | null
   target_pct: number | null
   shares: number
+  /** long = buy; short = sell first and buy back the same day (intraday only); none = no trade. Older services omit it. */
+  side?: TradeSide | 'none'
+  /** Whether this period may suggest a short sale (intraday only). */
+  short_allowed?: boolean
   amount: number | null
   fund: number
   gate: string
@@ -364,8 +368,11 @@ export interface Decision {
 // ---- live paper trading (assembler/decision/paper_live.py, via /api/prediction/pnl). Money in rupees,
 // returns as fractions, times as "HH:MM" when the bar closed.
 
+export type TradeSide = 'long' | 'short'
+
 export interface PaperPosition {
   symbol: string
+  side: TradeSide
   shares: number
   entry_time: string
   entry_price: number | null
@@ -378,6 +385,7 @@ export interface PaperPosition {
 
 export interface PaperTrade {
   symbol: string
+  side: TradeSide
   shares: number
   entry_time: string
   exit_time: string

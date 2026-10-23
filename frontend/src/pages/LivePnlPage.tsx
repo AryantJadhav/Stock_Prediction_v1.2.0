@@ -24,20 +24,24 @@ export interface LiveAccount extends PaperAccount {
   streaming: boolean
 }
 
-/** The account re-valued at live prices: each open position moves by shares x (live - last bar's close). */
+/** The account re-valued at live prices: each open position moves by shares x (live - last bar's close),
+ *  the other way for a short sale. */
 export function liveMark(account: PaperAccount, quotes: ReadonlyMap<string, HeldQuote>): LiveAccount {
   let delta = 0
   let streaming = false
   const open_live = account.open_positions.map((p): LivePosition => {
     const ltp = quotes.get(p.symbol)?.ltp
     const live = isNum(ltp) && ltp > 0 ? ltp : null
-    const move = live !== null && isNum(p.last_price) ? p.shares * (live - p.last_price) : 0
+    const sign = p.side === 'short' ? -1 : 1
+    const move = live !== null && isNum(p.last_price) ? sign * p.shares * (live - p.last_price) : 0
     if (live !== null) streaming = true
     delta += move
     const at = live ?? p.last_price
+    // a buy is stopped below and takes profit above; a short sale the other way round
+    const beyond = (level: number | null, above: boolean) => isNum(at) && isNum(level) && (above ? at >= level : at <= level)
     let touched: LivePosition['touched'] = null
-    if (isNum(at) && isNum(p.stop_price) && at <= p.stop_price) touched = 'stop'
-    else if (isNum(at) && isNum(p.target_price) && at >= p.target_price) touched = 'target'
+    if (beyond(p.stop_price, sign < 0)) touched = 'stop'
+    else if (beyond(p.target_price, sign > 0)) touched = 'target'
     return { ...p, live_price: live, pnl: isNum(p.pnl) ? p.pnl + move : p.pnl, touched }
   })
   const value = account.value + delta
@@ -132,6 +136,11 @@ function EquityChart({ account, live }: { account: PaperAccount; live: number | 
 }
 
 const TOUCHED = { stop: 'At stop-loss', target: 'At target' } as const
+const SIDE = { long: 'Buy', short: 'Short sell' } as const
+
+function Side({ side }: { side: 'long' | 'short' }) {
+  return <span className={`side ${side}`}>{SIDE[side] ?? side}</span>
+}
 
 function OpenTable({ account }: { account: LiveAccount }) {
   if (!account.open_live.length) return <Empty>No open positions right now.</Empty>
@@ -140,7 +149,7 @@ function OpenTable({ account }: { account: LiveAccount }) {
       <table className="grid small">
         <thead>
           <tr>
-            <th>Stock</th><th>Bought at</th><th className="num">Shares</th><th className="num">Buy price</th>
+            <th>Stock</th><th>Side</th><th>Opened at</th><th className="num">Shares</th><th className="num">Entry price</th>
             <th className="num">Live price</th><th className="num">Stop-loss</th><th className="num">Target</th><th className="num">P&amp;L</th>
             <th>Note</th>
           </tr>
@@ -148,7 +157,7 @@ function OpenTable({ account }: { account: LiveAccount }) {
         <tbody>
           {account.open_live.map((p) => (
             <tr key={p.symbol}>
-              <td><b>{p.symbol}</b></td><td>{p.entry_time}</td><td className="num">{integer(p.shares)}</td>
+              <td><b>{p.symbol}</b></td><td><Side side={p.side} /></td><td>{p.entry_time}</td><td className="num">{integer(p.shares)}</td>
               <td className="num">{price(p.entry_price)}</td>
               <td className="num" title={p.live_price === null ? 'Close of the last 5-minute bar (no live price yet)' : 'Live price'}>
                 {price(p.live_price ?? p.last_price)}
@@ -171,14 +180,14 @@ function TradesTable({ account }: { account: PaperAccount }) {
       <table className="grid small">
         <thead>
           <tr>
-            <th>Stock</th><th>Bought</th><th>Sold</th><th className="num">Shares</th><th className="num">Buy price</th>
-            <th className="num">Sell price</th><th>Sold because</th><th className="num">P&amp;L</th>
+            <th>Stock</th><th>Side</th><th>Opened</th><th>Closed</th><th className="num">Shares</th><th className="num">Entry price</th>
+            <th className="num">Exit price</th><th>Closed because</th><th className="num">P&amp;L</th>
           </tr>
         </thead>
         <tbody>
           {account.closed_trades.map((t, i) => (
             <tr key={`${t.symbol}-${t.entry_time}-${i}`}>
-              <td><b>{t.symbol}</b></td><td>{t.entry_time}</td><td>{t.exit_time}</td><td className="num">{integer(t.shares)}</td>
+              <td><b>{t.symbol}</b></td><td><Side side={t.side} /></td><td>{t.entry_time}</td><td>{t.exit_time}</td><td className="num">{integer(t.shares)}</td>
               <td className="num">{price(t.entry_price)}</td><td className="num">{price(t.exit_price)}</td>
               <td>{EXIT_LABELS[t.exit_reason] ?? t.exit_reason}</td>
               <td className={`num ${tone(t.pnl)}`}>{rupees(t.pnl, true)}</td>
@@ -269,11 +278,13 @@ export function LivePnlPage() {
       <DaysTable days={data.days} />
 
       <p className="hint pnl-rules">
-        How it works: the account started with ₹1 lakh on {longDay(data.started)} and buys what the 5-minute
-        prediction suggests, as soon as it is published — highest confidence first, whole shares, the suggested share
-        of the account, at most 20 stocks at a time. Each buy is sold at its stop-loss, at its target or after the next
-        5 minutes, and everything is sold before the market closes. Buys and sales use each 5-minute bar's closing price
-        and times are when the bar closed; in between, open positions are valued at the live price. Trading costs are not included. This is paper trading: no real order is placed.
+        How it works: the account started with ₹1 lakh on {longDay(data.started)} and makes the trades the 5-minute
+        prediction suggests, as soon as they are published — a buy when it expects a stock to rise, a short sell (sold
+        first, bought back the same day) when it expects it to fall; highest confidence first, whole shares, the
+        suggested share of the account, at most 20 stocks at a time. Each trade is closed at its stop-loss, at its
+        target or after the next 5 minutes, and everything is closed before the market closes. Trades use each 5-minute
+        bar's closing price and times are when the bar closed; in between, open positions are valued at the live price.
+        Trading costs are not included. This is paper trading: no real order is placed.
       </p>
     </Panel>
   )
