@@ -247,6 +247,27 @@ describe('PredictionPanel with the decision layer', () => {
     expect(screen.getByText('None (confidence below 55%)')).toBeInTheDocument()
     expect(screen.getByText('No recent news')).toBeInTheDocument()
   })
+
+  it('suggests an intraday short sell with the stop above and the target below', async () => {
+    mockApi({ 'GET /api/prediction': { ...DECISION, direction: 'DOWN', confidence: 0.7, probabilities: { UP: 0.3, DOWN: 0.7 },
+      period: 'intraday_5m', decision: { ...DECISION.decision, side: 'short', short_allowed: true, shares: 67,
+        amount: 49530, stop_price: 742.2, target_price: 734.8, stop_pct: 0.004, target_pct: 0.006 } } })
+    render(<PredictionPanel symbol="ABDL" timeframe="5m" />)
+    await screen.findByText('DOWN', { selector: '.prediction-direction' })
+    expect(screen.getByText('Suggested short sell')).toBeInTheDocument()
+    expect(screen.getByText(/^67 shares .*bought back the same day$/)).toBeInTheDocument()
+    expect(screen.getByText('742.20 (+0.4%)')).toBeInTheDocument()
+    expect(screen.getByText('734.80 (−0.6%)')).toBeInTheDocument()
+    expect(screen.queryByText('Suggested buy')).not.toBeInTheDocument()
+  })
+
+  it('says an intraday no-trade needs confidence either way', async () => {
+    mockApi({ 'GET /api/prediction': { ...DECISION, direction: 'NEUTRAL',
+      decision: { ...DECISION.decision, side: 'none', short_allowed: true, shares: 0, amount: 0 } } })
+    render(<PredictionPanel symbol="ABDL" timeframe="5m" />)
+    await screen.findByText('NEUTRAL', { selector: '.prediction-direction' })
+    expect(screen.getByText('None (needs 55% confidence up to buy, or down to short sell)')).toBeInTheDocument()
+  })
 })
 
 describe('the Predict button', () => {

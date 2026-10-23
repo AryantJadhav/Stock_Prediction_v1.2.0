@@ -45,7 +45,7 @@ def test_a_published_buy_is_held_one_bar_without_costs(tmp_path):
     body = run(tmp_path, "10:16", {"A": {"10:05": 102.0}})
     a = body["accounts"]["no_cost"]
     shares = int(0.1 * FUND // 100)
-    assert a["closed_trades"] == [{"symbol": "A", "shares": shares, "entry_time": "10:05", "exit_time": "10:10",
+    assert a["closed_trades"] == [{"symbol": "A", "side": "long", "shares": shares, "entry_time": "10:05", "exit_time": "10:10",
                                    "entry_price": 100.0, "exit_price": 102.0, "exit_reason": "time",
                                    "pnl": shares * 2.0}]
     assert a["value"] == FUND + shares * 2.0 and a["open_positions"] == [] and a["win_rate"] == 1.0
@@ -119,3 +119,54 @@ def test_service_serves_the_paper_account(tmp_path):
     status, body = pnl(tmp_path)
     assert status == 200 and body["today"] is True and set(body["accounts"]) == {"no_cost"}
     assert np.isclose(body["accounts"]["no_cost"]["value"], FUND)
+
+
+# ------------------------------------------------------------------ short sales (intraday only)
+
+def short(stamp: str, symbol: str = "A", S: float = 0.3, close: float = 100.0, fraction: float = 0.1) -> pd.DataFrame:
+    return buy(stamp, symbol, S, close, fraction).assign(side="short", stop_price=close * 1.1, target_price=close * 0.9)
+
+
+@pytest.mark.parametrize("prices, why, pnl", [
+    ({"10:05": 98.0}, "time", 200.0),          # price fell: a short gains
+    ({"10:05": 103.0}, "time", -300.0),        # price rose: a short loses
+    ({"10:05": 90.0}, "target", 1000.0),       # fell to the target, below the price
+    ({"10:05": 111.0}, "stop", -1000.0),       # rose to the stop, above the price
+])
+def test_a_short_sale_gains_when_the_price_falls(tmp_path, prices, why, pnl):
+    paper_live.record(short("10:00"), tmp_path)
+    body = run(tmp_path, "10:16", {"A": prices})
+    a = body["accounts"]["no_cost"]
+    trade = a["closed_trades"][0]
+    assert (trade["side"], trade["exit_reason"], trade["pnl"]) == ("short", why, pnl)
+    assert a["value"] == pytest.approx(FUND + pnl) and a["open_positions"] == []
+
+
+def test_an_open_short_is_marked_against_the_price(tmp_path):
+    paper_live.record(short("10:00"), tmp_path)
+    body = run(tmp_path, "10:06")
+    assert body["accounts"]["no_cost"]["open_positions"][0]["side"] == "short"
+    paper_live.record(short("10:05", "B", S=0.35), tmp_path)
+    body = run(tmp_path, "10:11", {"A": {"10:05": 97.0}})
+    a = body["accounts"]["no_cost"]
+    open_b = a["open_positions"][0]
+    assert (open_b["symbol"], open_b["side"], open_b["pnl"]) == ("B", "short", 0.0)
+    assert a["closed_trades"][0]["pnl"] == 300.0
+    assert a["value"] == pytest.approx(FUND + 300.0)
+
+
+def test_buys_and_shorts_share_the_account_in_order_of_confidence(tmp_path):
+    out = pd.concat([buy("10:00", "A", S=0.6, fraction=0.6), short("10:00", "B", S=0.2, fraction=0.6)])
+    paper_live.record(out, tmp_path)
+    body = run(tmp_path, "10:06")
+    held = body["accounts"]["no_cost"]["open_positions"]
+    # 0.8 confidence down beats 0.6 up, so the short is sized first and the buy gets the cash that is left
+    assert [(p["symbol"], p["side"], p["shares"]) for p in held] == [("B", "short", 600), ("A", "long", 400)]
+
+
+def test_a_decision_file_from_before_shorts_is_read_as_buys(tmp_path):
+    old = buy("10:00").drop(columns="shares")[[c for c in DECISION_COLS if c != "side"]]
+    old.to_parquet(tmp_path / "decisions_20261023.parquet", index=False)
+    paper_live.record(short("10:05", "B"), tmp_path)
+    dec = pd.read_parquet(tmp_path / "decisions_20261023.parquet")
+    assert dict(zip(dec["symbol"], dec["side"])) == {"A": "long", "B": "short"}

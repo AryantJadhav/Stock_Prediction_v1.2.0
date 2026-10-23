@@ -142,18 +142,22 @@ function rupees(value: number | null): string {
 function DecisionView({ decision, horizonBars }: { decision: Decision; horizonBars: number }) {
   const better = Math.round(decision.rank_pct * 100)
   const news = decision.news_risk
+  const short = decision.side === 'short' && decision.shares > 0
+  const none = decision.short_allowed
+    ? `None (needs ${pct(decision.buy_threshold, 0)} confidence up to buy, or down to short sell)`
+    : `None (confidence below ${pct(decision.buy_threshold, 0)})`
   return (
     <>
       <dl className="kv decision-kv">
         <div><dt>Rank today</dt><dd>Better than {better}% of {decision.universe} stocks</dd></div>
         <div>
-          <dt>Suggested buy</dt>
+          <dt>{short ? 'Suggested short sell' : 'Suggested buy'}</dt>
           <dd>{decision.shares > 0
-            ? `${integer(decision.shares)} shares (${rupees(decision.amount)} of ${rupees(decision.fund)})`
-            : `None (confidence below ${pct(decision.buy_threshold, 0)})`}</dd>
+            ? `${integer(decision.shares)} shares (${rupees(decision.amount)} of ${rupees(decision.fund)})${short ? ', bought back the same day' : ''}`
+            : none}</dd>
         </div>
-        <div><dt>Stop-loss</dt><dd>{decision.stop_price == null ? '—' : `${price(decision.stop_price)} (−${pct(decision.stop_pct ?? 0, 1)})`}</dd></div>
-        <div><dt>Target</dt><dd>{decision.target_price == null ? '—' : `${price(decision.target_price)} (+${pct(decision.target_pct ?? 0, 1)})`}</dd></div>
+        <div><dt>Stop-loss</dt><dd>{decision.stop_price == null ? '—' : `${price(decision.stop_price)} (${short ? '+' : '−'}${pct(decision.stop_pct ?? 0, 1)})`}</dd></div>
+        <div><dt>Target</dt><dd>{decision.target_price == null ? '—' : `${price(decision.target_price)} (${short ? '−' : '+'}${pct(decision.target_pct ?? 0, 1)})`}</dd></div>
         <div><dt>Risk-reward</dt><dd>{decision.risk_reward == null ? '—' : decision.risk_reward.toFixed(2)}</dd></div>
         <div><dt>News risk</dt><dd>{news == null ? 'No recent news' : `${news >= 0.7 ? 'High' : 'Normal'} (${pct(news, 0)})`}</dd></div>
         <div>

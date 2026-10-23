@@ -109,12 +109,21 @@ def outcomes(buys: pd.DataFrame, fw: dict, h: Horizon, cost: float | None = None
     return out
 
 
+def _worth(q: dict, px: float) -> float:
+    """What an open position returns to cash if closed at `px`: a buy's market value; a short's
+    margin (its entry value) plus its gain, shares x (entry - px)."""
+    return q["shares"] * (px if q["side"] != "short" else 2 * q["entry_px"] - px)
+
+
 def account(sized: pd.DataFrame, p: Panel, h: Horizon, start: pd.Timestamp = START, end: pd.Timestamp = END,
             cost: float | None = None, fund: float = FUND, open_end: bool = False) -> tuple[dict, pd.DataFrame, pd.Series]:
     """Rs 1 lakh following the app's suggested buys, whole shares only (BACKTEST_OCT_2026_PLAN.md 2.4).
 
     `open_end`: the newest bar is the latest recorded one, not necessarily the session's last (the live
     paper account): positions still open there stay open, and are listed in summary["open_positions"].
+    A row with side == "short" is a short sale: sold at the close, bought back at the stop (price rises
+    to it), the target (price falls to it), after the look-ahead or at the session's end. Its value is
+    blocked as margin while it is open. Without a `side` column every row is a buy.
     """
     rt = h.cost_round_trip if cost is None else cost
     cal = p.close.index[(p.close.index >= start) & (p.close.index < end + pd.Timedelta(days=1))]
@@ -122,7 +131,9 @@ def account(sized: pd.DataFrame, p: Panel, h: Horizon, start: pd.Timestamp = STA
     last_bar = day.ne(day.shift(-1)).to_numpy()
     if open_end and len(cal):
         last_bar[-1] = bool(bars_left(pd.Series(cal[-1:]), h).iloc[0] <= 0)
-    cands = {t: g.sort_values("S", ascending=False) for t, g in sized.groupby("date")}
+    sized = sized.assign(side=sized["side"] if "side" in sized else "long")
+    sized = sized.assign(conf=np.where(sized["side"] == "short", 1 - sized["S"], sized["S"]))
+    cands = {t: g.sort_values("conf", ascending=False) for t, g in sized.groupby("date")}
     close, high, low = p.close, p.high, p.low
     cash, pos, trades, equity = fund, [], [], []
     for i, t in enumerate(cal):
@@ -132,9 +143,10 @@ def account(sized: pd.DataFrame, p: Panel, h: Horizon, start: pd.Timestamp = STA
             hi, lo, c = high.at[t, s], low.at[t, s], close.at[t, s]
             q["held"] += 1
             px, why = None, None
-            if np.isfinite(lo) and lo <= q["stop"]:
+            short = q["side"] == "short"
+            if np.isfinite(hi if short else lo) and ((hi >= q["stop"]) if short else (lo <= q["stop"])):
                 px, why = q["stop"], "stop"
-            elif np.isfinite(hi) and hi >= q["target"]:
+            elif np.isfinite(lo if short else hi) and ((lo <= q["target"]) if short else (hi >= q["target"])):
                 px, why = q["target"], "target"
             elif q["held"] >= h.horizon and np.isfinite(c):
                 px, why = c, "time"
@@ -144,14 +156,14 @@ def account(sized: pd.DataFrame, p: Panel, h: Horizon, start: pd.Timestamp = STA
                 q["last"] = c if np.isfinite(c) else q["last"]
                 keep.append(q)
                 continue
-            gross = q["shares"] * px
-            fee = gross * rt / 2
-            cash += gross - fee
-            trades.append({"symbol": s, "entry": q["entry"], "exit": t, "why": why, "shares": q["shares"],
-                           "entry_px": q["entry_px"], "exit_px": px,
-                           "pnl": gross - fee - q["shares"] * q["entry_px"] - q["cost_in"]})
+            back = _worth(q, px)
+            fee = q["shares"] * px * rt / 2
+            cash += back - fee
+            trades.append({"symbol": s, "side": q["side"], "entry": q["entry"], "exit": t, "why": why,
+                           "shares": q["shares"], "entry_px": q["entry_px"], "exit_px": px,
+                           "pnl": back - fee - q["shares"] * q["entry_px"] - q["cost_in"]})
         pos = keep
-        eq = cash + sum(q["shares"] * q["last"] for q in pos)
+        eq = cash + sum(_worth(q, q["last"]) for q in pos)
         equity.append(eq)
         if t in cands and not last_bar[i]:
             held = {q["symbol"] for q in pos}
@@ -166,8 +178,9 @@ def account(sized: pd.DataFrame, p: Panel, h: Horizon, start: pd.Timestamp = STA
                     continue
                 cost_in = shares * px * rt / 2
                 cash -= shares * px + cost_in
-                pos.append({"symbol": r["symbol"], "entry": t, "entry_px": px, "shares": shares, "held": 0,
-                            "stop": r["stop_price"], "target": r["target_price"], "last": px, "cost_in": cost_in})
+                pos.append({"symbol": r["symbol"], "side": r["side"], "entry": t, "entry_px": px, "shares": shares,
+                            "held": 0, "stop": r["stop_price"], "target": r["target_price"], "last": px,
+                            "cost_in": cost_in})
                 held.add(r["symbol"])
     eq = pd.Series(equity, index=cal)
     tr = pd.DataFrame(trades)
@@ -179,8 +192,8 @@ def account(sized: pd.DataFrame, p: Panel, h: Horizon, start: pd.Timestamp = STA
                "costs_paid": float(tr.eval("shares * (entry_px + exit_px)").sum() * rt / 2) if len(tr) else 0.0}
     if open_end:
         summary["cash"] = float(cash)
-        summary["open_positions"] = [{k: q[k] for k in ("symbol", "entry", "entry_px", "shares", "stop", "target",
-                                                        "last", "cost_in")} for q in pos]
+        summary["open_positions"] = [{k: q[k] for k in ("symbol", "side", "entry", "entry_px", "shares", "stop",
+                                                        "target", "last", "cost_in")} for q in pos]
     return summary, tr, eq
 
 
